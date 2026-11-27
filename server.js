@@ -10,6 +10,79 @@ const PORT = process.env.PORT || 3000;
 
 // --- MIDDLEWARE ---
 app.use(express.json());
+// --- MIDDLEWARE ĐỒNG BỘ ĐA NGÔN NGỮ CHO TOÀN BỘ THÔNG BÁO API ---
+const API_I18N_MAP = {
+  'Vui lòng đăng nhập.': 'Please sign in.',
+  'Vui lòng đăng nhập trước.': 'Please sign in first.',
+  'Vui lòng đăng nhập để lưu tiến độ.': 'Please sign in to save your progress.',
+  'Vui lòng đăng nhập để xem hồ sơ.': 'Please sign in to view your profile.',
+  'Chưa đăng nhập.': 'Not signed in.',
+  'Chưa đăng nhập': 'Not signed in.',
+  'Bạn không có quyền Admin!': 'Administrator access required!',
+  'Không có quyền truy cập.': 'Access denied.',
+  'Vui lòng điền đầy đủ thông tin.': 'Please fill in all required fields.',
+  'Vui lòng điền đầy đủ tất cả các trường bắt buộc.': 'Please fill in all required fields.',
+  'Vui lòng điền đầy đủ câu hỏi, 4 đáp án và đáp án đúng.': 'Please enter the question, all 4 options, and the correct answer.',
+  'Vui lòng nhập tên, email và mật khẩu từ 6 ký tự trở lên.': 'Please enter your name, email/phone, and a password of at least 6 characters.',
+  'Email này đã được đăng ký.': 'This email or phone number is already registered.',
+  'Tạo tài khoản thành công!': 'Account created successfully!',
+  'Sai email/SĐT hoặc mật khẩu.': 'Incorrect email/phone or password.',
+  'Đăng nhập thành công!': 'Signed in successfully!',
+  'Đã đăng xuất.': 'Signed out.',
+  'Mật khẩu mới phải có ít nhất 6 ký tự.': 'New password must be at least 6 characters.',
+  'Không tìm thấy tài khoản.': 'Account not found.',
+  'Mật khẩu hiện tại không đúng.': 'Current password is incorrect.',
+  'Đổi mật khẩu thành công!': 'Password updated successfully!',
+  'Không tìm thấy khóa học.': 'Course not found.',
+  'Không tìm thấy khóa học để sửa.': 'Course not found.',
+  'Đã xóa khóa học và toàn bộ bài học liên quan!': 'Course and all related lessons deleted!',
+  'Lỗi khi xóa khóa học.': 'Failed to delete course.',
+  'Không tìm thấy bài học.': 'Lesson not found.',
+  'Đã xóa bài học thành công!': 'Lesson deleted successfully!',
+  'Lỗi khi xóa bài học.': 'Failed to delete lesson.',
+  'Đã thêm câu hỏi trắc nghiệm thành công!': 'Quiz question added successfully!',
+  'Bài học này chưa có câu hỏi trắc nghiệm.': 'No quiz questions available for this lesson.',
+  'Đã lưu trạng thái hoàn thành bài học!': 'Lesson marked as completed!',
+  'Lỗi tải tiến độ.': 'Failed to load progress.',
+  'Thiếu mã bài học.': 'Missing skill ID.',
+  'Không thể lưu điểm.': 'Failed to save score.',
+  'Thiếu skill_id hoặc smart_score': 'Missing skill_id or smart_score.',
+  'Lỗi server khi lưu tiến độ': 'Server error while saving progress.',
+  'Lỗi server': 'Server error.',
+  'Lỗi tạo đơn đăng ký.': 'Failed to create subscription order.',
+  'Không tìm thấy đơn hàng.': 'Order not found.',
+  'Không tìm thấy mã đơn hàng này.': 'Order code not found.',
+  'Lỗi tra cứu đơn hàng.': 'Failed to check order status.'
+};
+
+function translateServerMsg(msg) {
+  if (!msg || typeof msg !== 'string') return msg;
+  if (API_I18N_MAP[msg]) return API_I18N_MAP[msg];
+  return msg
+    .replace(/^Đã thêm khóa học "(.+)" thành công!$/, 'Course "$1" added successfully!')
+    .replace(/^Đã cập nhật khóa học "(.+)" thành công!$/, 'Course "$1" updated successfully!')
+    .replace(/^Đã thêm bài học "(.+)" thành công!$/, 'Lesson "$1" added successfully!')
+    .replace(/^Chào mừng (.+)! Đã lưu đăng ký học thử (.+)\.$/, 'Welcome $1! Free trial registered for $2.')
+    .replace(/^Lỗi duyệt đơn:\s*/, 'Approval error: ')
+    .replace(/^Lỗi đổi mật khẩu:\s*/, 'Password change error: ');
+}
+
+app.use((req, res, next) => {
+  const cookieHeader = req.headers.cookie || '';
+  const isEn = /(?:^|;\s*)mathpro_lang=en(?:;|$)/.test(cookieHeader) || req.headers['x-lang'] === 'en';
+  if (!isEn) return next();
+
+  const origJson = res.json.bind(res);
+  res.json = (body) => {
+    if (body && typeof body === 'object') {
+      if (body.message) body.message = translateServerMsg(body.message);
+      if (body.error) body.error = translateServerMsg(body.error);
+    }
+    return origJson(body);
+  };
+  next();
+});
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use(session({
@@ -712,6 +785,7 @@ app.post('/api/admin/subscriptions/:id/approve', async (req, res) => {
     });
     const sub = subRes.rows[0];
     if (!sub) return res.status(404).json({ message: 'Không tìm thấy đơn hàng.' });
+    if (sub.status === 'approved') return res.status(400).json({ message: 'Order already approved / Đơn này đã duyệt rồi.' });
 
     const confirmCode = 'MP-' + Math.random().toString(36).substring(2, 8).toUpperCase();
     const rawPassword = 'mp' + Math.floor(100000 + Math.random() * 900000);

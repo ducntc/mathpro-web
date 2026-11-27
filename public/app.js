@@ -261,6 +261,7 @@ if (clearSearchBtn) {
 // --- CHUYỂN ĐỔI NGÔN NGỮ VN / EN (CHỈ TRÊN INDEX.HTML) ---
 function switchLang(lang) {
   localStorage.setItem('mathpro_lang', lang);
+  document.cookie = `mathpro_lang=${lang}; path=/; max-age=31536000; SameSite=Lax`;
 
   // Cập nhật trạng thái nút Pill
   document.querySelectorAll('.lang-opt').forEach(btn => {

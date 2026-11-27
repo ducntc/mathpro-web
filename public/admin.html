@@ -337,6 +337,13 @@
       }
     }
 
+    function trPlan(raw) {
+      if (!raw) return '';
+      if (/cơ bản|core/i.test(raw)) return t('Gói Cơ Bản (Toán học)', 'Core Plan (Math)');
+      if (/toàn diện|gia đình|family/i.test(raw)) return t('Gói Toàn Diện (Gia đình)', 'Family Plan (All-in-One)');
+      return raw;
+    }
+
     async function loadSubscriptions() {
       const tbody = document.getElementById('subTableBody');
       try {
@@ -351,7 +358,7 @@
             <td><strong>${r.order_code}</strong></td>
             <td>${r.parent_name}</td>
             <td>${r.contact}</td>
-            <td>${r.plan_name} (${r.billing_cycle === 'yearly' ? t('12 tháng', '12 months') : t('1 tháng', '1 month')})</td>
+            <td>${trPlan(r.plan_name)} (${r.billing_cycle === 'yearly' ? t('12 tháng', '12 months') : t('1 tháng', '1 month')})</td>
             <td>${Number(r.amount).toLocaleString('vi-VN')}đ</td>
             <td>
               ${r.status === 'approved'

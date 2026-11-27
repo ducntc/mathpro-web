@@ -102,6 +102,7 @@
   // Tự động quét và cập nhật toàn bộ phần tử HTML có gắn data-i18n hoặc data-vi / data-en
   function applyDOM(root = document) {
     const lang = getLang();
+    document.cookie = `mathpro_lang=${lang}; path=/; max-age=31536000; SameSite=Lax`;
     document.documentElement.lang = lang;
 
     // 1. Theo key từ điển: data-i18n="nav.home"
