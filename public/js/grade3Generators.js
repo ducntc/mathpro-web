@@ -321,7 +321,7 @@
           return { q: t(`Chu vi hình vuông có độ dài cạnh ${a} cm là:`, `Perimeter of a square with side ${a} cm:`), opts: sh([ans, `${a * a} cm`, `${a * 2} cm`, `${a + 4} cm`]), ans };
         }
         const side = r(5, 16), p = side * 4, ans = `${side} cm`;
-        return { q: t(`Một hình vuông có chu vi bằng ${p} cm. Độ dài một cạnh của hình vuông đó là:`, `A square has perimeter ${p} cm. Find its side length:`), opts: sh([ans, `${p * 4} cm`, `${p / 2} cm`, `${side + 2} cm`]), ans };
+        return { q: t(`Một hình vuông có chu vi bằng ${p} cm. Độ bài một cạnh của hình vuông đó là:`, `A square has perimeter ${p} cm. Find its side length:`), opts: sh([ans, `${p * 4} cm`, `${p / 2} cm`, `${side + 2} cm`]), ans };
       }
       case 'area_rect': {
         const a = r(6, 14), b = r(3, 9), ans = `${a * b} cm²`;
