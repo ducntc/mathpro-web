@@ -257,35 +257,35 @@
     },
     "g-2": makeCompareNum("G.2 So sánh số (1–10)", 10),
     "g-3": makeCompareNum("G.3 So sánh số (1–20)", 20),
-    "h-1": () => {
-      const [top, bot] = shuffle(ITEMS).slice(0, 2);
-      const askTop = Math.random() < 0.5;
-      const ans = askTop ? top.name : bot.name;
-      return {
-        title: "H.1 Vị trí Trên – Dưới", template: "position_grid",
-        prompt: askTop ? "Vật nào đang ở PHÍA TRÊN?" : "Vật nào đang ở PHÍA DƯỚI?",
-        visualData: { mode: "vertical", items: [top.icon, bot.icon] },
-        options: [top.name, bot.name],
-        correctAnswer: ans,
-        hint: `${top.name} ở phía trên, còn ${bot.name} ở phía dưới.`
-      };
-    },
-    "h-2": () => {
-      const [l, m, r] = shuffle(ITEMS).slice(0, 3);
-      const pos = pickRandom([
-        { label: "BÊN TRÁI", ans: l.name },
-        { label: "Ở GIỮA", ans: m.name },
-        { label: "BÊN PHẢI", ans: r.name }
-      ]);
-      return {
-        title: "H.2 Vị trí Trái – Giữa – Phải", template: "position_grid",
-        prompt: `Vật nào đang nằm ${pos.label}?`,
-        visualData: { mode: "horizontal", items: [l.icon, m.icon, r.icon] },
-        options: [l.name, m.name, r.name],
-        correctAnswer: pos.ans,
-        hint: `Từ trái sang phải lần lượt là: ${l.name}, ${m.name}, ${r.name}.`
-      };
-    },
+     "h-1": () => {
+       const [top, bot] = shuffle(ITEMS).slice(0, 2);
+       const askTop = Math.random() < 0.5;
+       const ans = askTop ? top.icon : bot.icon;
+       return {
+         title: "H.1 Vị trí Trên – Dưới", template: "position_grid",
+         prompt: askTop ? "Vật nào đang ở PHÍA TRÊN?" : "Vật nào đang ở PHÍA DƯỚI?",
+         visualData: { mode: "vertical", items: [top.icon, bot.icon] },
+         options: [top.icon, bot.icon],
+         correctAnswer: ans,
+         hint: `${top.name} ở phía trên, còn ${bot.name} ở phía dưới.`
+       };
+     },
+     "h-2": () => {
+       const [l, m, r] = shuffle(ITEMS).slice(0, 3);
+       const pos = pickRandom([
+         { label: "BÊN TRÁI", ans: l.icon },
+         { label: "Ở GIỮA", ans: m.icon },
+         { label: "BÊN PHẢI", ans: r.icon }
+       ]);
+       return {
+         title: "H.2 Vị trí Trái – Giữa – Phải", template: "position_grid",
+         prompt: `Vật nào đang nằm ${pos.label}?`,
+         visualData: { mode: "horizontal", items: [l.icon, m.icon, r.icon] },
+         options: [l.icon, m.icon, r.icon],
+         correctAnswer: pos.ans,
+         hint: `Từ trái sang phải lần lượt là: ${l.name}, ${m.name}, ${r.name}.`
+       };
+     },
     "i-1": () => {
       const groups = [
         { icons: ["🍎", "🍌", "🍓"], odd: "🚗", reason: "Chiếc xe là phương tiện, các hình kia là trái cây." },

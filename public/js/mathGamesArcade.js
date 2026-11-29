@@ -179,35 +179,65 @@ window.renderMathArcade = function (grade, launchFireworks) {
     });
   }
 
-  // 3. Ninja Chặt Số
+  // 3. Ninja Chặt Số (Chuẩn SGK Lớp 1 - 5, đa dạng quy luật & không trùng số)
   function startNinja() {
-    let ruleText = '', checkFn = null;
-    if (grade <= 2) {
-      const wantEven = r(0, 1) === 0;
-      ruleText = isEn
-        ? (wantEven ? 'Slice all EVEN numbers!' : 'Slice all ODD numbers!')
-        : (wantEven ? 'Chặt tất cả SỐ CHẴN!' : 'Chặt tất cả SỐ LẺ!');
-      checkFn = n => wantEven ? n % 2 === 0 : n % 2 !== 0;
-    } else if (grade === 3) {
-      const m = [3, 5][r(0, 1)];
-      ruleText = isEn ? `Slice numbers DIVISIBLE BY ${m}!` : `Chặt các số CHIA HẾT CHO ${m}!`;
-      checkFn = n => n % m === 0;
-    } else if (grade === 4) {
-      ruleText = isEn ? 'Slice numbers DIVISIBLE BY 9!' : 'Chặt các số CHIA HẾT CHO 9!';
-      checkFn = n => n % 9 === 0;
-    } else {
-      const primes = new Set([2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43]);
-      ruleText = isEn ? 'Slice all PRIME numbers!' : 'Chặt tất cả SỐ NGUYÊN TỐ!';
-      checkFn = n => primes.has(n);
+    const rulesByGrade = {
+      1: [
+        { vi: 'Chặt các số LỚN HƠN 10!', en: 'Slice numbers GREATER THAN 10!', min: 1, max: 20, fn: n => n > 10 },
+        { vi: 'Chặt các số BÉ HƠN 10!', en: 'Slice numbers LESS THAN 10!', min: 1, max: 19, fn: n => n < 10 },
+        { vi: 'Chặt các số TRÒN CHỤC (10, 20, 30...)', en: 'Slice MULTIPLES OF 10!', min: 5, max: 60, fn: n => n % 10 === 0 }
+      ],
+      2: [
+        { vi: 'Chặt tất cả SỐ CHẴN!', en: 'Slice all EVEN numbers!', min: 2, max: 40, fn: n => n % 2 === 0 },
+        { vi: 'Chặt tất cả SỐ LẺ!', en: 'Slice all ODD numbers!', min: 1, max: 39, fn: n => n % 2 !== 0 },
+        { vi: 'Chặt các số LỚN HƠN 50!', en: 'Slice numbers GREATER THAN 50!', min: 20, max: 90, fn: n => n > 50 },
+        { vi: 'Chặt các số có tận cùng là 5!', en: 'Slice numbers ending in 5!', min: 5, max: 65, fn: n => n % 10 === 5 }
+      ],
+      3: [
+        { vi: 'Chặt các tích trong BẢNG NHÂN 3!', en: 'Slice MULTIPLES OF 3!', min: 3, max: 30, fn: n => n % 3 === 0 },
+        { vi: 'Chặt các tích trong BẢNG NHÂN 4!', en: 'Slice MULTIPLES OF 4!', min: 4, max: 40, fn: n => n % 4 === 0 },
+        { vi: 'Chặt các tích trong BẢNG NHÂN 5!', en: 'Slice MULTIPLES OF 5!', min: 5, max: 50, fn: n => n % 5 === 0 },
+        { vi: 'Chặt các tích trong BẢNG NHÂN 6!', en: 'Slice MULTIPLES OF 6!', min: 6, max: 54, fn: n => n % 6 === 0 }
+      ],
+      4: [
+        { vi: 'Chặt các số CHIA HẾT CHO 2!', en: 'Slice numbers DIVISIBLE BY 2!', min: 10, max: 60, fn: n => n % 2 === 0 },
+        { vi: 'Chặt các số CHIA HẾT CHO 3!', en: 'Slice numbers DIVISIBLE BY 3!', min: 9, max: 54, fn: n => n % 3 === 0 },
+        { vi: 'Chặt các số CHIA HẾT CHO 5!', en: 'Slice numbers DIVISIBLE BY 5!', min: 10, max: 75, fn: n => n % 5 === 0 },
+        { vi: 'Chặt các số CHIA HẾT CHO 9!', en: 'Slice numbers DIVISIBLE BY 9!', min: 9, max: 81, fn: n => n % 9 === 0 },
+        { vi: 'Chặt số chia hết cho CẢ 2 VÀ 5!', en: 'Slice numbers divisible by BOTH 2 AND 5!', min: 10, max: 90, fn: n => n % 10 === 0 }
+      ],
+      5: [
+        { vi: 'Chặt các số CHIA HẾT CHO 9!', en: 'Slice numbers DIVISIBLE BY 9!', min: 12, max: 90, fn: n => n % 9 === 0 },
+        { vi: 'Chặt các số CHIA HẾT CHO 4!', en: 'Slice numbers DIVISIBLE BY 4!', min: 8, max: 64, fn: n => n % 4 === 0 },
+        { vi: 'Chặt các số chia hết cho CẢ 2 VÀ 3!', en: 'Slice numbers divisible by BOTH 2 AND 3!', min: 6, max: 60, fn: n => n % 6 === 0 },
+        { vi: 'Chặt các số mà 24 CHIA HẾT cho nó!', en: 'Slice FACTORS of 24!', min: 2, max: 24, fn: n => 24 % n === 0 },
+        { vi: 'Chặt các số mà 36 CHIA HẾT cho nó!', en: 'Slice FACTORS of 36!', min: 2, max: 36, fn: n => 36 % n === 0 }
+      ]
+    };
+
+    const bank = rulesByGrade[grade] || rulesByGrade[5];
+    const picked = bank[r(0, bank.length - 1)];
+    const ruleText = isEn ? picked.en : picked.vi;
+    const checkFn = picked.fn;
+
+    // Tạo danh sách ứng viên đúng và sai tách biệt để luôn đảm bảo có 3–4 đáp án đúng & không bao giờ trùng số
+    const validPool = [], wrongPool = [];
+    for (let x = picked.min; x <= picked.max; x++) {
+      if (checkFn(x)) validPool.push(x);
+      else wrongPool.push(x);
+    }
+    // Nếu pool nhỏ (như tròn chục), bổ sung thêm số nhiễu tự nhiên
+    let extra = picked.min;
+    while (wrongPool.length < 7) {
+      if (!checkFn(extra) && !wrongPool.includes(extra)) wrongPool.push(extra);
+      extra++;
     }
 
-    const nums = [];
-    let targetTotal = 0;
-    while (nums.length < 9) {
-      const n = r(2, grade >= 4 ? 45 : 30);
-      if (!nums.includes(n)) { nums.push(n); if (checkFn(n)) targetTotal++; }
-    }
-    if (targetTotal === 0) { nums[0] = grade <= 2 ? 4 : (grade === 3 ? 15 : (grade === 4 ? 18 : 7)); targetTotal = 1; }
+    const wantHits = Math.min(r(3, 4), validPool.length);
+    const chosenHits = sh(validPool).slice(0, wantHits);
+    const chosenMisses = sh(wrongPool).slice(0, 9 - chosenHits.length);
+    const nums = sh([...chosenHits, ...chosenMisses]);
+    const targetTotal = chosenHits.length;
     let hits = 0;
 
     document.getElementById('arcade-body').innerHTML = `
@@ -216,12 +246,12 @@ window.renderMathArcade = function (grade, launchFireworks) {
       <div id="n-fb" class="feedback-msg"></div>
     `;
     const grid = document.getElementById('n-grid');
-    sh(nums).forEach(n => {
+    nums.forEach(n => {
       const btn = document.createElement('button');
       btn.className = 'ninja-tile';
       btn.innerText = n;
       btn.onclick = () => {
-        if (btn.classList.contains('hit')) return;
+        if (btn.classList.contains('hit') || btn.classList.contains('miss')) return;
         if (checkFn(n)) {
           btn.classList.add('hit'); hits++; addScore(10);
           if (hits === targetTotal) {

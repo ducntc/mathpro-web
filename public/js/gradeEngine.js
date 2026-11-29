@@ -636,7 +636,8 @@ window.initGradePage = function (config) {
     function getYoutubeEmbed(url) {
       if (!url) return null;
       const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-      return m ? `https://www.youtube.com/embed/${m}?rel=0` : null;
+      const videoId = m ? m.at(1) : null;
+      return videoId ? `https://www.youtube.com/embed/${videoId}?rel=0` : null;
     }
 
     const ytEmbed = getYoutubeEmbed(v.videoUrl);
@@ -744,26 +745,6 @@ window.initGradePage = function (config) {
     restartAuto();
   };
 
-  window.startSkill = function (skillId) {
-    let skill = null;
-    for (const t of topics) {
-      const f = t.skills.find(s => s.id === skillId);
-      if (f) { skill = f; break; }
-    }
-    if (!skill) return;
-    if (!skill.free && !isVipUser) {
-      window.MathProVIP.openVipModal();
-      return;
-    }
-    currentSkill = skill;
-    smartScore = progressMap[skill.id] || 0;
-    document.getElementById('topics-container').style.display = 'none';
-    document.getElementById('practice-arena').style.display = 'block';
-    document.getElementById('active-skill-title').innerText = formatTopicOrSkill(skill.title);
-    updateScoreUI();
-    nextQuestion();
-  };
-
   window.exitPractice = function () {
     document.getElementById('practice-arena').style.display = 'none';
     document.getElementById('topics-container').style.display = 'grid';
@@ -829,9 +810,67 @@ window.initGradePage = function (config) {
     };
   }
 
+  let isAnswering = false;
+
+  window.startSkill = function (skillId) {
+    let skill = null;
+    for (const t of topics) {
+      const f = t.skills.find(s => s.id === skillId);
+      if (f) { skill = f; break; }
+    }
+    if (!skill) return;
+    if (!skill.free && !isVipUser) {
+      window.MathProVIP.openVipModal();
+      return;
+    }
+    currentSkill = skill;
+    // Nếu bài đã đạt 100% trước đó, cho làm ván mới từ 0 (huy hiệu 100% đã lưu an toàn trong progressMap)
+    const prev = progressMap[skill.id] || 0;
+    smartScore = prev >= 100 ? 0 : prev;
+    document.getElementById('topics-container').style.display = 'none';
+    document.getElementById('practice-arena').style.display = 'block';
+    document.getElementById('active-skill-title').innerText = typeof formatTopicOrSkill === 'function' ? formatTopicOrSkill(skill.title) : skill.title;
+    updateScoreUI();
+    nextQuestion();
+  };
+
+  window.restartCurrentSkill = function () {
+    smartScore = 0;
+    updateScoreUI();
+    nextQuestion();
+  };
+
+  function showMasteryScreen() {
+    const isEn = (localStorage.getItem('mathpro_lang') || 'vi') === 'en';
+    document.getElementById('q-feedback').innerText = '';
+    document.getElementById('q-text').innerHTML = `
+      <div style="padding:12px 0;">
+        <div style="font-size:60px; line-height:1.1; margin-bottom:10px;">🏆🎉</div>
+        <div style="color:#059669; font-size:24px; font-weight:800; margin-bottom:6px;">
+          ${isEn ? 'Skill Mastered! (100/100)' : 'Chinh phục thành công 100/100!'}
+        </div>
+        <div style="color:#475569; font-size:15px; font-weight:500;">
+          ${isEn ? 'Awesome job! You have earned the Gold Mastery Badge for this skill.' : 'Tuyệt vời! Bạn đã hoàn thành xuất sắc và giành Huy hiệu Vàng cho kỹ năng này.'}
+        </div>
+      </div>
+    `;
+    document.getElementById('q-options').innerHTML = `
+      <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; grid-column:1 / -1;">
+        <button class="btn-primary" style="margin:0;" onclick="exitPractice()">
+          ${isEn ? '⬅ Choose Another Skill' : '⬅ Chọn kỹ năng khác'}
+        </button>
+        <button class="opt-btn" style="padding:12px 22px; font-size:15px;" onclick="restartCurrentSkill()">
+          ${isEn ? '🔄 Practice Again' : '🔄 Luyện lại kỹ năng này'}
+        </button>
+      </div>
+    `;
+  }
+
   function nextQuestion() {
     if (!currentSkill) return;
-    currentQuestion = translateQuestionObj(generator(currentSkill.type, currentSkill.max));
+    isAnswering = false;
+    const rawQ = generator(currentSkill.type, currentSkill.max);
+    currentQuestion = typeof translateQuestionObj === 'function' ? translateQuestionObj(rawQ) : rawQ;
     document.getElementById('q-text').innerText = currentQuestion.q;
     document.getElementById('q-feedback').innerText = '';
     const optBox = document.getElementById('q-options');
@@ -846,35 +885,42 @@ window.initGradePage = function (config) {
   }
 
   async function checkAnswer(chosen) {
-    const fb = document.getElementById('q-feedback');
+    if (isAnswering) return;
+    isAnswering = true;
     const isEn = (localStorage.getItem('mathpro_lang') || 'vi') === 'en';
+    const fb = document.getElementById('q-feedback');
+
     if (String(chosen) === String(currentQuestion.ans)) {
       smartScore = Math.min(100, smartScore + 10);
-      // Khi trả lời đúng:
       fb.innerText = isEn ? '🎉 Correct! Great job!' : '🎉 Chính xác! Tuyệt vời quá!';
-
       fb.className = 'feedback-msg fb-ok';
+
       if (!isVipUser && smartScore >= 90) {
         smartScore = 90;
         saveProgress(currentSkill.id, smartScore);
         updateScoreUI();
         window.MathProVIP.openVipModal();
+        isAnswering = false;
         return;
       }
-      if (smartScore === 100) {
-        // Khi đạt 100%:
-        fb.innerText = isEn ? '🏆 Awesome! You reached 100% SmartScore!' : '🏆 Xuất sắc! Bạn đã đạt 100% điểm mục tiêu!';
+
+      if (smartScore >= 100) {
+        smartScore = 100;
+        saveProgress(currentSkill.id, 100);
+        updateScoreUI();
         launchFireworks();
+        showMasteryScreen(); // Dừng ngay ở mốc 100, không gọi nextQuestion() nữa!
+        return;
       }
     } else {
       smartScore = Math.max(0, smartScore - 5);
-      // Khi trả lời sai:
-      fb.innerText = isEn ? `❌ Not quite! Correct answer: ${currentQuestion.ans}` : `❌ Chưa đúng rồi! Đáp án đúng là: ${currentQuestion.ans}`;
+      fb.innerText = isEn ? `❌ Not quite! Answer: ${currentQuestion.ans}` : `❌ Chưa đúng rồi! Đáp án đúng là: ${currentQuestion.ans}`;
       fb.className = 'feedback-msg fb-err';
     }
+
     saveProgress(currentSkill.id, smartScore);
     updateScoreUI();
-    setTimeout(nextQuestion, 1000);
+    setTimeout(nextQuestion, 950);
   }
 
   function updateScoreUI() {

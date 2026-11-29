@@ -630,6 +630,24 @@ app.post('/api/lessons/:id/complete', async (req, res) => {
   res.json({ message: 'Đã lưu trạng thái hoàn thành bài học!' });
 });
 
+// Route hỗ trợ giọng đọc TTS chuẩn Tiếng Việt / Tiếng Anh khi trình duyệt thiếu voice nội bộ
+app.get('/api/tts', async (req, res) => {
+  try {
+    const text = String(req.query.q || '').slice(0, 200).trim();
+    const tl = req.query.lang === 'en' ? 'en' : 'vi';
+    if (!text) return res.status(400).end();
+    const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(text)}&tl=${tl}&client=tw-ob`;
+    const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+    if (!r.ok) return res.status(502).end();
+    res.setHeader('Content-Type', 'audio/mpeg');
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+    const buf = Buffer.from(await r.arrayBuffer());
+    res.send(buf);
+  } catch (err) {
+    res.status(500).end();
+  }
+});
+
 // --- API LƯU ĐIỂM SMARTSCORE (MẦM NON & LỚP 1-9) ---
 app.get('/api/skill-progress', async (req, res) => {
   if (!req.session.user) {

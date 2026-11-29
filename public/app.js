@@ -96,8 +96,24 @@ function renderCourses(courses) {
     const lblGames = lang === 'en' ? 'Games' : 'Trò chơi';
     const lblFluency = lang === 'en' ? 'Fluency' : 'Phản xạ';
 
-    const linksHtml = gradeNum >= 6
+    const linksHtml = g.includes('mầm non')
       ? `
+        <div class="ixl-row">
+          <span class="ixl-row-label">${lblMath}</span>
+          <div class="ixl-row-actions">
+            <a href="${href}?tab=skills" class="ixl-link">${lblSkills} &rsaquo;</a>
+            <span class="ixl-sep">|</span>
+            <a href="${href}?tab=videos" class="ixl-link">${lblVideos} &rsaquo;</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-row-label">${lblPractice}</span>
+          <div class="ixl-row-actions">
+            <a href="${href}?tab=games" class="ixl-link">${lblGames} &rsaquo;</a>
+          </div>
+        </div>`
+      : (gradeNum >= 6
+        ? `
         <div class="ixl-row">
           <span class="ixl-row-label">${lblMath}</span>
           <div class="ixl-row-actions">
@@ -112,7 +128,7 @@ function renderCourses(courses) {
             <a href="${href}?tab=videos" class="ixl-link">🎬 ${lblVideos} &rsaquo;</a>
           </div>
         </div>`
-      : `
+        : `
         <div class="ixl-row">
           <span class="ixl-row-label">${lblMath}</span>
           <div class="ixl-row-actions">
@@ -128,7 +144,7 @@ function renderCourses(courses) {
             <span class="ixl-sep">|</span>
             <a href="${href}?tab=fluency" class="ixl-link">${lblFluency} &rsaquo;</a>
           </div>
-        </div>`;
+        </div>`);
 
     return `
       <div class="ixl-card" style="--grade-color: ${style.color};">

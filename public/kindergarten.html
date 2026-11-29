@@ -29,11 +29,14 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 0; /* Bỏ padding để header tràn sát 2 mép màn hình */
+      padding: 0;
+      /* Bỏ padding để header tràn sát 2 mép màn hình */
     }
+
     .container {
       width: 100%;
-      max-width: 1100px; /* Mở rộng bằng đúng Lớp 1-9 */
+      max-width: 1100px;
+      /* Mở rộng bằng đúng Lớp 1-9 */
       margin: 24px auto;
       padding: 0 16px;
     }
@@ -553,20 +556,73 @@
       }
     }
 
-    .big-equation { font-size: 2.3rem; font-weight: 800; color: var(--primary); background: var(--primary-light); padding: 16px 28px; border-radius: 18px; }
-    .pos-box { display: flex; gap: 18px; padding: 18px 26px; background: #f8fafc; border: 3px solid #e2e8f0; border-radius: 18px; font-size: 3rem; }
-    .pos-box.vertical { flex-direction: column; }
-    .vnd-bill { width: 220px; height: 105px; border-radius: 14px; color: #fff; display: flex; flex-direction: column; justify-content: center; align-items: center; font-weight: 800; font-size: 1.8rem; box-shadow: 0 6px 14px rgba(0,0,0,0.15); border: 3px dashed rgba(255,255,255,0.6); }
-    .chart-table { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 380px; }
-    .chart-row { display: flex; align-items: center; gap: 12px; background: #f8fafc; padding: 10px 14px; border-radius: 12px; border: 2px solid #e2e8f0; font-size: 1.8rem; }
+    .big-equation {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 16px 28px;
+      border-radius: 18px;
+    }
+
+    .pos-box {
+      display: flex;
+      gap: 18px;
+      padding: 18px 26px;
+      background: #f8fafc;
+      border: 3px solid #e2e8f0;
+      border-radius: 18px;
+      font-size: 3rem;
+    }
+
+    .pos-box.vertical {
+      flex-direction: column;
+    }
+
+    .vnd-bill {
+      width: 220px;
+      height: 105px;
+      border-radius: 14px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-weight: 800;
+      font-size: 1.8rem;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+      border: 3px dashed rgba(255, 255, 255, 0.6);
+    }
+
+    .chart-table {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .chart-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+      font-size: 1.8rem;
+    }
+
     .topic-link-item {
       justify-content: space-between;
     }
+
     .topic-left {
       display: flex;
       align-items: center;
       gap: 10px;
     }
+
     .skill-badge {
       font-size: 0.8rem;
       font-weight: 700;
@@ -574,11 +630,13 @@
       border-radius: 999px;
       white-space: nowrap;
     }
+
     .skill-badge.mastered {
       background: #fef08a;
       color: #854d0e;
       border: 1px solid #eab308;
     }
+
     .skill-badge.progress {
       background: #e0f2fe;
       color: #0369a1;
@@ -591,6 +649,7 @@
       margin-bottom: 20px;
       flex-wrap: wrap;
     }
+
     .mode-tab {
       flex: 1;
       min-width: 140px;
@@ -604,7 +663,12 @@
       cursor: pointer;
       transition: all 0.15s;
     }
-    .mode-tab:hover { border-color: var(--primary); color: var(--primary); }
+
+    .mode-tab:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
     .mode-tab.active {
       background: var(--primary);
       color: #fff;
@@ -618,6 +682,7 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 16px;
     }
+
     .video-card {
       background: var(--card);
       border: 2px solid #e2e8f0;
@@ -627,6 +692,7 @@
       flex-direction: column;
       gap: 10px;
     }
+
     .video-thumb {
       background: #1e293b;
       color: #fff;
@@ -639,7 +705,12 @@
       font-size: 2.5rem;
       position: relative;
     }
-    .video-thumb small { font-size: 0.85rem; color: #cbd5e1; margin-top: 6px; }
+
+    .video-thumb small {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-top: 6px;
+    }
 
     /* Mini-game Bắt bóng */
     .game-box {
@@ -649,6 +720,7 @@
       padding: 24px;
       text-align: center;
     }
+
     .game-board {
       display: flex;
       justify-content: center;
@@ -658,6 +730,7 @@
       min-height: 130px;
       align-items: center;
     }
+
     .balloon-btn {
       width: 96px;
       height: 110px;
@@ -667,13 +740,18 @@
       font-size: 2rem;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: inset -6px -8px 12px rgba(0,0,0,0.15), 0 6px 14px rgba(0,0,0,0.12);
+      box-shadow: inset -6px -8px 12px rgba(0, 0, 0, 0.15), 0 6px 14px rgba(0, 0, 0, 0.12);
       transition: transform 0.15s;
     }
-    .balloon-btn:hover { transform: scale(1.08); }
+
+    .balloon-btn:hover {
+      transform: scale(1.08);
+    }
 
     @media (max-width: 700px) {
-      .video-grid { grid-template-columns: 1fr; }
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     /* Bài học bị khóa cho khách chưa đăng nhập */
@@ -681,9 +759,11 @@
       opacity: 0.72;
       background: #f8fafc;
     }
+
     .topic-link-item.locked:hover {
       background: #fff7ed;
     }
+
     .skill-badge.locked-badge {
       background: #f1f5f9;
       color: #64748b;
@@ -701,7 +781,11 @@
       padding: 16px;
       z-index: 9999;
     }
-    .lock-overlay.open { display: flex; }
+
+    .lock-overlay.open {
+      display: flex;
+    }
+
     .lock-modal {
       background: #fff;
       border-radius: 22px;
@@ -709,14 +793,16 @@
       width: 100%;
       padding: 28px 24px;
       text-align: center;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
     }
+
     .lock-actions {
       display: flex;
       gap: 10px;
       margin-top: 20px;
       flex-wrap: wrap;
     }
+
     .lock-btn {
       flex: 1;
       padding: 12px 16px;
@@ -727,6 +813,7 @@
       border: none;
       font-size: 0.95rem;
     }
+
     /* Header chuẩn UX đồng bộ với Lớp 1-9 */
     .mp-k-header {
       background: linear-gradient(135deg, #059669, #10b981);
@@ -739,6 +826,7 @@
       gap: 12px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
     }
+
     .mp-k-brand {
       display: flex;
       align-items: center;
@@ -746,21 +834,25 @@
       font-size: 20px;
       font-weight: 800;
     }
+
     .mp-k-brand a {
       color: #fff;
       text-decoration: none;
     }
+
     .mp-k-badge {
       font-size: 15px;
       font-weight: 600;
       opacity: 0.92;
     }
+
     .mp-k-actions {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
+
     .mp-k-btn {
       background: rgba(255, 255, 255, 0.18);
       color: #fff;
@@ -772,7 +864,11 @@
       font-weight: 600;
       transition: 0.2s;
     }
-    .mp-k-btn:hover { background: rgba(255, 255, 255, 0.3); }
+
+    .mp-k-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
     .mp-k-btn-home {
       background: #ffffff;
       color: #059669;
@@ -780,14 +876,18 @@
       font-weight: 800;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     }
-    .mp-k-btn-home:hover { background: #ecfdf5; transform: translateY(-1px); }
+
+    .mp-k-btn-home:hover {
+      background: #ecfdf5;
+      transform: translateY(-1px);
+    }
+
     .mp-k-btn-vip {
       background: #f59e0b;
       border-color: #f59e0b;
       color: #fff;
       font-weight: 700;
     }
-
   </style>
 </head>
 
@@ -880,13 +980,15 @@
       <div style="font-size: 3rem; margin-bottom: 8px;">🔒</div>
       <h2 style="margin: 0 0 8px; color: #1e293b;">Nội dung dành cho Thành viên</h2>
       <p style="margin: 0; color: #64748b; line-height: 1.6;">
-        Bạn đang xem bản học thử miễn phí (4/42 bài). Hãy đăng nhập tài khoản thành viên hoặc đăng ký gói học để mở khóa toàn bộ <strong>42 bài Toán Mầm non</strong>!
+        Bạn đang xem bản học thử miễn phí (4/42 bài). Hãy đăng nhập tài khoản thành viên hoặc đăng ký gói học để mở khóa
+        toàn bộ <strong>42 bài Toán Mầm non</strong>!
       </p>
       <div class="lock-actions">
         <a href="/subscribe.html" class="lock-btn" style="background: #f97316; color: #fff;">Đăng ký học ngay</a>
         <a href="/login.html" class="lock-btn" style="background: #4f46e5; color: #fff;">Đăng nhập</a>
       </div>
-      <button onclick="document.getElementById('lockModal').classList.remove('open')" style="margin-top: 14px; background: none; border: none; color: #64748b; font-weight: 600; cursor: pointer;">
+      <button onclick="document.getElementById('lockModal').classList.remove('open')"
+        style="margin-top: 14px; background: none; border: none; color: #64748b; font-weight: 600; cursor: pointer;">
         Để sau, quay lại học thử
       </button>
     </div>
@@ -1157,13 +1259,86 @@
       renderLessonList();
     };
 
-    function speakPrompt(text) {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = isEn ? "en-US" : "vi-VN";
-      utter.rate = 0.95;
-      window.speechSynthesis.speak(utter);
+    let cachedVoices = [];
+    let ttsAudio = null;
+
+    if ('speechSynthesis' in window) {
+      const loadVoices = () => { cachedVoices = window.speechSynthesis.getVoices(); };
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function cleanMathSpeech(rawText, lang) {
+      if (!rawText) return '';
+      let s = String(rawText)
+        // Loại bỏ toàn bộ emoji để không đọc tên icon bằng tiếng Anh
+        .replace(/[\p{Extended_Pictographic}\u2600-\u27BF]/gu, ' ')
+        .replace(/\n+/g, '. ');
+
+      if (lang === 'en') {
+        s = s
+          .replace(/_{2,}|\[\s*\?\s*\]/g, ' blank ')
+          .replace(/\+/g, ' plus ')
+          .replace(/\s-\s/g, ' minus ')
+          .replace(/×/g, ' times ')
+          .replace(/=/g, ' equals ')
+          .replace(/\?/g, '');
+      } else {
+        s = s
+          .replace(/_{2,}|\[\s*\?\s*\]/g, ' mấy ')
+          .replace(/\+/g, ' cộng ')
+          .replace(/\s-\s|–/g, ' trừ ')
+          .replace(/×/g, ' nhân ')
+          .replace(/=/g, ' bằng ')
+          .replace(/→/g, ' đến ');
+      }
+      return s.replace(/\s{2,}/g, ' ').trim();
+    }
+
+    function pickBestVoice(lang) {
+      if (!cachedVoices.length && 'speechSynthesis' in window) {
+        cachedVoices = window.speechSynthesis.getVoices();
+      }
+      if (lang === 'en') {
+        return (
+          cachedVoices.find(v => /en[-_]US/i.test(v.lang) && /Google|Samantha|Aria|Jenny|Zira/i.test(v.name)) ||
+          cachedVoices.find(v => /^en/i.test(v.lang)) ||
+          null
+        );
+      }
+      return (
+        cachedVoices.find(v => /^vi/i.test(v.lang) && /HoaiMy|NamMinh|Google|Linh/i.test(v.name)) ||
+        cachedVoices.find(v => /^vi/i.test(v.lang) || /vietnam/i.test(v.name)) ||
+        null
+      );
+    }
+
+    function speakPrompt(rawText) {
+      if (typeof soundEnabled !== 'undefined' && !soundEnabled) return;
+      const lang = localStorage.getItem('mathpro_lang') === 'en' ? 'en' : 'vi';
+      const cleanText = cleanMathSpeech(rawText, lang);
+      if (!cleanText) return;
+
+      // Dừng âm thanh cũ trước khi đọc câu mới
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (ttsAudio) { ttsAudio.pause(); ttsAudio = null; }
+
+      const matchedVoice = pickBestVoice(lang);
+
+      // Nếu máy có sẵn giọng bản địa đúng ngôn ngữ -> dùng Web Speech API
+      if (matchedVoice && 'speechSynthesis' in window) {
+        const utter = new SpeechSynthesisUtterance(cleanText);
+        utter.voice = matchedVoice;
+        utter.lang = matchedVoice.lang;
+        utter.rate = lang === 'vi' ? 0.92 : 0.9;
+        utter.pitch = 1.08; // Giọng tươi vui, thân thiện với trẻ mầm non
+        window.speechSynthesis.speak(utter);
+        return;
+      }
+
+      // Fallback sang /api/tts khi máy thiếu gói giọng đọc Tiếng Việt (tránh giọng Anh đọc lơ lớ)
+      ttsAudio = new Audio(`/api/tts?lang=${lang}&q=${encodeURIComponent(cleanText)}`);
+      ttsAudio.play().catch(() => { });
     }
 
     document.getElementById("speakBtn").onclick = () => {
@@ -1190,6 +1365,7 @@
       promptText.textContent = currentQuestion.prompt;
       renderVisuals(currentQuestion);
       renderOptions(currentQuestion);
+      speakPrompt(currentQuestion.prompt);
     }
 
     function renderVisuals(q) {
@@ -1317,15 +1493,19 @@
       if (answered) return;
       answered = true;
       if (selected === currentQuestion.correctAnswer) {
-        const prevScore = score;
         score = Math.min(100, score + 10);
         scoreVal.textContent = score;
         btnElement.style.borderColor = "var(--success)";
         btnElement.style.background = "var(--success-bg)";
         feedbackBox.className = "feedback ok";
-        if (prevScore < 100 && score === 100) {
-          feedbackMsg.textContent = isEn ? "🏆 AWESOME! You reached 100 points and won the Gold Medal!" : "🏆 XUẤT SẮC! Bé đã đạt 100 điểm và giành huy hiệu Vàng!";
+
+        if (score >= 100) {
           launchFireworks();
+          visualArea.innerHTML = `<div style="font-size:4.2rem;">🏆🥇🎉</div>`;
+          optionsArea.innerHTML = `<button class="next-btn" onclick="document.getElementById('backToListBtn').click()">${isEn ? '⬅ Pick Another Lesson' : '⬅ Chọn bài học khác'}</button>`;
+          feedbackBox.className = "feedback ok";
+          feedbackMsg.textContent = isEn ? "🏆 AWESOME! 100/100 Gold Medal!" : "🏆 XUẤT SẮC! Bé đạt 100 điểm và giành Huy hiệu Vàng!";
+          document.getElementById("nextBtn").style.display = "none";
         } else {
           feedbackMsg.textContent = isEn ? "🎉 Great job! That is correct!" : "🎉 Tuyệt vời! Bé trả lời chính xác rồi!";
         }
@@ -1338,7 +1518,7 @@
         feedbackMsg.textContent = isEn ? `💡 Not quite! Correct answer: ${currentQuestion.correctAnswer}` : `💡 Chưa đúng rồi! Gợi ý: ${currentQuestion.hint}`;
       }
       savedProgress[currentLesson] = { score, best: Math.max(savedProgress[currentLesson]?.best || 0, score) };
-      fetch("/api/skill-progress", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ skillId: currentLesson, score }) }).catch(() => {});
+      fetch("/api/skill-progress", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ skillId: currentLesson, score }) }).catch(() => { });
     }
 
     document.getElementById("nextBtn").onclick = loadQuestion;
@@ -1414,6 +1594,7 @@
   </script>
 </body>
 
-<canvas id="fireworksCanvas" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;"></canvas>
+<canvas id="fireworksCanvas"
+  style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;"></canvas>
 
 </html>
