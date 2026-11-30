@@ -188,6 +188,7 @@ async function initDatabase() {
       confirm_code TEXT,
       login_user TEXT,
       temp_pass TEXT,
+      voucher_code TEXT DEFAULT '',
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     );
   `);
@@ -195,6 +196,7 @@ async function initDatabase() {
   // Tự động bổ sung cột mới nếu bảng đã tồn tại từ trước
   try { await db.execute('ALTER TABLE subscriptions ADD COLUMN login_user TEXT'); } catch (e) {}
   try { await db.execute('ALTER TABLE subscriptions ADD COLUMN temp_pass TEXT'); } catch (e) {}
+  try { await db.execute("ALTER TABLE subscriptions ADD COLUMN voucher_code TEXT DEFAULT ''"); } catch (e) {}
   try { await db.execute('ALTER TABLE users ADD COLUMN vip_expires_at DATETIME'); } catch (e) {}
   try { await db.execute("ALTER TABLE users ADD COLUMN plan_type TEXT DEFAULT 'free'"); } catch (e) {}
   try { await db.execute('ALTER TABLE skill_progress ADD COLUMN grade INTEGER DEFAULT 0'); } catch (e) {}
@@ -404,7 +406,6 @@ function getUserAccessInfo(u) {
     isTrial: isTrialActive,
     accessTier: isFullVip ? 'vip' : (isTrialActive ? 'trial' : 'free'),
     freeSkillLimit: isFullVip ? 999 : (isTrialActive ? 10 : 4),
-    // Cách A: 10 chuyên đề đầu tiên (A -> J) mỗi khối lớp cho Gói Dùng Thử
     trialTopicLetters: isTrialActive
       ? ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j']
       : ['a', 'b', 'g', 't'],
@@ -796,22 +797,39 @@ app.get('/api/progress', async (req, res) => {
   }
 });
 
-// --- API ĐĂNG KÝ GÓI HỌC & XÁC NHẬN THANH TOÁN ---
+// --- API ĐĂNG KÝ GÓI HỌC & XÁC NHẬN THANH TOÁN (CÓ VOUCHER) ---
 app.post('/api/subscribe', async (req, res) => {
-  const { parentName, contact, planName, billingCycle, amount } = req.body;
+  const { orderCode: clientOrderCode, parentName, contact, planName, billingCycle, amount, voucherCode } = req.body;
   if (!parentName || !contact || !planName || amount === undefined || amount === null || amount === '') {
     return res.status(400).json({ message: 'Vui lòng điền đầy đủ thông tin.' });
   }
-  const orderCode = 'MP' + Math.floor(100000 + Math.random() * 900000);
+
+  const safeCode = (clientOrderCode && /^MP\d{6}$/i.test(String(clientOrderCode).trim()))
+    ? String(clientOrderCode).trim().toUpperCase()
+    : 'MP' + Math.floor(100000 + Math.random() * 900000);
+
+  const cleanVoucher = String(voucherCode || '').trim().toUpperCase().slice(0, 30);
+
   try {
     await db.execute({
-      sql: `INSERT INTO subscriptions (order_code, parent_name, contact, plan_name, billing_cycle, amount)
-            VALUES (?, ?, ?, ?, ?, ?)`,
-      args: [orderCode, parentName, contact, planName, billingCycle || 'monthly', Number(amount)]
+      sql: `INSERT INTO subscriptions (order_code, parent_name, contact, plan_name, billing_cycle, amount, voucher_code)
+            VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      args: [safeCode, parentName, contact, planName, billingCycle || 'monthly', Number(amount), cleanVoucher]
     });
-    res.json({ ok: true, orderCode });
+    res.json({ ok: true, orderCode: safeCode });
   } catch (err) {
-    res.status(500).json({ message: 'Lỗi tạo đơn đăng ký.' });
+    // Nếu trùng mã random hiếm gặp thì tạo mã mới
+    const retryCode = 'MP' + Math.floor(100000 + Math.random() * 900000);
+    try {
+      await db.execute({
+        sql: `INSERT INTO subscriptions (order_code, parent_name, contact, plan_name, billing_cycle, amount, voucher_code)
+              VALUES (?, ?, ?, ?, ?, ?, ?)`,
+        args: [retryCode, parentName, contact, planName, billingCycle || 'monthly', Number(amount), cleanVoucher]
+      });
+      res.json({ ok: true, orderCode: retryCode });
+    } catch (e2) {
+      res.status(500).json({ message: 'Lỗi tạo đơn đăng ký.' });
+    }
   }
 });
 
@@ -858,12 +876,12 @@ app.post('/api/admin/subscriptions/:id/approve', async (req, res) => {
     const baseDate = (oldExp && oldExp > now) ? oldExp : now;
 
     const newExpireDate = new Date(baseDate);
-    const isTrial21d = sub.billing_cycle === 'trial_21d' || /dùng thử|trial/i.test(sub.plan_name || '') || Number(sub.amount) === 0;
+    // Phân biệt chính xác Gói Dùng Thử 21 ngày với Gói VIP được áp mã Voucher 100% (amount = 0)
+    const isTrial21d = sub.billing_cycle === 'trial_21d' || /dùng thử|trial/i.test(sub.plan_name || '');
 
     let newPlanType = 'vip';
     if (isTrial21d) {
       newExpireDate.setDate(newExpireDate.getDate() + 21);
-      // Nếu user đang là VIP trả phí còn hạn thì giữ nguyên 'vip', ngược lại gán 'trial'
       newPlanType = (oldPlanType === 'vip' && oldExp && oldExp > now) ? 'vip' : 'trial';
     } else {
       const monthsToAdd = sub.billing_cycle === 'yearly' ? 12 : 1;
@@ -899,7 +917,7 @@ app.post('/api/admin/subscriptions/:id/approve', async (req, res) => {
 app.get('/api/subscribe/status/:orderCode', async (req, res) => {
   try {
     const result = await db.execute({
-      sql: 'SELECT order_code, plan_name, status, confirm_code, login_user, temp_pass FROM subscriptions WHERE order_code = ?',
+      sql: 'SELECT order_code, plan_name, status, confirm_code, login_user, temp_pass, voucher_code FROM subscriptions WHERE order_code = ?',
       args: [req.params.orderCode.trim().toUpperCase()]
     });
     if (result.rows.length === 0) {

@@ -347,7 +347,7 @@
     }
 
     function trCycle(row) {
-      if (row.billing_cycle === 'trial_21d' || /dùng thử|trial/i.test(row.plan_name || '') || Number(row.amount) === 0) {
+      if (row.billing_cycle === 'trial_21d' || /dùng thử|trial/i.test(row.plan_name || '')) {
         return t('21 ngày', '21 days');
       }
       return row.billing_cycle === 'yearly' ? t('12 tháng', '12 months') : t('1 tháng', '1 month');
@@ -363,24 +363,31 @@
           return;
         }
         tbody.innerHTML = rows.map(r => {
-          const isTrial = r.billing_cycle === 'trial_21d' || /dùng thử|trial/i.test(r.plan_name || '') || Number(r.amount) === 0;
+          const isTrial = r.billing_cycle === 'trial_21d' || /dùng thử|trial/i.test(r.plan_name || '');
+          const isFreeOrder = Number(r.amount) === 0;
+          const voucherBadge = r.voucher_code
+            ? `<br><span style="display:inline-block;margin-top:3px;background:#dcfce7;color:#166534;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:700;">🎟️ Voucher: ${r.voucher_code}</span>`
+            : '';
+
           return `
           <tr>
             <td><strong>${r.order_code}</strong></td>
             <td>${r.parent_name}</td>
             <td>${r.contact}</td>
-            <td>${trPlan(r.plan_name)} (${trCycle(r)})</td>
-            <td>${isTrial ? `<span style="color:var(--blue);font-weight:700;">0đ (${t('Miễn phí', 'Free')})</span>` : `${Number(r.amount).toLocaleString('vi-VN')}đ`}</td>
+            <td>${trPlan(r.plan_name)} (${trCycle(r)})${voucherBadge}</td>
+            <td>${isFreeOrder ? `<span style="color:var(--blue);font-weight:700;">0đ (${t('Miễn phí', 'Free')})</span>` : `${Number(r.amount).toLocaleString('vi-VN')}đ`}</td>
             <td>
               ${r.status === 'approved'
                 ? `<span class="badge b-approved">✅ ${t('Đã duyệt', 'Approved')}</span><br>${t('Mã:', 'Code:')} <b>${r.confirm_code}</b><br>${t('TK:', 'User:')} <b>${r.login_user}</b> / ${t('MK:', 'Pass:')} <b>${r.temp_pass}</b>`
                 : isTrial
                   ? `<span class="badge b-trial-pending">⏳ ${t('Chờ duyệt học thử', 'Pending Trial Approval')}</span>`
-                  : `<span class="badge b-pending">⏳ ${t('Chờ chuyển khoản', 'Pending Transfer')}</span>`}
+                  : isFreeOrder
+                    ? `<span class="badge b-trial-pending">⏳ ${t('Chờ duyệt Voucher 100%', 'Pending 100% Voucher')}</span>`
+                    : `<span class="badge b-pending">⏳ ${t('Chờ chuyển khoản', 'Pending Transfer')}</span>`}
             </td>
             <td>
               ${r.status === 'pending'
-                ? `<button class="btn ${isTrial ? 'btn-blue' : 'btn-amber'}" onclick="approveOrder(${r.id}, ${isTrial})">✅ ${t('Duyệt & Cấp TK', 'Approve & Issue Account')}</button>`
+                ? `<button class="btn ${isFreeOrder ? 'btn-blue' : 'btn-amber'}" onclick="approveOrder(${r.id}, ${isFreeOrder})">✅ ${t('Duyệt & Cấp TK', 'Approve & Issue Account')}</button>`
                 : t('Đã xong', 'Completed')}
             </td>
           </tr>`;

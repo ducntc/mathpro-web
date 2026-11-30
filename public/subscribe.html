@@ -100,9 +100,7 @@
       padding: 4px 14px;
       border-radius: 999px;
     }
-    .badge.trial-badge {
-      background: var(--blue);
-    }
+    .badge.trial-badge { background: var(--blue); }
     .plan-card h2 { font-size: 20px; font-weight: 800; }
     .price { font-size: 2.2rem; font-weight: 800; color: var(--primary); margin: 12px 0; }
     .price span { font-size: 1rem; color: var(--muted); font-weight: 500; }
@@ -124,6 +122,21 @@
     }
     .join-btn:hover { opacity: 0.92; }
 
+    .secondary-btn {
+      width: 100%;
+      padding: 11px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 10px;
+    }
+    .secondary-btn:hover { background: #e2e8f0; color: var(--text); }
+
     /* Khung tra cứu */
     .lookup-box {
       margin-top: 36px;
@@ -138,12 +151,39 @@
     /* Modal thanh toán / đăng ký */
     .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999; }
     .modal-overlay.open { display: flex; }
-    .modal { background: #fff; border-radius: 22px; max-width: 480px; width: 100%; padding: 28px; position: relative; max-height: 92vh; overflow-y: auto; }
+    .modal { background: #fff; border-radius: 22px; max-width: 490px; width: 100%; padding: 28px; position: relative; max-height: 92vh; overflow-y: auto; }
     .close-btn { position: absolute; top: 14px; right: 16px; border: none; background: none; font-size: 1.6rem; cursor: pointer; color: var(--muted); }
     .form-group { margin-bottom: 14px; }
     .form-group label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 13.5px; color: #334155; }
     .form-group input { width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 15px; outline: none; }
     .form-group input:focus { border-color: var(--primary); }
+
+    /* Khung Voucher */
+    .voucher-row { display: flex; gap: 8px; }
+    .voucher-apply-btn {
+      padding: 0 16px;
+      border-radius: 10px;
+      border: none;
+      background: #0f172a;
+      color: #fff;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+    .voucher-apply-btn:hover { background: #334155; }
+    .price-summary-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+    .price-line { display: flex; justify-content: space-between; align-items: center; margin: 4px 0; }
+    .price-final { font-size: 1.15rem; font-weight: 800; color: var(--primary); border-top: 1px dashed #cbd5e1; padding-top: 8px; margin-top: 6px; }
+
     .bank-box { background: #f0fdf4; border: 2px dashed var(--primary); border-radius: 14px; padding: 16px; text-align: center; margin-top: 12px; }
     .bank-info { text-align: left; font-size: 14px; line-height: 1.7; margin-top: 10px; background: #fff; padding: 12px; border-radius: 10px; border: 1px solid var(--border); }
     .trial-success-box { background: #f0f9ff; border: 2px dashed var(--blue); border-radius: 14px; padding: 18px; text-align: center; margin-top: 12px; }
@@ -241,11 +281,12 @@
 
   <div class="modal-overlay" id="checkoutModal">
     <div class="modal">
-      <button class="close-btn" onclick="closeModal()">&times;</button>
+      <button class="close-btn" onclick="closeModal()" title="Đóng">&times;</button>
 
-      <!-- Bước 1: Điền thông tin đăng ký -->
+      <!-- Bước 1: Điền thông tin đăng ký & Nhập mã Voucher -->
       <div id="step-form">
-        <h2 style="margin-bottom:14px;" id="modalPlanTitle">Đăng ký gói học</h2>
+        <h2 style="margin-bottom:14px; padding-right:24px;" id="modalPlanTitle">Đăng ký gói học</h2>
+
         <div class="form-group">
           <label data-vi="Họ tên phụ huynh / học sinh" data-en="Parent / Student Name">Họ tên phụ huynh / học sinh</label>
           <input type="text" id="parentName"
@@ -253,6 +294,7 @@
                  data-en-placeholder="e.g. Alex Nguyen"
                  placeholder="Ví dụ: Nguyễn Văn A" required />
         </div>
+
         <div class="form-group">
           <label data-vi="Số Zalo / Email nhận mã xác nhận" data-en="Phone / Email for Confirmation Code">Số Zalo / Email nhận mã xác nhận</label>
           <input type="text" id="contactInput"
@@ -260,10 +302,30 @@
                  data-en-placeholder="e.g. 0901234567 or email@gmail.com"
                  placeholder="Ví dụ: 0901234567 hoặc email@gmail.com" required />
         </div>
-        <button class="join-btn" id="submitOrderBtn" onclick="submitOrder()" data-vi="Tiếp tục thanh toán →" data-en="Continue to Payment →">Tiếp tục thanh toán →</button>
+
+        <!-- Khung nhập mã Voucher (chỉ hiển thị cho các gói trả phí) -->
+        <div class="form-group" id="voucherSection">
+          <label data-vi="🎟️ Mã giảm giá / Voucher (nếu có)" data-en="🎟️ Discount / Voucher Code (Optional)">🎟️ Mã giảm giá / Voucher (nếu có)</label>
+          <div class="voucher-row">
+            <input type="text" id="voucherInput"
+                   data-vi-placeholder="Nhập mã ưu đãi (VD: MATHPRO20, VIPFREE100)"
+                   data-en-placeholder="Enter voucher code (e.g. MATHPRO20)"
+                   placeholder="Nhập mã ưu đãi (VD: MATHPRO20, VIPFREE100)"
+                   style="text-transform:uppercase;"
+                   oninput="onVoucherInputChange()" />
+            <button type="button" class="voucher-apply-btn" onclick="applyVoucher()" data-vi="Áp dụng" data-en="Apply">Áp dụng</button>
+          </div>
+          <div id="voucherFeedback" style="font-size:13px; font-weight:700; margin-top:6px;"></div>
+        </div>
+
+        <!-- Tóm tắt chi phí sau khi tính Voucher -->
+        <div class="price-summary-box" id="priceSummaryBox"></div>
+
+        <button class="join-btn" id="submitOrderBtn" onclick="proceedFromForm()" data-vi="Tiếp tục thanh toán →" data-en="Continue to Payment →">Tiếp tục thanh toán →</button>
+        <button type="button" class="secondary-btn" onclick="closeModal()" data-vi="← Quay lại chọn gói khác" data-en="← Back to Plans">← Quay lại chọn gói khác</button>
       </div>
 
-      <!-- Bước 2A: Thanh toán VietQR (Dành cho Gói Cơ Bản & Gia Đình) -->
+      <!-- Bước 2A: Quét mã QR (CHƯA lưu vào DB cho tới khi khách bấm xác nhận đã chuyển khoản) -->
       <div id="step-payment" style="display:none;">
         <h2 style="margin-bottom:8px; color:var(--primary);" data-vi="Quét mã QR hoặc Chuyển khoản" data-en="Scan QR or Bank Transfer">Quét mã QR hoặc Chuyển khoản</h2>
         <div class="bank-box">
@@ -271,21 +333,22 @@
           <div class="bank-info" id="bankInfoBox"></div>
         </div>
         <p style="font-size:13.5px; color:#475569; margin:14px 0;"
-           data-vi="Sau khi chuyển khoản thành công, Quản trị viên sẽ kiểm tra và kích hoạt tài khoản VIP cho bạn trong ít phút!"
-           data-en="Once transferred, our team will verify and activate your VIP account within minutes!">
-          Sau khi chuyển khoản thành công, Quản trị viên sẽ kiểm tra và kích hoạt tài khoản VIP cho bạn trong ít phút!
+           data-vi="Sau khi chuyển khoản thành công, vui lòng bấm nút xác nhận bên dưới để Quản trị viên kích hoạt tài khoản VIP cho bạn!"
+           data-en="Once transferred, please click the confirmation button below so our team can verify and activate your VIP account!">
+          Sau khi chuyển khoản thành công, vui lòng bấm nút xác nhận bên dưới để Quản trị viên kích hoạt tài khoản VIP cho bạn!
         </p>
-        <button class="join-btn" onclick="closeModal()" data-vi="Tôi đã chuyển khoản xong" data-en="I Have Completed the Transfer">Tôi đã chuyển khoản xong</button>
+        <button class="join-btn" id="confirmTransferBtn" onclick="confirmBankTransfer()" data-vi="✅ Tôi đã chuyển khoản xong" data-en="✅ I Have Completed the Transfer">✅ Tôi đã chuyển khoản xong</button>
+        <button type="button" class="secondary-btn" onclick="backToFormStep()" data-vi="← Quay lại / Chưa thanh toán" data-en="← Back / Cancel Payment">← Quay lại / Chưa thanh toán</button>
       </div>
 
-      <!-- Bước 2B: Đăng ký thành công chờ Admin duyệt (Dành riêng cho Gói Dùng Thử 0đ) -->
+      <!-- Bước 2B: Đăng ký thành công chờ Admin duyệt (Dành cho Gói Dùng Thử 0đ hoặc Voucher 100%) -->
       <div id="step-trial-pending" style="display:none;">
-        <h2 style="margin-bottom:8px; color:var(--blue);" data-vi="🎉 Đã gửi yêu cầu học thử!" data-en="🎉 Free Trial Request Submitted!">🎉 Đã gửi yêu cầu học thử!</h2>
+        <h2 style="margin-bottom:8px; color:var(--blue);" id="pendingSuccessTitle" data-vi="🎉 Đã gửi yêu cầu đăng ký!" data-en="🎉 Registration Request Submitted!">🎉 Đã gửi yêu cầu đăng ký!</h2>
         <div class="trial-success-box" id="trialInfoBox"></div>
-        <p style="font-size:13.5px; color:#475569; margin:14px 0;"
-           data-vi="Gói Dùng Thử hoàn toàn miễn phí (không cần chuyển khoản). Quản trị viên sẽ duyệt yêu cầu và cấp tài khoản cho bạn trong ít phút!"
-           data-en="The Free Trial requires no payment. Our administrator will review and activate your account within minutes!">
-          Gói Dùng Thử hoàn toàn miễn phí (không cần chuyển khoản). Quản trị viên sẽ duyệt yêu cầu và cấp tài khoản cho bạn trong ít phút!
+        <p style="font-size:13.5px; color:#475569; margin:14px 0;" id="pendingSuccessDesc"
+           data-vi="Quản trị viên sẽ duyệt yêu cầu và cấp tài khoản cho bạn trong ít phút!"
+           data-en="Our administrator will review and activate your account within minutes!">
+          Quản trị viên sẽ duyệt yêu cầu và cấp tài khoản cho bạn trong ít phút!
         </p>
         <button class="join-btn" style="background:var(--blue);" onclick="closeModalAndCheck()" data-vi="Đóng & Kiểm tra trạng thái duyệt" data-en="Close & Check Approval Status">Đóng &amp; Kiểm tra trạng thái duyệt</button>
       </div>
@@ -308,8 +371,19 @@
       family: { monthly: 149000, yearly: 1340000, vi: "Gói Toàn Diện (Gia đình)", en: "Family Plan (All-in-One)" }
     };
 
+    // Danh sách mã giảm giá mặc định ở Frontend (đồng bộ với Backend)
+    const VOUCHERS = {
+      "MATHPRO10":  { percent: 10,  vi: "Giảm 10% học phí", en: "10% OFF" },
+      "MATHPRO20":  { percent: 20,  vi: "Giảm 20% học phí", en: "20% OFF" },
+      "MATHPRO50":  { percent: 50,  vi: "Giảm 50% học phí", en: "50% OFF" },
+      "VIPFREE100": { percent: 100, vi: "Tặng 100% học phí VIP", en: "100% OFF (Free VIP)" },
+      "BOSCH100":   { percent: 100, vi: "Ưu đãi 100% học phí VIP", en: "100% OFF (Free VIP)" }
+    };
+
     let currentBilling = "monthly";
     let selectedPlan = "basic";
+    let appliedVoucher = null; // { code, percent, vi, en }
+    let draftOrder = null;     // Lưu tạm thông tin khi đang ở bước quét QR, chưa ghi vào DB
 
     function updatePrices() {
       const trialEl = document.getElementById("price-trial");
@@ -328,26 +402,111 @@
       updatePrices();
     }
 
-    function openCheckout(planKey) {
-      selectedPlan = planKey;
-      const isTrial = planKey === "trial";
-      const amount = PRICES[planKey][currentBilling];
-      const planTitle = MP_I18N.isEn() ? PRICES[planKey].en : PRICES[planKey].vi;
+    function getPricingBreakdown() {
+      const isTrial = selectedPlan === "trial";
+      const baseAmount = isTrial ? 0 : PRICES[selectedPlan][currentBilling];
+      const discountPercent = (!isTrial && appliedVoucher) ? appliedVoucher.percent : 0;
+      const discountAmount = Math.round(baseAmount * (discountPercent / 100));
+      const finalAmount = Math.max(0, baseAmount - discountAmount);
+      return { isTrial, baseAmount, discountPercent, discountAmount, finalAmount };
+    }
+
+    function renderModalSummaryAndButton() {
+      const { isTrial, baseAmount, discountPercent, discountAmount, finalAmount } = getPricingBreakdown();
+      const planTitle = MP_I18N.isEn() ? PRICES[selectedPlan].en : PRICES[selectedPlan].vi;
+      const summaryBox = document.getElementById("priceSummaryBox");
+      const submitBtn = document.getElementById("submitOrderBtn");
 
       if (isTrial) {
         document.getElementById("modalPlanTitle").textContent = `${planTitle} - ${t("0đ (21 ngày)", "Free (21 days)")}`;
-      } else {
-        document.getElementById("modalPlanTitle").textContent = `${planTitle} - ${amount.toLocaleString("vi-VN")}đ`;
-      }
-
-      const submitBtn = document.getElementById("submitOrderBtn");
-      if (isTrial) {
+        summaryBox.style.display = "none";
         submitBtn.style.background = "var(--blue)";
         submitBtn.textContent = t("Gửi yêu cầu kích hoạt học thử →", "Submit Free Trial Request →");
+        return;
+      }
+
+      document.getElementById("modalPlanTitle").textContent = `${planTitle} - ${finalAmount.toLocaleString("vi-VN")}đ`;
+      summaryBox.style.display = "block";
+
+      if (discountPercent > 0) {
+        summaryBox.innerHTML = `
+          <div class="price-line">
+            <span style="color:var(--muted);">${t("Giá gốc:", "Original Price:")}</span>
+            <span style="text-decoration:line-through; color:var(--muted);">${baseAmount.toLocaleString("vi-VN")}đ</span>
+          </div>
+          <div class="price-line" style="color:var(--primary); font-weight:700;">
+            <span>🎁 Voucher (${appliedVoucher.code} - ${discountPercent}%):</span>
+            <span>-${discountAmount.toLocaleString("vi-VN")}đ</span>
+          </div>
+          <div class="price-line price-final">
+            <span>${t("Thành tiền thanh toán:", "Total Due:")}</span>
+            <span>${finalAmount.toLocaleString("vi-VN")}đ</span>
+          </div>
+        `;
+      } else {
+        summaryBox.innerHTML = `
+          <div class="price-line price-final" style="border-top:none; padding-top:0; margin-top:0;">
+            <span>${t("Số tiền thanh toán:", "Total Due:")}</span>
+            <span>${finalAmount.toLocaleString("vi-VN")}đ</span>
+          </div>
+        `;
+      }
+
+      if (finalAmount === 0) {
+        submitBtn.style.background = "var(--primary)";
+        submitBtn.textContent = t("🎉 Hoàn tất đăng ký VIP (Miễn phí 100%) →", "🎉 Complete VIP Registration (100% Free) →");
       } else {
         submitBtn.style.background = "var(--primary)";
         submitBtn.textContent = t("Tiếp tục thanh toán →", "Continue to Payment →");
       }
+    }
+
+    function onVoucherInputChange() {
+      const val = document.getElementById("voucherInput").value.trim().toUpperCase();
+      if (!val && appliedVoucher) {
+        appliedVoucher = null;
+        document.getElementById("voucherFeedback").textContent = "";
+        renderModalSummaryAndButton();
+      }
+    }
+
+    function applyVoucher() {
+      const code = document.getElementById("voucherInput").value.trim().toUpperCase();
+      const fb = document.getElementById("voucherFeedback");
+      if (!code) {
+        appliedVoucher = null;
+        fb.style.color = "#dc2626";
+        fb.textContent = t("Vui lòng nhập mã giảm giá!", "Please enter a voucher code!");
+        renderModalSummaryAndButton();
+        return;
+      }
+
+      const found = VOUCHERS[code];
+      if (!found) {
+        appliedVoucher = null;
+        fb.style.color = "#dc2626";
+        fb.textContent = t("❌ Mã giảm giá không hợp lệ hoặc đã hết hạn!", "❌ Invalid or expired voucher code!");
+        renderModalSummaryAndButton();
+        return;
+      }
+
+      appliedVoucher = { code, ...found };
+      fb.style.color = "var(--primary)";
+      fb.textContent = `✅ ${t("Đã áp dụng mã", "Applied")} ${code}: ${MP_I18N.isEn() ? found.en : found.vi}!`;
+      renderModalSummaryAndButton();
+    }
+
+    function openCheckout(planKey) {
+      selectedPlan = planKey;
+      appliedVoucher = null;
+      draftOrder = null;
+
+      const isTrial = planKey === "trial";
+      document.getElementById("voucherInput").value = "";
+      document.getElementById("voucherFeedback").textContent = "";
+      document.getElementById("voucherSection").style.display = isTrial ? "none" : "block";
+
+      renderModalSummaryAndButton();
 
       document.getElementById("step-form").style.display = "block";
       document.getElementById("step-payment").style.display = "none";
@@ -355,7 +514,15 @@
       document.getElementById("checkoutModal").classList.add("open");
     }
 
+    // Cho phép khách quay lại bước điền form mà KHÔNG lưu dữ liệu chờ chuyển khoản
+    function backToFormStep() {
+      draftOrder = null;
+      document.getElementById("step-payment").style.display = "none";
+      document.getElementById("step-form").style.display = "block";
+    }
+
     function closeModal() {
+      draftOrder = null;
       document.getElementById("checkoutModal").classList.remove("open");
     }
 
@@ -368,73 +535,143 @@
       }
     }
 
-    async function submitOrder() {
+    // Khi bấm nút ở Bước 1:
+    // - Nếu là Gói Dùng Thử (0đ) hoặc Voucher giảm 100% (còn 0đ): Gửi thẳng lên Server chờ Admin duyệt (không qua bước QR)
+    // - Nếu còn số tiền > 0: Chỉ hiển thị mã QR với mã đơn tạm (chưa ghi vào DB cho tới khi khách xác nhận đã chuyển khoản)
+    async function proceedFromForm() {
       const parentName = document.getElementById("parentName").value.trim();
       const contact = document.getElementById("contactInput").value.trim();
       if (!parentName || !contact) {
         return alert(t("Vui lòng nhập đầy đủ họ tên và Số điện thoại / Email!", "Please fill in your name and phone/email!"));
       }
 
-      const isTrial = selectedPlan === "trial";
-      const amount = isTrial ? 0 : PRICES[selectedPlan][currentBilling];
+      // Nếu khách có gõ mã vào ô Voucher nhưng quên bấm nút "Áp dụng", tự động kiểm tra giúp khách
+      const rawVoucherInput = document.getElementById("voucherInput").value.trim().toUpperCase();
+      if (selectedPlan !== "trial" && rawVoucherInput && (!appliedVoucher || appliedVoucher.code !== rawVoucherInput)) {
+        if (VOUCHERS[rawVoucherInput]) {
+          appliedVoucher = { code: rawVoucherInput, ...VOUCHERS[rawVoucherInput] };
+          renderModalSummaryAndButton();
+        } else {
+          return alert(t("Mã giảm giá bạn nhập không hợp lệ. Vui lòng kiểm tra lại hoặc xóa mã để tiếp tục!", "Invalid voucher code. Please check or clear the voucher input to continue!"));
+        }
+      }
+
+      const { isTrial, baseAmount, discountPercent, finalAmount } = getPricingBreakdown();
       const billingCycle = isTrial ? "trial_21d" : currentBilling;
+      const voucherCode = (!isTrial && appliedVoucher) ? appliedVoucher.code : "";
+      const tempOrderCode = "MP" + Math.floor(100000 + Math.random() * 900000);
 
-      const res = await fetch("/api/subscribe", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          parentName,
-          contact,
-          planName: PRICES[selectedPlan].vi,
-          billingCycle,
-          amount
-        })
-      });
+      draftOrder = {
+        orderCode: tempOrderCode,
+        parentName,
+        contact,
+        planName: PRICES[selectedPlan].vi,
+        planNameEn: PRICES[selectedPlan].en,
+        billingCycle,
+        baseAmount,
+        discountPercent,
+        amount: finalAmount,
+        voucherCode,
+        isTrial
+      };
 
-      const data = await res.json();
-      if (!res.ok) return alert(MP_I18N.apiMsg(data.message) || t("Có lỗi xảy ra!", "Something went wrong!"));
-
-      document.getElementById("lookupCode").value = data.orderCode;
-      document.getElementById("step-form").style.display = "none";
-
-      if (isTrial) {
-        const copyLbl = t("📋 Sao chép", "📋 Copy");
-        document.getElementById("trialInfoBox").innerHTML = `
-          <div style="font-size:14px; color:#334155; margin-bottom:8px;">
-            ${t("Mã đăng ký tài khoản học thử của bạn:", "Your Free Trial Registration Code:")}
-          </div>
-          <div style="display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
-            <span style="background:#fef08a; color:#0f172a; padding:6px 16px; border-radius:8px; font-weight:800; font-size:1.25rem; letter-spacing:1px;">${data.orderCode}</span>
-            <button type="button" onclick="copyText('${data.orderCode}', this)" style="border:1px solid var(--blue); background:#fff; color:var(--blue); padding:6px 12px; border-radius:8px; cursor:pointer; font-weight:700;">${copyLbl}</button>
-          </div>
-          <div class="bank-info" style="margin-top:8px;">
-            <div><strong>${t("Gói đăng ký:", "Plan:")}</strong> ${t(PRICES.trial.vi, PRICES.trial.en)}</div>
-            <div><strong>${t("Họ tên:", "Name:")}</strong> ${parentName}</div>
-            <div><strong>${t("Liên hệ:", "Contact:")}</strong> ${contact}</div>
-            <div><strong>${t("Chi phí:", "Cost:")}</strong> <span style="color:var(--primary); font-weight:800;">0đ (${t("Miễn phí 21 ngày", "21-Day Free Trial")})</span></div>
-            <div><strong>${t("Trạng thái:", "Status:")}</strong> <span style="color:#c2410c; font-weight:700;">⏳ ${t("Chờ Admin duyệt cấp tài khoản", "Awaiting Admin Approval")}</span></div>
-          </div>
-        `;
-        document.getElementById("step-trial-pending").style.display = "block";
+      // Trường hợp 1: Miễn phí (Gói Dùng Thử 21 ngày HOẶC Voucher giảm 100%) -> Lưu luôn vào chờ Admin duyệt
+      if (finalAmount === 0) {
+        await saveOrderToServer(draftOrder, true);
         return;
       }
 
-      const amt = Math.round(Number(amount));
-      const info = String(data.orderCode || "")
-        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^A-Za-z0-9]/g, "")
-        .slice(0, 25);
+      // Trường hợp 2: Có thanh toán (> 0đ) -> Hiển thị QR để khách chuyển khoản (CHƯA lưu vào DB)
+      const amt = Math.round(Number(finalAmount));
+      const info = String(tempOrderCode).replace(/[^A-Za-z0-9]/g, "").slice(0, 25);
       document.getElementById("vietqrImg").src = `https://img.vietqr.io/image/${BANK_CONFIG.BANK_ID}-${BANK_CONFIG.ACCOUNT_NO}-qr_only.png?amount=${amt}&addInfo=${encodeURIComponent(info)}`;
+
+      const voucherLine = voucherCode
+        ? `<div><strong>Voucher:</strong> <span style="color:var(--primary);font-weight:700;">${voucherCode} (-${discountPercent}%)</span></div>`
+        : "";
 
       document.getElementById("bankInfoBox").innerHTML = `
         <div><strong>${t("Ngân hàng:", "Bank:")}</strong> ${t(BANK_CONFIG.BANK_NAME_VI, BANK_CONFIG.BANK_NAME_EN)}</div>
         <div><strong>${t("Số tài khoản:", "Account No:")}</strong> <span style="color:var(--primary);font-weight:800;">${BANK_CONFIG.ACCOUNT_NO}</span></div>
         <div><strong>${t("Chủ tài khoản:", "Account Name:")}</strong> ${BANK_CONFIG.ACCOUNT_NAME}</div>
-        <div><strong>${t("Số tiền:", "Amount:")}</strong> ${amount.toLocaleString("vi-VN")}đ</div>
-        <div><strong>${t("Nội dung CK:", "Transfer Memo:")}</strong> <span style="background:#fef08a;padding:2px 8px;border-radius:6px;font-weight:800;">${data.orderCode}</span></div>
+        ${voucherLine}
+        <div><strong>${t("Số tiền:", "Amount:")}</strong> <span style="color:#dc2626;font-weight:800;">${finalAmount.toLocaleString("vi-VN")}đ</span></div>
+        <div><strong>${t("Nội dung CK:", "Transfer Memo:")}</strong> <span style="background:#fef08a;padding:2px 8px;border-radius:6px;font-weight:800;">${tempOrderCode}</span></div>
       `;
 
+      document.getElementById("step-form").style.display = "none";
       document.getElementById("step-payment").style.display = "block";
+    }
+
+    // Khi khách bấm "Tôi đã chuyển khoản xong" ở màn hình QR -> Chính thức lưu đơn vào DB
+    async function confirmBankTransfer() {
+      if (!draftOrder) return closeModal();
+      const btn = document.getElementById("confirmTransferBtn");
+      const oldText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = t("Đang ghi nhận đơn...", "Recording transfer...");
+      try {
+        await saveOrderToServer(draftOrder, false);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = oldText;
+      }
+    }
+
+    async function saveOrderToServer(order, showPendingModal) {
+      const res = await fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          orderCode: order.orderCode,
+          parentName: order.parentName,
+          contact: order.contact,
+          planName: order.planName,
+          billingCycle: order.billingCycle,
+          amount: order.amount,
+          voucherCode: order.voucherCode || ""
+        })
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        alert(MP_I18N.apiMsg(data.message) || t("Có lỗi xảy ra!", "Something went wrong!"));
+        return;
+      }
+
+      const finalCode = data.orderCode || order.orderCode;
+      document.getElementById("lookupCode").value = finalCode;
+      document.getElementById("step-form").style.display = "none";
+      document.getElementById("step-payment").style.display = "none";
+
+      const copyLbl = t("📋 Sao chép", "📋 Copy");
+      const isVoucher100 = !order.isTrial && order.amount === 0;
+
+      document.getElementById("pendingSuccessTitle").textContent = isVoucher100
+        ? t("🎉 Đã áp dụng Voucher 100% thành công!", "🎉 100% Voucher Applied Successfully!")
+        : order.isTrial
+          ? t("🎉 Đã gửi yêu cầu học thử!", "🎉 Free Trial Request Submitted!")
+          : t("✅ Đã ghi nhận thông tin chuyển khoản!", "✅ Transfer Recorded Successfully!");
+
+      document.getElementById("trialInfoBox").innerHTML = `
+        <div style="font-size:14px; color:#334155; margin-bottom:8px;">
+          ${t("Mã đơn đăng ký của bạn (dùng để tra cứu tài khoản):", "Your Order / Registration Code:")}
+        </div>
+        <div style="display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+          <span style="background:#fef08a; color:#0f172a; padding:6px 16px; border-radius:8px; font-weight:800; font-size:1.25rem; letter-spacing:1px;">${finalCode}</span>
+          <button type="button" onclick="copyText('${finalCode}', this)" style="border:1px solid var(--blue); background:#fff; color:var(--blue); padding:6px 12px; border-radius:8px; cursor:pointer; font-weight:700;">${copyLbl}</button>
+        </div>
+        <div class="bank-info" style="margin-top:8px;">
+          <div><strong>${t("Gói đăng ký:", "Plan:")}</strong> ${t(order.planName, order.planNameEn)}</div>
+          <div><strong>${t("Họ tên:", "Name:")}</strong> ${order.parentName}</div>
+          <div><strong>${t("Liên hệ:", "Contact:")}</strong> ${order.contact}</div>
+          ${order.voucherCode ? `<div><strong>Voucher:</strong> <span style="color:var(--primary); font-weight:800;">${order.voucherCode} (-${order.discountPercent}%)</span></div>` : ""}
+          <div><strong>${t("Thanh toán:", "Payment:")}</strong> <span style="color:var(--primary); font-weight:800;">${order.amount.toLocaleString("vi-VN")}đ</span></div>
+          <div><strong>${t("Trạng thái:", "Status:")}</strong> <span style="color:#c2410c; font-weight:700;">⏳ ${t("Chờ Admin duyệt cấp tài khoản", "Awaiting Admin Approval")}</span></div>
+        </div>
+      `;
+
+      document.getElementById("step-trial-pending").style.display = "block";
     }
 
     function copyText(text, btn) {
