@@ -196,6 +196,7 @@ async function initDatabase() {
   try { await db.execute('ALTER TABLE subscriptions ADD COLUMN login_user TEXT'); } catch (e) {}
   try { await db.execute('ALTER TABLE subscriptions ADD COLUMN temp_pass TEXT'); } catch (e) {}
   try { await db.execute('ALTER TABLE users ADD COLUMN vip_expires_at DATETIME'); } catch (e) {}
+  try { await db.execute("ALTER TABLE users ADD COLUMN plan_type TEXT DEFAULT 'free'"); } catch (e) {}
   try { await db.execute('ALTER TABLE skill_progress ADD COLUMN grade INTEGER DEFAULT 0'); } catch (e) {}
 
   // 1. Tài khoản Admin mặc định
@@ -379,6 +380,36 @@ function requireAdmin(req, res, next) {
     return res.status(403).json({ message: 'Bạn không có quyền Admin!' });
   }
   next();
+}
+
+// Hàm phụ trợ tính cấp độ truy cập của người dùng (free: 4 bài | trial: 10 bài | vip: toàn bộ)
+function getUserAccessInfo(u) {
+  if (!u) {
+    return {
+      hasAccess: false,
+      isTrial: false,
+      accessTier: 'free',
+      freeSkillLimit: 4,
+      trialTopicLetters: ['a', 'b', 'g', 't'],
+      vipExpiresAt: null
+    };
+  }
+  const isAdmin = u.role === 'admin';
+  const isActive = Boolean(u.vip_expires_at && new Date(u.vip_expires_at) > new Date());
+  const isFullVip = isAdmin || (isActive && u.plan_type !== 'trial');
+  const isTrialActive = !isFullVip && isActive && u.plan_type === 'trial';
+
+  return {
+    hasAccess: isFullVip,
+    isTrial: isTrialActive,
+    accessTier: isFullVip ? 'vip' : (isTrialActive ? 'trial' : 'free'),
+    freeSkillLimit: isFullVip ? 999 : (isTrialActive ? 10 : 4),
+    // Cách A: 10 chuyên đề đầu tiên (A -> J) mỗi khối lớp cho Gói Dùng Thử
+    trialTopicLetters: isTrialActive
+      ? ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j']
+      : ['a', 'b', 'g', 't'],
+    vipExpiresAt: u.vip_expires_at || null
+  };
 }
 
 // --- API KHÓA HỌC & BÀI HỌC ---
@@ -651,17 +682,19 @@ app.get('/api/tts', async (req, res) => {
 // --- API LƯU ĐIỂM SMARTSCORE (MẦM NON & LỚP 1-9) ---
 app.get('/api/skill-progress', async (req, res) => {
   if (!req.session.user) {
-    return res.json({ loggedIn: false, hasAccess: false, progress: {} });
+    return res.json({
+      loggedIn: false,
+      ...getUserAccessInfo(null),
+      progress: {}
+    });
   }
   try {
     const userRes = await db.execute({
-      sql: 'SELECT role, vip_expires_at FROM users WHERE id = ?',
+      sql: 'SELECT role, vip_expires_at, plan_type FROM users WHERE id = ?',
       args: [req.session.user.id]
     });
     const u = userRes.rows[0];
-    const hasAccess = Boolean(
-      u && (u.role === 'admin' || (u.vip_expires_at && new Date(u.vip_expires_at) > new Date()))
-    );
+    const accessInfo = getUserAccessInfo(u);
 
     const result = await db.execute({
       sql: 'SELECT skill_id, smart_score, best_score FROM skill_progress WHERE user_id = ?',
@@ -674,8 +707,7 @@ app.get('/api/skill-progress', async (req, res) => {
 
     res.json({
       loggedIn: true,
-      hasAccess,
-      vipExpiresAt: u?.vip_expires_at || null,
+      ...accessInfo,
       progress
     });
   } catch (err) {
@@ -816,28 +848,33 @@ app.post('/api/admin/subscriptions/:id/approve', async (req, res) => {
     });
 
     const existingUser = await db.execute({
-      sql: 'SELECT vip_expires_at FROM users WHERE LOWER(email) = LOWER(?)',
+      sql: 'SELECT vip_expires_at, plan_type FROM users WHERE LOWER(email) = LOWER(?)',
       args: [loginUser]
     });
 
     const now = new Date();
     const oldExp = existingUser.rows[0]?.vip_expires_at ? new Date(existingUser.rows[0].vip_expires_at) : null;
+    const oldPlanType = existingUser.rows[0]?.plan_type || 'free';
     const baseDate = (oldExp && oldExp > now) ? oldExp : now;
 
     const newExpireDate = new Date(baseDate);
     const isTrial21d = sub.billing_cycle === 'trial_21d' || /dùng thử|trial/i.test(sub.plan_name || '') || Number(sub.amount) === 0;
 
+    let newPlanType = 'vip';
     if (isTrial21d) {
       newExpireDate.setDate(newExpireDate.getDate() + 21);
+      // Nếu user đang là VIP trả phí còn hạn thì giữ nguyên 'vip', ngược lại gán 'trial'
+      newPlanType = (oldPlanType === 'vip' && oldExp && oldExp > now) ? 'vip' : 'trial';
     } else {
       const monthsToAdd = sub.billing_cycle === 'yearly' ? 12 : 1;
       newExpireDate.setMonth(newExpireDate.getMonth() + monthsToAdd);
+      newPlanType = 'vip';
     }
     const expireIso = newExpireDate.toISOString();
 
     await db.execute({
-      sql: 'UPDATE users SET vip_expires_at = ? WHERE LOWER(email) = LOWER(?)',
-      args: [expireIso, loginUser]
+      sql: 'UPDATE users SET vip_expires_at = ?, plan_type = ? WHERE LOWER(email) = LOWER(?)',
+      args: [expireIso, newPlanType, loginUser]
     });
 
     await db.execute({
@@ -845,7 +882,15 @@ app.post('/api/admin/subscriptions/:id/approve', async (req, res) => {
       args: [confirmCode, loginUser, rawPassword, req.params.id]
     });
 
-    res.json({ ok: true, confirmCode, loginUser, tempPass: rawPassword, expiresAt: expireIso, isTrial: isTrial21d });
+    res.json({
+      ok: true,
+      confirmCode,
+      loginUser,
+      tempPass: rawPassword,
+      expiresAt: expireIso,
+      isTrial: isTrial21d,
+      planType: newPlanType
+    });
   } catch (err) {
     res.status(500).json({ message: 'Lỗi duyệt đơn: ' + err.message });
   }
@@ -982,17 +1027,23 @@ app.post('/api/change-password', async (req, res) => {
 
 app.get('/api/me', async (req, res) => {
   if (!req.session.user) {
-    return res.json({ user: null, vip_expires_at: null });
+    return res.json({ user: null, vip_expires_at: null, plan_type: 'free', accessTier: 'free', freeSkillLimit: 4 });
   }
   try {
     const uRes = await db.execute({
-      sql: 'SELECT vip_expires_at FROM users WHERE id = ?',
+      sql: 'SELECT role, vip_expires_at, plan_type FROM users WHERE id = ?',
       args: [req.session.user.id]
     });
-    const vip_expires_at = uRes.rows[0]?.vip_expires_at || null;
-    res.json({ user: req.session.user, vip_expires_at });
+    const u = uRes.rows[0];
+    const accessInfo = getUserAccessInfo(u);
+    res.json({
+      user: req.session.user,
+      vip_expires_at: accessInfo.vipExpiresAt,
+      plan_type: u?.plan_type || 'free',
+      ...accessInfo
+    });
   } catch (err) {
-    res.json({ user: req.session.user, vip_expires_at: null });
+    res.json({ user: req.session.user, vip_expires_at: null, plan_type: 'free', accessTier: 'free', freeSkillLimit: 4 });
   }
 });
 

@@ -1,16 +1,20 @@
-// === VIP ACCESS HELPER (Dùng chung cho Skills, Lessons, Videos, Games, Fluency) ===
+// === VIP & TRIAL ACCESS HELPER (Dùng chung cho Skills, Lessons, Videos, Games, Fluency) ===
 window.MathProVIP = {
   isVipUser: false,
+  isTrialUser: false,
+  accessTier: 'free', // 'free' | 'trial' | 'vip'
 
-  isVipOrAdmin(user) {
+  isVipOrAdmin(user, planType) {
     if (!user) return false;
     if (user.role === 'admin' || user.email === 'admin@mathpro.vn') return true;
-    if (user.vip_expires_at && new Date(user.vip_expires_at) > new Date()) return true;
+    const isActive = Boolean(user.vip_expires_at && new Date(user.vip_expires_at) > new Date());
+    if (isActive && planType !== 'trial') return true;
     return false;
   },
 
   getFreeCount(total) {
     if (!total || total <= 0) return 0;
+    if (this.isTrialUser) return Math.min(total, Math.max(2, Math.ceil(total * 0.25)));
     return Math.max(1, Math.ceil(total * 0.1));
   },
 
@@ -26,8 +30,8 @@ window.MathProVIP = {
     } else {
       const lang = localStorage.getItem('mathpro_lang') || 'vi';
       const msg = lang === 'en'
-        ? '🔒 This content is for VIP Members only (Free accounts can access 10%). Go to VIP registration page?'
-        : '🔒 Nội dung này chỉ dành cho Thành viên VIP (Tài khoản thường xem miễn phí 10%). Chuyển đến trang đăng ký VIP ngay?';
+        ? '🔒 This content is for VIP Members only. Go to VIP registration page?'
+        : '🔒 Nội dung này dành cho Thành viên VIP. Chuyển đến trang nâng cấp gói học ngay?';
       if (confirm(msg)) window.location.href = '/subscribe.html';
     }
   }
@@ -95,11 +99,35 @@ const GRADE_LESSONS = {
 window.initGradePage = function (config) {
   const { grade, title, topics, generator, videos } = config;
   let isVipUser = false;
+  let isTrialUser = false;
   let currentSkill = null;
   let currentQuestion = null;
   let smartScore = 0;
   const storageKey = `mathpro_g${grade}_progress`;
   let progressMap = JSON.parse(localStorage.getItem(storageKey) || '{}');
+
+  // Cách A: Xây dựng danh sách 10 kỹ năng mở khóa cố định cho Gói Dùng Thử (21 ngày)
+  // Lấy kỹ năng đầu tiên của 10 chuyên đề đầu tiên (A -> J) mỗi khối lớp (đảm bảo đúng 10 kỹ năng)
+  const trialUnlockedIds = new Set();
+  (topics || []).forEach(tp => {
+    if (trialUnlockedIds.size < 10 && Array.isArray(tp.skills) && tp.skills.length > 0) {
+      trialUnlockedIds.add(tp.skills[0].id);
+    }
+  });
+  if (trialUnlockedIds.size < 10) {
+    (topics || []).forEach(tp => {
+      (tp.skills || []).forEach(sk => {
+        if (trialUnlockedIds.size < 10) trialUnlockedIds.add(sk.id);
+      });
+    });
+  }
+
+  // Hàm kiểm tra 1 kỹ năng có được mở khóa cho người dùng hiện tại không
+  function isSkillUnlocked(sk) {
+    if (isVipUser) return true;
+    if (isTrialUser) return trialUnlockedIds.has(sk.id) || Boolean(sk.free);
+    return Boolean(sk.free);
+  }
 
   // 1. Tiêm CSS nâng cấp cho nút Trang chủ, Tab Videos, Lessons, Games & Thẻ khóa VIP
   if (!document.getElementById('grade-engine-enhancements')) {
@@ -177,6 +205,10 @@ window.initGradePage = function (config) {
         background: #10b981; color: #fff; font-size: 11px; font-weight: 700;
         padding: 3px 9px; border-radius: 999px; z-index: 2;
       }
+      .badge-trial {
+        background: #e0f2fe; color: #0284c7; border: 1px solid #bae6fd;
+        font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      }
     `;
     document.head.appendChild(style);
   }
@@ -240,13 +272,25 @@ window.initGradePage = function (config) {
       if (res.ok) {
         const data = await res.json();
         const isAdmin = data.user && (data.user.role === 'admin' || data.user.email === 'admin@mathpro.vn');
-        const hasValidVip = data.vip_expires_at && new Date(data.vip_expires_at) > new Date();
-        if (isAdmin || hasValidVip) {
+        const hasValidSub = Boolean(data.vip_expires_at && new Date(data.vip_expires_at) > new Date());
+        const planType = data.plan_type || data.accessTier || 'free';
+
+        if (isAdmin || data.hasAccess === true || (hasValidSub && planType !== 'trial')) {
           isVipUser = true;
+          isTrialUser = false;
           window.MathProVIP.isVipUser = true;
+          window.MathProVIP.isTrialUser = false;
+          window.MathProVIP.accessTier = 'vip';
+        } else if (data.isTrial === true || (hasValidSub && planType === 'trial')) {
+          isVipUser = false;
+          isTrialUser = true;
+          window.MathProVIP.isVipUser = false;
+          window.MathProVIP.isTrialUser = true;
+          window.MathProVIP.accessTier = 'trial';
         }
       }
     } catch (e) {}
+    applyGradeI18n();
   }
 
   window.switchTab = function (tabName, btn) {
@@ -268,11 +312,9 @@ window.initGradePage = function (config) {
     let s = String(raw).replace(/\s*\(Free\)/gi, '').trim();
 
     if (!isEn) {
-      // Chế độ Tiếng Việt: Gỡ phần tiếng Anh phụ trong ngoặc đơn ở cuối (VD: "Đếm & Quy luật số (Counting)")
       return s.replace(/\s*\([A-Za-z][A-Za-z0-9\s\-&’'/.]+\)$/, '').trim();
     }
 
-    // Chế độ Tiếng Anh: Nếu cuối tiêu đề đã có sẵn tên tiếng Anh chuẩn trong ngoặc đơn thì lấy luôn
     const m = s.match(/^(.+?)\s*\(([A-Za-z][A-Za-z0-9\s\-&’'/.]+)\)$/);
     if (m && !['VIP','cm','kg','ml','ha','GCF','LCM','PEMDAS','FOIL','Mean','Median','Scalar'].includes(m[2])) {
       return m[2];
@@ -404,12 +446,26 @@ window.initGradePage = function (config) {
         <ul class="skill-list">
           ${topic.skills.map(sk => {
             const saved = progressMap[sk.id] || 0;
+            const unlocked = isSkillUnlocked(sk);
+            let badgeHtml = '';
+            if (isVipUser) {
+              badgeHtml = `<span class="badge-free">${isEn ? 'Unlocked' : 'Đã mở'}</span>`;
+            } else if (unlocked) {
+              if (isTrialUser && !sk.free) {
+                badgeHtml = `<span class="badge-trial">${isEn ? 'Trial (10)' : 'Học thử (10)'}</span>`;
+              } else {
+                badgeHtml = `<span class="badge-free">${isEn ? 'Free' : 'Miễn phí'}</span>`;
+              }
+            } else {
+              badgeHtml = `<span class="badge-vip">VIP</span>`;
+            }
+
             return `
               <li class="skill-item" onclick="startSkill('${sk.id}')">
                 <span class="skill-name">${formatTopicOrSkill(sk.title)}</span>
                 <span class="skill-meta">
                   ${saved > 0 ? `<span class="score-pill">${saved}%</span>` : ''}
-                  ${sk.free ? `<span class="badge-free">${isEn ? 'Free' : 'Miễn phí'}</span>` : `<span class="badge-vip">VIP</span>`}
+                  ${badgeHtml}
                 </span>
               </li>`;
           }).join('')}
@@ -418,7 +474,7 @@ window.initGradePage = function (config) {
     });
   }
 
-  // 3. Giao diện Tab Lessons (Lớp 6 - 9) + Khóa 90% VIP
+  // 3. Giao diện Tab Lessons (Lớp 6 - 9)
   function renderLessons() {
     const box = document.getElementById('lessons-container');
     if (!box) return;
@@ -483,7 +539,7 @@ window.initGradePage = function (config) {
     modal.classList.add('open');
   };
 
-  // 4. Giao diện Tab Videos + Khóa 90% VIP (chỉ mở 10% miễn phí)
+  // 4. Giao diện Tab Videos
   function renderVideos() {
     const box = document.getElementById('videos-container');
     if (!box) return;
@@ -526,7 +582,6 @@ window.initGradePage = function (config) {
     const v = list[idx];
     if (!v) return;
 
-    // 1. Tiêm CSS cho trình phát động (chỉ tiêm 1 lần)
     if (!document.getElementById('mp-anim-player-css')) {
       const st = document.createElement('style');
       st.id = 'mp-anim-player-css';
@@ -587,7 +642,6 @@ window.initGradePage = function (config) {
       document.head.appendChild(st);
     }
 
-    // 2. Tạo Modal nếu chưa có
     let modal = document.getElementById('video-player-modal');
     if (!modal) {
       modal = document.createElement('div');
@@ -609,7 +663,6 @@ window.initGradePage = function (config) {
       document.body.appendChild(modal);
     }
 
-    // 3. Dọn dẹp timer / giọng đọc cũ khi đóng hoặc mở bài mới
     let autoTimer = null;
     function stopAllMedia() {
       if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
@@ -632,7 +685,6 @@ window.initGradePage = function (config) {
     document.getElementById('vp-desc').innerText = v.desc || '';
     const slot = document.getElementById('vp-media-slot');
 
-    // 4. Hàm tách YouTube ID nếu có link YouTube
     function getYoutubeEmbed(url) {
       if (!url) return null;
       const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
@@ -652,7 +704,6 @@ window.initGradePage = function (config) {
       return;
     }
 
-    // 5. Trình phát Bài giảng Động Tiếng Việt (khi chưa gắn link YouTube)
     const sampleByGrade = {
       1: { visual: '3 + 4 = 7 🍎🍎🍎 + 🍎🍎🍎🍎', text: 'Gộp 3 quả táo với 4 quả táo, ta đếm được tất cả 7 quả táo.' },
       2: { visual: '25 + 17 = 42', text: 'Cộng hàng đơn vị: 5 + 7 = 12 (viết 2 nhớ 1). Cộng hàng chục: 2 + 1 + 1 = 4.' },
@@ -819,12 +870,14 @@ window.initGradePage = function (config) {
       if (f) { skill = f; break; }
     }
     if (!skill) return;
-    if (!skill.free && !isVipUser) {
+
+    // Kiểm tra quyền truy cập theo 3 cấp độ: Khách (4 bài) | Học thử 21 ngày (10 bài) | VIP (toàn bộ)
+    if (!isSkillUnlocked(skill)) {
       window.MathProVIP.openVipModal();
       return;
     }
+
     currentSkill = skill;
-    // Nếu bài đã đạt 100% trước đó, cho làm ván mới từ 0 (huy hiệu 100% đã lưu an toàn trong progressMap)
     const prev = progressMap[skill.id] || 0;
     smartScore = prev >= 100 ? 0 : prev;
     document.getElementById('topics-container').style.display = 'none';
@@ -895,7 +948,8 @@ window.initGradePage = function (config) {
       fb.innerText = isEn ? '🎉 Correct! Great job!' : '🎉 Chính xác! Tuyệt vời quá!';
       fb.className = 'feedback-msg fb-ok';
 
-      if (!isVipUser && smartScore >= 90) {
+      // Chỉ chặn ở mốc 90% đối với khách chưa đăng nhập (chưa kích hoạt gói Học thử hoặc VIP)
+      if (!isVipUser && !isTrialUser && smartScore >= 90) {
         smartScore = 90;
         saveProgress(currentSkill.id, smartScore);
         updateScoreUI();
@@ -909,7 +963,7 @@ window.initGradePage = function (config) {
         saveProgress(currentSkill.id, 100);
         updateScoreUI();
         launchFireworks();
-        showMasteryScreen(); // Dừng ngay ở mốc 100, không gọi nextQuestion() nữa!
+        showMasteryScreen();
         return;
       }
     } else {
@@ -1009,16 +1063,24 @@ window.initGradePage = function (config) {
     const ssLabel = document.querySelector('.smartscore-box span');
     if (ssLabel) ssLabel.innerText = isEn ? 'SmartScore:' : 'Điểm mục tiêu:';
 
-    // 4. Modal VIP
+    // 4. Modal VIP (Tuỳ biến thông báo cho Gói Dùng Thử vs Khách chưa đăng nhập)
     const vipTitle = document.querySelector('#vip-modal h2');
     const vipDesc = document.querySelector('#vip-modal p');
     const vipGo = document.querySelector('#vip-modal a.btn-primary');
     const vipClose = document.querySelector('#vip-modal button.opt-btn');
-    if (vipTitle) vipTitle.innerText = isEn ? 'Unlock VIP to continue!' : 'Mở khóa VIP để tiếp tục!';
-    if (vipDesc) vipDesc.innerText = isEn
-      ? 'Upgrade to VIP to unlock all 44 skills, lessons, videos & earn 100% badges!'
-      : 'Nâng cấp VIP để mở khóa toàn bộ bài học, video và nhận huy hiệu 100%!';
-    if (vipGo) vipGo.innerText = isEn ? 'Upgrade VIP Now' : 'Nâng cấp VIP ngay';
+    if (vipTitle) vipTitle.innerText = isEn ? 'Unlock Full VIP Access!' : 'Nâng cấp gói VIP để mở khóa toàn bộ!';
+    if (vipDesc) {
+      if (isTrialUser) {
+        vipDesc.innerText = isEn
+          ? 'Your 21-Day Free Trial unlocks 10 featured skills per grade. Upgrade to the Core or Family Plan to unlock all 44 skills, lessons, and videos!'
+          : 'Gói Dùng Thử (21 ngày) hỗ trợ truy cập 10 kỹ năng miễn phí mỗi khối lớp. Hãy nâng cấp lên Gói Cơ Bản hoặc Gia Đình để mở khóa toàn bộ 44 kỹ năng, bài học và video!';
+      } else {
+        vipDesc.innerText = isEn
+          ? 'Register a 21-Day Free Trial (10 skills/grade) or upgrade to VIP to unlock all 44 skills, lessons, videos & earn 100% badges!'
+          : 'Đăng ký Gói Dùng Thử 21 ngày (10 kỹ năng/khối) hoặc nâng cấp VIP để mở khóa toàn bộ bài học, video và nhận huy hiệu 100%!';
+      }
+    }
+    if (vipGo) vipGo.innerText = isEn ? 'View Plans / Upgrade' : 'Xem gói học / Nâng cấp ngay';
     if (vipClose) vipClose.innerText = isEn ? 'Close' : 'Đóng';
 
     // 5. Tiêu đề trang

@@ -754,7 +754,7 @@
       }
     }
 
-    /* Bài học bị khóa cho khách chưa đăng nhập */
+    /* Bài học bị khóa */
     .topic-link-item.locked {
       opacity: 0.72;
       background: #f8fafc;
@@ -974,14 +974,13 @@
     </section>
   </div>
 
-  <!-- MODAL KHÓA BÀI HỌC (90% DÀNH CHO THÀNH VIÊN) -->
+  <!-- MODAL KHÓA BÀI HỌC (DÀNH CHO THÀNH VIÊN VIP / HỌC THỬ) -->
   <div class="lock-overlay" id="lockModal">
     <div class="lock-modal">
       <div style="font-size: 3rem; margin-bottom: 8px;">🔒</div>
-      <h2 style="margin: 0 0 8px; color: #1e293b;">Nội dung dành cho Thành viên</h2>
-      <p style="margin: 0; color: #64748b; line-height: 1.6;">
-        Bạn đang xem bản học thử miễn phí (4/42 bài). Hãy đăng nhập tài khoản thành viên hoặc đăng ký gói học để mở khóa
-        toàn bộ <strong>42 bài Toán Mầm non</strong>!
+      <h2 id="lockModalTitle" style="margin: 0 0 8px; color: #1e293b;">Nội dung dành cho Thành viên</h2>
+      <p id="lockModalDesc" style="margin: 0; color: #64748b; line-height: 1.6;">
+        Khách chưa đăng nhập được xem thử 4/42 bài. Hãy đăng ký <strong>Gói Dùng Thử 21 ngày (mở 10 bài)</strong> hoặc nâng cấp VIP để mở khóa toàn bộ <strong>42 bài Toán Mầm non</strong>!
       </p>
       <div class="lock-actions">
         <a href="/subscribe.html" class="lock-btn" style="background: #f97316; color: #fff;">Đăng ký học ngay</a>
@@ -997,7 +996,7 @@
   <!-- 1. Nhúng bộ sinh đề từ file riêng -->
   <script src="/js/kindergartenGenerators.js"></script>
 
-  <!-- 2. Điều khiển giao diện + Đa ngôn ngữ VN/EN đồng bộ -->
+  <!-- 2. Điều khiển giao diện + Đa ngôn ngữ VN/EN + Đồng bộ 10 kỹ năng Gói Dùng Thử -->
   <script>
     const { LESSONS, GENERATORS } = window.MathProKindergarten;
     const isEn = (localStorage.getItem("mathpro_lang") || "vi") === "en";
@@ -1154,14 +1153,9 @@
       });
     }
 
-    // Đồng bộ Modal khóa VIP
     const lockModal = document.getElementById("lockModal");
-    lockModal.querySelector("h2").textContent = isEn ? "VIP Members Only" : "Nội dung dành cho Thành viên VIP";
-    lockModal.querySelector("p").innerHTML = isEn
-      ? "Free accounts can access 10% of content. Sign in or upgrade to VIP to unlock all <strong>42 Kindergarten skills & videos</strong>!"
-      : "Tài khoản thường được học thử miễn phí 10%. Hãy đăng nhập VIP hoặc đăng ký gói học để mở khóa toàn bộ <strong>42 bài Toán Mầm non</strong>!";
     const lockBtns = lockModal.querySelectorAll(".lock-btn");
-    if (lockBtns[0]) lockBtns[0].textContent = isEn ? "Upgrade VIP Now" : "Đăng ký VIP ngay";
+    if (lockBtns[0]) lockBtns[0].textContent = isEn ? "View Plans / Upgrade" : "Xem gói học / Nâng cấp";
     if (lockBtns[1]) lockBtns[1].textContent = isEn ? "Sign In" : "Đăng nhập";
     lockModal.querySelector("button").textContent = isEn ? "Maybe later" : "Để sau, quay lại học thử";
 
@@ -1181,8 +1175,37 @@
     let score = 0;
     let answered = false;
     let savedProgress = {};
-    let isLoggedIn = false;
-    const FREE_LESSONS = new Set(["a-1", "b-1", "g-1", "t-1"]);
+
+    // --- PHÂN QUYỀN 3 CẤP ĐỘ CHO KHỐI MẦM NON ---
+    // 1. Khách chưa đăng nhập (guest): 4 bài miễn phí (a-1, b-1, g-1, t-1)
+    // 2. Gói Dùng Thử 21 ngày (trial): 10 bài cố định từ A.1 đến J.1 (a-1 -> j-1)
+    // 3. Gói VIP trả phí / Admin (vip): Toàn bộ 42 bài
+    let isFullVip = false;
+    let isTrialUser = false;
+    const GUEST_FREE_LESSONS = new Set(["a-1", "b-1", "g-1", "t-1"]);
+    const TRIAL_10_LESSONS = new Set(["a-1", "b-1", "c-1", "d-1", "e-1", "f-1", "g-1", "h-1", "i-1", "j-1"]);
+
+    function isLessonUnlocked(lessonId) {
+      if (isFullVip) return true;
+      if (isTrialUser) return TRIAL_10_LESSONS.has(lessonId);
+      return GUEST_FREE_LESSONS.has(lessonId);
+    }
+
+    function updateLockModalText() {
+      const titleEl = document.getElementById("lockModalTitle");
+      const descEl = document.getElementById("lockModalDesc");
+      if (isTrialUser) {
+        titleEl.textContent = isEn ? "Upgrade to Full VIP Access" : "Nâng cấp gói VIP để mở khóa toàn bộ";
+        descEl.innerHTML = isEn
+          ? "Your <strong>21-Day Free Trial</strong> unlocks <strong>10/42 featured skills</strong> (A.1 – J.1). Upgrade to the Core or Family Plan to unlock all <strong>42 Kindergarten skills & videos</strong>!"
+          : "Tài khoản <strong>Gói Dùng Thử (21 ngày)</strong> của bạn được mở khóa <strong>10/42 kỹ năng tiêu biểu</strong> (A.1 – J.1). Hãy nâng cấp lên Gói Cơ Bản hoặc Gia Đình để mở khóa toàn bộ <strong>42 bài Toán Mầm non</strong>!";
+      } else {
+        titleEl.textContent = isEn ? "VIP / Trial Members Only" : "Nội dung dành cho Thành viên";
+        descEl.innerHTML = isEn
+          ? "Guest accounts can preview 4/42 skills. Register a <strong>21-Day Free Trial (10 skills)</strong> or upgrade to VIP to unlock all <strong>42 Kindergarten skills & videos</strong>!"
+          : "Khách chưa đăng nhập được xem thử 4/42 bài. Hãy đăng ký <strong>Gói Dùng Thử 21 ngày (mở 10 bài)</strong> hoặc nâng cấp VIP để mở khóa toàn bộ <strong>42 bài Toán Mầm non</strong>!";
+      }
+    }
 
     async function loadProgress() {
       try {
@@ -1190,12 +1213,26 @@
         const data = await progRes.json();
         const me = meRes.ok ? await meRes.json() : {};
         const isAdmin = me.user && (me.user.role === "admin" || me.user.email === "admin@mathpro.vn");
-        const hasVip = (me.vip_expires_at && new Date(me.vip_expires_at) > new Date()) || (data.loggedIn && data.hasAccess);
-        isLoggedIn = Boolean(isAdmin || hasVip);
+        const hasValidSub = Boolean(me.vip_expires_at && new Date(me.vip_expires_at) > new Date());
+        const planType = me.plan_type || data.accessTier || "free";
+
+        if (isAdmin || data.hasAccess === true || (hasValidSub && planType !== "trial")) {
+          isFullVip = true;
+          isTrialUser = false;
+        } else if (data.isTrial === true || (hasValidSub && planType === "trial")) {
+          isFullVip = false;
+          isTrialUser = true;
+        } else {
+          isFullVip = false;
+          isTrialUser = false;
+        }
+
         if (data.loggedIn) savedProgress = data.progress || {};
       } catch (e) {
-        isLoggedIn = false;
+        isFullVip = false;
+        isTrialUser = false;
       }
+      updateLockModalText();
       renderLessonList();
       renderVideos();
     }
@@ -1216,14 +1253,22 @@
         list.className = "topic-links";
 
         items.forEach(ls => {
-          const isLocked = !isLoggedIn && !FREE_LESSONS.has(ls.id);
+          const isLocked = !isLessonUnlocked(ls.id);
           const best = savedProgress[ls.id]?.best || 0;
           let badgeHtml = "";
-          if (isLocked) badgeHtml = `<span class="skill-badge locked-badge">🔒 VIP</span>`;
-          else if (best >= 100) badgeHtml = `<span class="skill-badge mastered">🏆 100</span>`;
-          else if (best >= 80) badgeHtml = `<span class="skill-badge mastered">🥇 ${best}</span>`;
-          else if (best > 0) badgeHtml = `<span class="skill-badge progress">⭐ ${best}</span>`;
-          else if (!isLoggedIn) badgeHtml = `<span class="skill-badge progress">${isEn ? "🆓 Free" : "🆓 Miễn phí"}</span>`;
+          if (isLocked) {
+            badgeHtml = `<span class="skill-badge locked-badge">🔒 VIP</span>`;
+          } else if (best >= 100) {
+            badgeHtml = `<span class="skill-badge mastered">🏆 100</span>`;
+          } else if (best >= 80) {
+            badgeHtml = `<span class="skill-badge mastered">🥇 ${best}</span>`;
+          } else if (best > 0) {
+            badgeHtml = `<span class="skill-badge progress">⭐ ${best}</span>`;
+          } else if (isTrialUser) {
+            badgeHtml = `<span class="skill-badge progress">${isEn ? "🔓 Trial (10)" : "🔓 Học thử (10)"}</span>`;
+          } else if (!isFullVip) {
+            badgeHtml = `<span class="skill-badge progress">${isEn ? "🆓 Free" : "🆓 Miễn phí"}</span>`;
+          }
 
           const row = document.createElement("div");
           row.className = "topic-link-item" + (isLocked ? " locked" : "");
@@ -1243,9 +1288,10 @@
     }
 
     function openLesson(lessonId) {
-      if (!isLoggedIn && !FREE_LESSONS.has(lessonId)) return lockModal.classList.add("open");
+      if (!isLessonUnlocked(lessonId)) return lockModal.classList.add("open");
       currentLesson = lessonId;
-      score = savedProgress[lessonId]?.score || 0;
+      const prev = savedProgress[lessonId]?.score || 0;
+      score = prev >= 100 ? 0 : prev;
       scoreVal.textContent = score;
       viewList.classList.add("hidden");
       viewPractice.classList.remove("hidden");
@@ -1348,6 +1394,7 @@
     function loadQuestion() {
       answered = false;
       feedbackBox.className = "feedback";
+      document.getElementById("nextBtn").style.display = "inline-block";
       const raw = GENERATORS[currentLesson]();
       currentQuestion = {
         ...raw,
@@ -1494,10 +1541,22 @@
       answered = true;
       if (selected === currentQuestion.correctAnswer) {
         score = Math.min(100, score + 10);
-        scoreVal.textContent = score;
         btnElement.style.borderColor = "var(--success)";
         btnElement.style.background = "var(--success-bg)";
         feedbackBox.className = "feedback ok";
+
+        // Chỉ khóa ở mốc 90% đối với khách chưa đăng nhập (chưa có Gói Dùng Thử hoặc VIP)
+        if (!isFullVip && !isTrialUser && score >= 90) {
+          score = 90;
+          scoreVal.textContent = score;
+          savedProgress[currentLesson] = { score, best: Math.max(savedProgress[currentLesson]?.best || 0, score) };
+          fetch("/api/skill-progress", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ skillId: currentLesson, score }) }).catch(() => { });
+          lockModal.classList.add("open");
+          answered = false;
+          return;
+        }
+
+        scoreVal.textContent = score;
 
         if (score >= 100) {
           launchFireworks();
@@ -1541,13 +1600,14 @@
         { title: isEn ? "Lesson 3: Visual Addition within 10" : "Bài giảng 3: Làm quen Phép cộng bằng hình ảnh", desc: isEn ? "Combine two groups of items." : "Gộp 2 nhóm đồ vật trong phạm vi 10.", emoji: "➕", youtubeId: "" },
         { title: isEn ? "Lesson 4: Reading Exact Hours" : "Bài giảng 4: Xem đồng hồ giờ đúng", desc: isEn ? "Read the hour and minute hands." : "Cách nhìn kim ngắn và kim dài.", emoji: "🕒", youtubeId: "" }
       ];
+      const freeVideoLimit = isFullVip ? 99 : (isTrialUser ? 2 : 1);
       document.getElementById("videoGrid").innerHTML = VIDEOS.map((v, idx) => {
-        const locked = !isLoggedIn && idx >= 1;
+        const locked = idx >= freeVideoLimit;
         return `
           <div class="video-card" style="${locked ? "opacity:0.78;border-style:dashed;cursor:pointer;" : ""}" onclick="${locked ? "document.getElementById('lockModal').classList.add('open')" : ""}">
             <div class="video-thumb">
               <span>${locked ? "🔒" : v.emoji}</span>
-              <small>${locked ? "VIP" : (isEn ? "Free Sample" : "Miễn phí")}</small>
+              <small>${locked ? "VIP" : (isEn ? "Unlocked" : "Miễn phí")}</small>
             </div>
             <div style="font-weight:700;font-size:1.05rem;">${v.title}</div>
             <div style="font-size:0.9rem;color:var(--muted);">${v.desc}</div>
