@@ -28,7 +28,7 @@
   }
 
   // ============================================================================
-  // 1. KHO TÀI LIỆU ĐỀ THI GỐC (PDF / SCRIBD / VIETJACK / GOOGLE DRIVE)
+  // 1. KHO TÀI LIỆU ĐỀ THI GỐC (SLIDESHARE / PDF / SCRIBD / VIETJACK / GOOGLE DRIVE)
   // ============================================================================
   const EXAM_PDF_RESOURCES = {
     1: [
@@ -38,7 +38,29 @@
       { term: 'hk2', title: '15 Đề thi Toán Lớp 1 Học kì 2 sách Kết Nối Tri Thức', source: 'Gia Sư Sư Phạm', badge: '15 Đề HK2', url: 'https://giasusupham.com.vn/tai-lieu/15-de-thi-toan-lop-1-hoc-ky-2-sach-ket-noi-tri-thuc' }
     ],
     2: [
+      {
+        term: 'hk1',
+        title: 'Tuyển tập 38 Đề thi Toán Học kì 1 Lớp 2 (toantieuhociq)',
+        source: 'SlideShare Embed',
+        badge: '38 Đề HK1',
+        url: 'https://www.slideshare.net/slideshow/38-thi-ton-hc-k-lp-2/70993161',
+        embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/NBthhnIsZjC965',
+        authorName: 'toantieuhociq',
+        authorUrl: 'https://www.slideshare.net/toantieuhociq',
+        slugTitle: '38-thi-ton-hc-k-lp-2'
+      },
       { term: 'hk1', title: 'Tuyển tập 37 Đề thi Học kì 1 Môn Toán Lớp 2', source: 'Scribd PDF', badge: '37 Đề HK1', url: 'https://www.scribd.com/document/425771322/Tuyen-Tap-37-de-Thi-Hoc-Ki-1-Mon-Toan-Lop-2' },
+      {
+        term: 'hk2',
+        title: 'Tuyển tập 49 Đề Toán Ôn tập Học kì 2 Lớp 2 (toantieuhociq)',
+        source: 'SlideShare Embed',
+        badge: '49 Đề HK2',
+        url: 'https://www.slideshare.net/slideshow/49-ton-n-tp-hc-k-ii-lp-2/70993274',
+        embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/bPEmxnfxM7ELUG',
+        authorName: 'toantieuhociq',
+        authorUrl: 'https://www.slideshare.net/toantieuhociq',
+        slugTitle: '49-ton-n-tp-hc-k-ii-lp-2'
+      },
       { term: 'hk2', title: 'Trọn bộ Đề thi Học kì 2 Môn Toán Lớp 2', source: 'Scribd PDF', badge: 'Trọn bộ HK2', url: 'https://www.scribd.com/document/757196795/tron-bo-de-thi-hoc-ki-2-mon-toan-lop-2' },
       { term: 'hk2', title: 'Đề thi Toán Lớp 2 Học kì 2 Kết nối tri thức - Đề 4', source: 'Scribd PDF', badge: 'KNTT Đề 4', url: 'https://www.scribd.com/document/768478882/de-thi-toan-lop-2-hoc-ki-2-ket-noi-tri-thuc-de-4' }
     ],
@@ -58,6 +80,190 @@
       { term: 'hk2', title: '60 Đề kiểm tra cuối Học kì 2 Toán Lớp 5', source: 'Scribd PDF', badge: '60 Đề HK2', url: 'https://www.scribd.com/document/827885597/60-%C4%91%E1%BB%81-ki%E1%BB%83m-tra-cu%E1%BB%91i-h%E1%BB%8Dc-ki-2-toan-l%E1%BB%9Bp-5' },
       { term: 'hk2', title: 'Bộ Đề thi Học kì 2 Toán Lớp 5 chuẩn cấu trúc', source: 'Scribd PDF', badge: 'Đề HK2', url: 'https://www.scribd.com/document/857995942/%C4%90%E1%BB%81-thi-H%E1%BB%8Dc-ki-2-Toan-l%E1%BB%9Bp-5' },
       { term: 'final', title: 'Kho Chuyên đề & Đề thi vào Lớp 6 Chất lượng cao (Toàn bộ Chủ đề)', source: 'Google Drive', badge: '🏆 Kho CLC Lớp 5', url: 'https://drive.google.com/drive/u/0/folders/1SyvtvzyvQX13IlcqtNnSsYH5V6d1ET1p' }
+    ],
+    6: [
+      {
+        term: 'hk2',
+        title: 'Đề thi Học kì 2 Toán 6 - Trường THCS Tân Bình',
+        source: 'SlideShare Embed',
+        badge: 'THCS Tân Bình',
+        url: 'https://www.slideshare.net/slideshow/thi-hk2-ton-6-thcs-tn-bnh/245778722',
+        embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/ndHLP8kOyZ7tjO',
+        authorName: 'Trung Tâm Gia Sư Việt Trí',
+        authorUrl: 'https://www.slideshare.net/VietTriEdu',
+        slugTitle: 'thi-hk2-ton-6-thcs-tn-bnh'
+      },
+      {
+        term: 'hk2',
+        title: 'Đề thi Học kì 2 Toán 6 - Trường THCS Điền Lư',
+        source: 'SlideShare Embed',
+        badge: 'THCS Điền Lư',
+        url: 'https://www.slideshare.net/slideshow/thi-hk2-ton-6-thcs-di-lu/245462337',
+        embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/8ElwK5ilc69E0Q',
+        authorName: 'Trung Tâm Gia Sư Việt Trí',
+        authorUrl: 'https://www.slideshare.net/VietTriEdu',
+        slugTitle: 'thi-hk2-ton-6-thcs-di-lu'
+      },
+      {
+        term: 'hk2',
+        title: 'Đề thi Học kì 2 Toán 6 - Trường THCS Phúc Lộc',
+        source: 'SlideShare Embed',
+        badge: 'THCS Phúc Lộc',
+        url: 'https://www.slideshare.net/slideshow/thi-hk2-ton-6-thcs-phc-lc/245680582',
+        embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/nNRkjfBjwnHZI5',
+        authorName: 'Trung Tâm Gia Sư Việt Trí',
+        authorUrl: 'https://www.slideshare.net/VietTriEdu',
+        slugTitle: 'thi-hk2-ton-6-thcs-phc-lc'
+      },
+      {
+        term: 'hk2',
+        title: 'Đề thi Học kì 2 Toán 6 - Trường THCS Sương Nguyệt Anh',
+        source: 'SlideShare Embed',
+        badge: 'THCS Sương Nguyệt Anh',
+        url: 'https://www.slideshare.net/slideshow/thi-hk2-ton-6-thcs-sng-nguyt-anh/245679558',
+        embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/vjT0pPxgUyV2Ho',
+        authorName: 'Trung Tâm Gia Sư Việt Trí',
+        authorUrl: 'https://www.slideshare.net/VietTriEdu',
+        slugTitle: 'thi-hk2-ton-6-thcs-sng-nguyt-anh'
+      }
+    ],
+    7: [
+      {
+        term: 'hk2',
+        title: 'Đề thi Học kì 2 Toán 7 - Trường THCS Chi Lăng',
+        source: 'SlideShare Embed',
+        badge: 'THCS Chi Lăng',
+        url: 'https://www.slideshare.net/slideshow/thi-hk2-ton-7-thcs-chi-lng/245216340',
+        embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/4NU8LYqkP9XcjE',
+        authorName: 'Trung Tâm Gia Sư Việt Trí',
+        authorUrl: 'https://www.slideshare.net/VietTriEdu',
+        slugTitle: 'thi-hk2-ton-7-thcs-chi-lng'
+      },
+      {
+        term: 'hk2',
+        title: 'Đề thi Học kì 2 Toán 7 - Trường THCS Tôn Thất Tùng',
+        source: 'SlideShare Embed',
+        badge: 'THCS Tôn Thất Tùng',
+        url: 'https://www.slideshare.net/slideshow/thi-hk2-ton-7-thcs-tn-tht-tng/245340721',
+        embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/5M74476RUltzjp',
+        authorName: 'Trung Tâm Gia Sư Việt Trí',
+        authorUrl: 'https://www.slideshare.net/VietTriEdu',
+        slugTitle: 'thi-hk2-ton-7-thcs-tn-tht-tng'
+      },
+      {
+        term: 'hk2',
+        title: 'Đề thi Học kì 2 Toán 7 - Trường THCS Tân Bình',
+        source: 'SlideShare Embed',
+        badge: 'THCS Tân Bình',
+        url: 'https://www.slideshare.net/slideshow/thi-hk2-ton-7-thcs-tn-bnh/245722062',
+        embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/i5x8yhqvy3tuIA',
+        authorName: 'Công Ty TNHH VIETTRIGROUP',
+        authorUrl: 'https://www.slideshare.net/VYNguyn276',
+        slugTitle: 'thi-hk2-ton-7-thcs-tn-bnh'
+      },
+      {
+        term: 'hk2',
+        title: 'Đề thi Học kì 2 Toán 7 - Trường THCS Lê Tấn Bê',
+        source: 'SlideShare Embed',
+        badge: 'THCS Lê Tấn Bê',
+        url: 'https://www.slideshare.net/slideshow/thi-hk2-ton-7-thcs-l-tn-b/245857145',
+        embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/CerBxlilfHCz5t',
+        authorName: 'Trung Tâm Gia Sư Việt Trí',
+        authorUrl: 'https://www.slideshare.net/VietTriEdu',
+        slugTitle: 'thi-hk2-ton-7-thcs-l-tn-b'
+      },
+      {
+        term: 'hk2',
+        title: 'Đề thi Học kì 2 Toán 7 - Trường THCS Trần Quốc Toản',
+        source: 'SlideShare Embed',
+        badge: 'THCS Trần Quốc Toản',
+        url: 'https://www.slideshare.net/slideshow/thi-hk2-ton-7-thcs-trn-quc-ton/245216291',
+        embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/9pagC4zimTIvyS',
+        authorName: 'Trung Tâm Gia Sư Việt Trí',
+        authorUrl: 'https://www.slideshare.net/VietTriEdu',
+        slugTitle: 'thi-hk2-ton-7-thcs-trn-quc-ton'
+      }
+    ],
+    8: [
+      {
+        term: 'hk2',
+        title: 'Đề thi Học kì 2 Toán 8 - Trường THCS Tôn Thất Tùng',
+        source: 'SlideShare Embed',
+        badge: 'THCS Tôn Thất Tùng',
+        url: 'https://www.slideshare.net/slideshow/thi-hk2-ton-8-thcs-tn-tht-tng-245851330/245851330',
+        embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/LUtJNfTIwkeKmC',
+        authorName: 'Trung Tâm Gia Sư Việt Trí',
+        authorUrl: 'https://www.slideshare.net/VietTriEdu',
+        slugTitle: 'thi-hk2-ton-8-thcs-tn-tht-tng-245851330'
+      },
+      {
+        term: 'hk2',
+        title: 'Đề thi Học kì 2 Toán 8 - Trường THCS Phú Thọ',
+        source: 'SlideShare Embed',
+        badge: 'THCS Phú Thọ',
+        url: 'https://www.slideshare.net/slideshow/thi-hk2-ton-8-thcs-ph-th/246015681',
+        embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/GFnz9jVKWvwp1v',
+        authorName: 'Trung Tâm Gia Sư Việt Trí',
+        authorUrl: 'https://www.slideshare.net/VietTriEdu',
+        slugTitle: 'thi-hk2-ton-8-thcs-ph-th'
+      },
+      {
+        term: 'hk2',
+        title: 'Đề thi Học kì 2 Toán 8 - Trường THPT Chuyên Trần Đại Nghĩa',
+        source: 'SlideShare Embed',
+        badge: 'Chuyên Trần Đại Nghĩa',
+        url: 'https://www.slideshare.net/slideshow/thi-hk2-ton-8-thpt-chuyn-trn-i-ngha/246015933',
+        embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/lxExUTdKQSh2ww',
+        authorName: 'Trung Tâm Gia Sư Việt Trí',
+        authorUrl: 'https://www.slideshare.net/VietTriEdu',
+        slugTitle: 'thi-hk2-ton-8-thpt-chuyn-trn-i-ngha'
+      }
+    ],
+    9: [
+      {
+        term: 'hk2',
+        title: 'Đề thi Học kì 2 Toán 9 - Trường THCS Bình Hưng Hoà',
+        source: 'SlideShare Embed',
+        badge: 'THCS Bình Hưng Hoà',
+        url: 'https://www.slideshare.net/slideshow/thi-hk2-ton-9-thcs-bnh-hng-ho-244995492/244995492',
+        embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/Hn0VVdD1YfEtlV',
+        authorName: 'Trung Tâm Gia Sư Việt Trí',
+        authorUrl: 'https://www.slideshare.net/VietTriEdu',
+        slugTitle: 'thi-hk2-ton-9-thcs-bnh-hng-ho-244995492'
+      },
+      {
+        term: 'hk2',
+        title: 'Đề thi Học kì 2 Toán 9 - Trường THCS Chánh Hưng',
+        source: 'SlideShare Embed',
+        badge: 'THCS Chánh Hưng',
+        url: 'https://www.slideshare.net/slideshow/thi-hk2-ton-9-thcs-chnh-hng/244590590',
+        embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/dWWGwO6xoJneGS',
+        authorName: 'Trung Tâm Gia Sư Việt Trí',
+        authorUrl: 'https://www.slideshare.net/VietTriEdu',
+        slugTitle: 'thi-hk2-ton-9-thcs-chnh-hng'
+      },
+      {
+        term: 'hk2',
+        title: 'Đề thi Học kì 2 Toán 9 - Trường THCS An Lạc',
+        source: 'SlideShare Embed',
+        badge: 'THCS An Lạc',
+        url: 'https://www.slideshare.net/slideshow/thi-hk2-ton-9-thcs-an-lc-244995472/244995472',
+        embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/FMTm2gP399tKDd',
+        authorName: 'Trung Tâm Gia Sư Việt Trí',
+        authorUrl: 'https://www.slideshare.net/VietTriEdu',
+        slugTitle: 'thi-hk2-ton-9-thcs-an-lc-244995472'
+      },
+      {
+        term: 'hk2',
+        title: 'Đề thi Học kì 2 Toán 9 - Trường THCS Bình Chiểu',
+        source: 'SlideShare Embed',
+        badge: 'THCS Bình Chiểu',
+        url: 'https://www.slideshare.net/slideshow/thi-hk2-ton-9-thcs-bnh-chiu-244995491/244995491',
+        embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/lbOf4vnaHhsgT2',
+        authorName: 'Trung Tâm Gia Sư Việt Trí',
+        authorUrl: 'https://www.slideshare.net/VietTriEdu',
+        slugTitle: 'thi-hk2-ton-9-thcs-bnh-chiu-244995491'
+      }
     ]
   };
 
@@ -129,7 +335,7 @@
       }
     ];
 
-    // BỘ ĐỀ THI CUỐI CẤP & CHẤT LƯỢNG CAO CHO LỚP 5 (TỔNG HỢP TỪ GOOGLE DRIVE)
+    // BỘ ĐỀ THI CUỐI CẤP & CHẤT LƯỢNG CAO CHO LỚP 5
     if (g === 5) {
       baseExams.push(
         {
@@ -177,9 +383,45 @@
       );
     }
 
-    // BỘ ĐỀ THI CUỐI CẤP / KHẢO SÁT ĐẦU CẤP CHO LỚP 6 VÀ TUYỂN SINH VÀO LỚP 10 CHO LỚP 9
+    // BỘ ĐỀ THI HỌC KÌ 2 THEO CÁC TRƯỜNG THCS/THPT CHUYÊN & ĐỀ CUỐI CẤP (LỚP 6 - LỚP 9)
     if (g === 6) {
       baseExams.push(
+        {
+          id: 'g6-hk2-tanbinh', term: 'hk2', order: 4, freeGuest: true, freeTrial: true,
+          title: 'Đề thi Học kì 2 Toán 6 - Trường THCS Tân Bình (Đề chính thức)',
+          titleEn: 'Grade 6 Semester 2 Exam - Tan Binh Middle School',
+          durationMin: 35, questionCount: 10,
+          pdfUrl: 'https://www.slideshare.net/slideshow/thi-hk2-ton-6-thcs-tn-bnh/245778722',
+          embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/ndHLP8kOyZ7tjO',
+          topics: 'Thực hiện phép tính phân số, tìm x, bài toán tỉ số phần trăm giảm giá, trung điểm đoạn thẳng & xác suất thực nghiệm'
+        },
+        {
+          id: 'g6-hk2-dienlu', term: 'hk2', order: 5, freeGuest: false, freeTrial: true,
+          title: 'Đề thi Học kì 2 Toán 6 - Trường THCS Điền Lư',
+          titleEn: 'Grade 6 Semester 2 Exam - Dien Lu Middle School',
+          durationMin: 35, questionCount: 10,
+          pdfUrl: 'https://www.slideshare.net/slideshow/thi-hk2-ton-6-thcs-di-lu/245462337',
+          embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/8ElwK5ilc69E0Q',
+          topics: 'Số thập phân âm, hai bài toán về phân số, góc nhọn - góc vuông - góc tù, trục đối xứng & tâm đối xứng'
+        },
+        {
+          id: 'g6-hk2-phucloc', term: 'hk2', order: 6, freeGuest: false, freeTrial: false,
+          title: 'Đề thi Học kì 2 Toán 6 - Trường THCS Phúc Lộc',
+          titleEn: 'Grade 6 Semester 2 Exam - Phuc Loc Middle School',
+          durationMin: 35, questionCount: 10,
+          pdfUrl: 'https://www.slideshare.net/slideshow/thi-hk2-ton-6-thcs-phc-lc/245680582',
+          embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/nNRkjfBjwnHZI5',
+          topics: 'Hỗn số, quy đồng & so sánh phân số, bài toán năng suất / khối lượng, tia nằm giữa hai tia & thống kê biểu đồ'
+        },
+        {
+          id: 'g6-hk2-suongnguyetanh', term: 'hk2', order: 7, freeGuest: false, freeTrial: false,
+          title: 'Đề thi Học kì 2 Toán 6 - Trường THCS Sương Nguyệt Anh (Phân loại Khá - Giỏi)',
+          titleEn: 'Grade 6 Semester 2 Exam - Suong Nguyet Anh Middle School',
+          durationMin: 40, questionCount: 10,
+          pdfUrl: 'https://www.slideshare.net/slideshow/thi-hk2-ton-6-thcs-sng-nguyt-anh/245679558',
+          embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/vjT0pPxgUyV2Ho',
+          topics: 'Tính hợp lý dãy phân số quy luật, bài toán lãi suất & khuyến mãi thực tế, hình học đoạn thẳng nâng cao'
+        },
         {
           id: 'g6-clc-1', term: 'final', order: 1, freeGuest: false, freeTrial: true,
           title: 'Đề khảo sát Chất lượng đầu năm & Toán Chuyên Lớp 6 - Đề số 1',
@@ -197,8 +439,126 @@
       );
     }
 
+    if (g === 7) {
+      baseExams.push(
+        {
+          id: 'g7-hk2-chilang', term: 'hk2', order: 4, freeGuest: true, freeTrial: true,
+          title: 'Đề thi Học kì 2 Toán 7 - Trường THCS Chi Lăng (Đề chính thức)',
+          titleEn: 'Grade 7 Semester 2 Exam - Chi Lang Middle School',
+          durationMin: 35, questionCount: 10,
+          pdfUrl: 'https://www.slideshare.net/slideshow/thi-hk2-ton-7-thcs-chi-lng/245216340',
+          embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/4NU8LYqkP9XcjE',
+          topics: 'Tỉ lệ thức, dãy tỉ số bằng nhau, cộng trừ đa thức một biến, các trường hợp bằng nhau của tam giác & xác suất'
+        },
+        {
+          id: 'g7-hk2-tonthattung', term: 'hk2', order: 5, freeGuest: false, freeTrial: true,
+          title: 'Đề thi Học kì 2 Toán 7 - Trường THCS Tôn Thất Tùng',
+          titleEn: 'Grade 7 Semester 2 Exam - Ton That Tung Middle School',
+          durationMin: 35, questionCount: 10,
+          pdfUrl: 'https://www.slideshare.net/slideshow/thi-hk2-ton-7-thcs-tn-tht-tng/245340721',
+          embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/5M74476RUltzjp',
+          topics: 'Đại lượng tỉ lệ thuận - tỉ lệ nghịch, nghiệm của đa thức một biến, bất đẳng thức tam giác & đường vuông góc - đường xiên'
+        },
+        {
+          id: 'g7-hk2-tanbinh', term: 'hk2', order: 6, freeGuest: false, freeTrial: false,
+          title: 'Đề thi Học kì 2 Toán 7 - Trường THCS Tân Bình',
+          titleEn: 'Grade 7 Semester 2 Exam - Tan Binh Middle School',
+          durationMin: 35, questionCount: 10,
+          pdfUrl: 'https://www.slideshare.net/slideshow/thi-hk2-ton-7-thcs-tn-bnh/245722062',
+          embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/i5x8yhqvy3tuIA',
+          topics: 'Nhân chia đa thức một biến, bài toán chia tỉ lệ thực tế, tính chất ba đường trung tuyến & trọng tâm tam giác'
+        },
+        {
+          id: 'g7-hk2-letanbe', term: 'hk2', order: 7, freeGuest: false, freeTrial: false,
+          title: 'Đề thi Học kì 2 Toán 7 - Trường THCS Lê Tấn Bê',
+          titleEn: 'Grade 7 Semester 2 Exam - Le Tan Be Middle School',
+          durationMin: 40, questionCount: 10,
+          pdfUrl: 'https://www.slideshare.net/slideshow/thi-hk2-ton-7-thcs-l-tn-b/245857145',
+          embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/CerBxlilfHCz5t',
+          topics: 'Bậc và hệ số của đa thức, đường phân giác - đường trung trực, hình hộp chữ nhật & hình lăng trụ đứng tam giác'
+        },
+        {
+          id: 'g7-hk2-tranquoctoan', term: 'hk2', order: 8, freeGuest: false, freeTrial: false,
+          title: 'Đề thi Học kì 2 Toán 7 - Trường THCS Trần Quốc Toản (Đề nâng cao)',
+          titleEn: 'Grade 7 Semester 2 Exam - Tran Quoc Toan Middle School',
+          durationMin: 40, questionCount: 10,
+          pdfUrl: 'https://www.slideshare.net/slideshow/thi-hk2-ton-7-thcs-trn-quc-ton/245216291',
+          embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/9pagC4zimTIvyS',
+          topics: 'Tìm giá trị lớn nhất/nhỏ nhất của đa thức, chứng minh hình học tam giác cân - tam giác đều & bài toán thực tế nâng cao'
+        }
+      );
+    }
+
+    if (g === 8) {
+      baseExams.push(
+        {
+          id: 'g8-hk2-tonthattung', term: 'hk2', order: 4, freeGuest: true, freeTrial: true,
+          title: 'Đề thi Học kì 2 Toán 8 - Trường THCS Tôn Thất Tùng (Đề chính thức)',
+          titleEn: 'Grade 8 Semester 2 Exam - Ton That Tung Middle School',
+          durationMin: 40, questionCount: 10,
+          pdfUrl: 'https://www.slideshare.net/slideshow/thi-hk2-ton-8-thcs-tn-tht-tng-245851330/245851330',
+          embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/LUtJNfTIwkeKmC',
+          topics: 'Phương trình bậc nhất một ẩn, hàm số bậc nhất y = ax + b, định lý Thalès, tam giác đồng dạng & xác suất'
+        },
+        {
+          id: 'g8-hk2-phutho', term: 'hk2', order: 5, freeGuest: false, freeTrial: true,
+          title: 'Đề thi Học kì 2 Toán 8 - Trường THCS Phú Thọ',
+          titleEn: 'Grade 8 Semester 2 Exam - Phu Tho Middle School',
+          durationMin: 40, questionCount: 10,
+          pdfUrl: 'https://www.slideshare.net/slideshow/thi-hk2-ton-8-thcs-ph-th/246015681',
+          embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/GFnz9jVKWvwp1v',
+          topics: 'Rút gọn phân thức đại số, giải bài toán bằng cách lập phương trình chuyển động/năng suất, tính chất đường phân giác & định lý Pythagore'
+        },
+        {
+          id: 'g8-hk2-trandaiinghia', term: 'hk2', order: 6, freeGuest: false, freeTrial: false,
+          title: 'Đề thi Học kì 2 Toán 8 - Trường THPT Chuyên Trần Đại Nghĩa (Đề Chuyên & Phân loại Giỏi)',
+          titleEn: 'Grade 8 Semester 2 Honors Exam - Tran Dai Nghia High School for the Gifted',
+          durationMin: 45, questionCount: 10,
+          pdfUrl: 'https://www.slideshare.net/slideshow/thi-hk2-ton-8-thpt-chuyn-trn-i-ngha/246015933',
+          embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/lxExUTdKQSh2ww',
+          topics: 'Phương trình chứa ẩn ở mẫu & giá trị tuyệt đối, bất đẳng thức Cauchy/bình phương, tỉ số diện tích tam giác đồng dạng & hình chóp đều'
+        }
+      );
+    }
+
     if (g === 9) {
       baseExams.push(
+        {
+          id: 'g9-hk2-binhhunghoa', term: 'hk2', order: 4, freeGuest: true, freeTrial: true,
+          title: 'Đề thi Học kì 2 Toán 9 - Trường THCS Bình Hưng Hoà (Đề chính thức)',
+          titleEn: 'Grade 9 Semester 2 Exam - Binh Hung Hoa Middle School',
+          durationMin: 45, questionCount: 10,
+          pdfUrl: 'https://www.slideshare.net/slideshow/thi-hk2-ton-9-thcs-bnh-hng-ho-244995492/244995492',
+          embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/Hn0VVdD1YfEtlV',
+          topics: 'Hệ phương trình bậc nhất hai ẩn, Parabol (P) & đường thẳng (d), định lý Vi-ét, tứ giác nội tiếp & thể tích hình trụ'
+        },
+        {
+          id: 'g9-hk2-chanhhung', term: 'hk2', order: 5, freeGuest: false, freeTrial: true,
+          title: 'Đề thi Học kì 2 Toán 9 - Trường THCS Chánh Hưng',
+          titleEn: 'Grade 9 Semester 2 Exam - Chanh Hung Middle School',
+          durationMin: 45, questionCount: 10,
+          pdfUrl: 'https://www.slideshare.net/slideshow/thi-hk2-ton-9-thcs-chnh-hng/244590590',
+          embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/dWWGwO6xoJneGS',
+          topics: 'Phương trình bậc hai một ẩn, biểu thức đối xứng nghiệm Vi-ét, bài toán thực tế lãi suất/tiền điện, góc nội tiếp & hình nón'
+        },
+        {
+          id: 'g9-hk2-anlac', term: 'hk2', order: 6, freeGuest: false, freeTrial: false,
+          title: 'Đề thi Học kì 2 Toán 9 - Trường THCS An Lạc',
+          titleEn: 'Grade 9 Semester 2 Exam - An Lac Middle School',
+          durationMin: 45, questionCount: 10,
+          pdfUrl: 'https://www.slideshare.net/slideshow/thi-hk2-ton-9-thcs-an-lc-244995472/244995472',
+          embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/FMTm2gP399tKDd',
+          topics: 'Giải bài toán bằng cách lập hệ phương trình, hàm số bậc nhất thực tế, độ dài cung tròn - diện tích quạt tròn & hình cầu'
+        },
+        {
+          id: 'g9-hk2-binhchieu', term: 'hk2', order: 7, freeGuest: false, freeTrial: false,
+          title: 'Đề thi Học kì 2 Toán 9 - Trường THCS Bình Chiểu (Đề phân hóa Điểm 9 - 10)',
+          titleEn: 'Grade 9 Semester 2 Exam - Binh Chieu Middle School',
+          durationMin: 45, questionCount: 10,
+          pdfUrl: 'https://www.slideshare.net/slideshow/thi-hk2-ton-9-thcs-bnh-chiu-244995491/244995491',
+          embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/lbOf4vnaHhsgT2',
+          topics: 'Tham số m trong định lý Vi-ét, phương trình quy về bậc hai, tiếp tuyến - cát tuyến đường tròn & cực trị hình học'
+        },
         {
           id: 'g9-ts10-1', term: 'final', order: 1, freeGuest: false, freeTrial: true,
           title: 'Đề thi thử Tuyển sinh vào Lớp 10 THPT - Đề số 1 (Chuẩn cấu trúc Sở GD&ĐT)',
@@ -291,7 +651,6 @@
           exp: `Vì 2 < 5 < 7 < 9 nên dãy 2, 5, 7, 9 được xếp từ bé đến lớn.`
         });
       } else {
-        // HK2 Lớp 1
         const t1 = rand(2, 8), o1 = rand(1, 9);
         const num1 = t1 * 10 + o1;
         questions.push({
@@ -417,7 +776,6 @@
           exp: `Độ dài đường gấp khúc bằng tổng độ dài các đoạn thẳng: ${s1} + ${s2} + ${s3} = ${s1 + s2 + s3} (cm).`
         });
       } else {
-        // HK2 Lớp 2
         const f1 = pick([2, 5]), f2 = rand(4, 9);
         questions.push({
           q: `Câu 1: Kết quả của phép nhân ${f1} × ${f2} là:`,
@@ -545,7 +903,6 @@
           exp: `Cạnh hình vuông = Chu vi : 4 = 36 : 4 = 9 (cm).`
         });
       } else {
-        // HK2 Lớp 3
         const l1 = rand(9, 16), w1 = rand(5, 8);
         questions.push({
           q: `Câu 1: Một hình chữ nhật có chiều dài ${l1}cm, chiều rộng ${w1}cm. Diện tích hình chữ nhật đó là:`,
@@ -611,7 +968,6 @@
     if (g === 4) {
       if (term === 'hk1') {
         const a1 = rand(12, 24) * 2, b1 = rand(15, 29) * 2, c1 = rand(10, 20) * 2;
-        const avg1 = (a1 + b1 + c1) / 3;
         const n3 = a1 + b1 + c1 - (a1 + b1 + c1) % 3;
         const cAdj = n3 - a1 - b1;
         const trueAvg = (a1 + b1 + cAdj) / 3;
@@ -678,7 +1034,6 @@
           exp: `Lớp nghìn gồm các chữ số 832, trong đó chữ số 8 đứng ở hàng trăm nghìn.`
         });
       } else {
-        // HK2 Lớp 4 (Phân số, Hình bình hành, Hình thoi)
         const fFactor = rand(4, 9);
         questions.push({
           q: `Câu 1: Rút gọn phân số ${3 * fFactor}/${5 * fFactor} về phân số tối giản ta được:`,
@@ -851,7 +1206,6 @@
         return questions;
       }
 
-      // --- CÁC CHUYÊN ĐỀ THI VÀO LỚP 6 CHẤT LƯỢNG CAO (TỪ KHO GOOGLE DRIVE) ---
       if (id === 'g5-clc-1') {
         return [
           { q: 'Câu 1 (Dãy phân số quy luật): Tính tổng S = 1/(1×2) + 1/(2×3) + 1/(3×4) + ... + 1/(9×10):', opts: ['9/10', '10/11', '8/9', '1/10'], ans: '9/10', exp: 'Khử liên tiếp: S = (1 - 1/2) + (1/2 - 1/3) + ... + (1/9 - 1/10) = 1 - 1/10 = 9/10.' },
@@ -927,7 +1281,6 @@
         ];
       }
 
-      // Đề tổng hợp thi thử vào Lớp 6 CLC (g5-clc-6)
       return [
         { q: 'Câu 1: Tính nhanh: A = (2025 × 2026 - 1) / (2024 × 2026 + 2025):', opts: ['1', '2', '2025/2026', '0'], ans: '1', exp: 'Tử số = (2024 + 1) × 2026 - 1 = 2024 × 2026 + 2025 = Mẫu số ⇒ A = 1.' },
         { q: 'Câu 2: Tính tổng S = 1/(2×4) + 1/(4×6) + 1/(6×8) + ... + 1/(18×20):', opts: ['9/40', '9/20', '19/40', '1/20'], ans: '9/40', exp: 'S = (1/2) × (1/2 - 1/4 + 1/4 - 1/6 + ... + 1/18 - 1/20) = (1/2) × (1/2 - 1/20) = (1/2) × (9/20) = 9/40.' },
@@ -942,8 +1295,50 @@
       ];
     }
 
-    // --- LỚP 6 ĐẾN LỚP 9 (TỔNG HỢP HK1, HK2 & THI CUỐI CẤP) ---
+    // --- LỚP 6 ĐẾN LỚP 9 (CHUYÊN BIỆT THEO TỪNG ĐỀ TRƯỜNG THCS/THPT CHUYÊN, HK1, HK2 & CUỐI CẤP) ---
     if (g === 6) {
+      if (id === 'g6-hk2-tanbinh') {
+        return [
+          { q: 'Câu 1 (THCS Tân Bình): Kết quả rút gọn của phép tính phân số (-3/7) + (5/14) là:', opts: ['-1/14', '1/14', '-11/14', '2/21'], ans: '-1/14', exp: 'Quy đồng mẫu số 14: (-6/14) + (5/14) = -1/14.' },
+          { q: 'Câu 2: Tính hợp lý biểu thức A = (5/9) × (7/13) + (5/9) × (9/13) - (5/9) × (3/13):', opts: ['5/9', '13/9', '5/13', '1'], ans: '5/9', exp: 'Đặt 5/9 làm thừa số chung: A = (5/9) × (7/13 + 9/13 - 3/13) = (5/9) × (13/13) = 5/9.' },
+          { q: 'Câu 3: Tìm x, biết: x - 2/5 = 3/10:', opts: ['x = 7/10', 'x = 1/10', 'x = 5/15', 'x = -1/10'], ans: 'x = 7/10', exp: 'x = 3/10 + 2/5 = 3/10 + 4/10 = 7/10.' },
+          { q: 'Câu 4: Tìm x, biết: (3/4)x + 1/2 = -1/4:', opts: ['x = -1', 'x = 1', 'x = -3/4', 'x = -9/16'], ans: 'x = -1', exp: '(3/4)x = -1/4 - 1/2 = -3/4 ⇒ x = (-3/4) : (3/4) = -1.' },
+          { q: 'Câu 5: Một quyển sách giá 120.000đ được giảm giá 15% nhân dịp Quốc tế Thiếu nhi. Số tiền phải trả sau khi giảm là:', opts: ['102.000đ', '105.000đ', '98.000đ', '18.000đ'], ans: '102.000đ', exp: 'Giá sau khi giảm = 120.000 × (100% - 15%) = 120.000 × 85% = 102.000đ.' },
+          { q: 'Câu 6: Lớp 6A có 40 học sinh. Cuối năm học có 30% số học sinh đạt loại Giỏi, 1/2 số học sinh cả lớp đạt loại Khá, còn lại là Đạt. Số học sinh xếp loại Đạt là:', opts: ['8 học sinh', '12 học sinh', '20 học sinh', '6 học sinh'], ans: '8 học sinh', exp: 'Số HS Giỏi = 40 × 30% = 12; Số HS Khá = 40 × 1/2 = 20. Số HS Đạt = 40 - (12 + 20) = 8 (học sinh).' },
+          { q: 'Câu 7: Làm tròn số thập phân -45,678 đến hàng phần mười ta được:', opts: ['-45,7', '-45,6', '-45,68', '-46'], ans: '-45,7', exp: 'Chữ số hàng phần trăm là 7 (≥ 5) nên làm tròn hàng phần mười được -45,7.' },
+          { q: 'Câu 8: Trên tia Ox lấy hai điểm A và B sao cho OA = 4cm, OB = 8cm. Khẳng định nào sau đây là ĐÚNG?', opts: ['A là trung điểm của đoạn thẳng OB', 'O là trung điểm của AB', 'B là trung điểm của OA', 'AB = 12cm'], ans: 'A là trung điểm của đoạn thẳng OB', exp: 'A nằm giữa O và B (vì 4cm < 8cm) và AB = 8 - 4 = 4cm = OA nên A là trung điểm của OB.' },
+          { q: 'Câu 9: Góc có số đo bằng 90° là góc gì?', opts: ['Góc vuông', 'Góc nhọn', 'Góc tù', 'Góc bẹt'], ans: 'Góc vuông', exp: 'Góc vuông có số đo đúng bằng 90°.' },
+          { q: 'Câu 10: Gieo một con xúc xắc 6 mặt 30 lần thì thấy mặt 6 chấm xuất hiện 5 lần. Xác suất thực nghiệm xuất hiện mặt 6 chấm là:', opts: ['1/6', '5/6', '1/5', '1/30'], ans: '1/6', exp: 'Xác suất thực nghiệm = 5/30 = 1/6.' }
+        ];
+      }
+      if (id === 'g6-hk2-dienlu') {
+        return [
+          { q: 'Câu 1 (THCS Điền Lư): Phân số nghịch đảo của phân số -4/9 là:', opts: ['-9/4', '4/9', '9/4', '-4/9'], ans: '-9/4', exp: 'Tích hai số nghịch đảo bằng 1 nên nghịch đảo của -4/9 là -9/4.' },
+          { q: 'Câu 2: Viết hỗn số 3 và 2/5 dưới dạng phân số ta được:', opts: ['17/5', '11/5', '6/5', '15/5'], ans: '17/5', exp: '3 + 2/5 = (3 × 5 + 2)/5 = 17/5.' },
+          { q: 'Câu 3: Tính giá trị biểu thức: (-2,5) × 4 + 13,5 : 1,5:', opts: ['-1', '19', '1', '-19'], ans: '-1', exp: '(-2,5) × 4 = -10; 13,5 : 1,5 = 9. Vậy -10 + 9 = -1.' },
+          { q: 'Câu 4: Biết 3/5 quả dưa hấu nặng 2,4 kg. Hỏi cả quả dưa hấu đó nặng bao nhiêu ki-lô-gam?', opts: ['4 kg', '1,44 kg', '3,6 kg', '4,5 kg'], ans: '4 kg', exp: 'Khối lượng quả dưa hấu = 2,4 : (3/5) = 2,4 × 5 : 3 = 4 (kg).' },
+          { q: 'Câu 5: Tỉ số phần trăm của 1,2 giờ và 3 giờ là:', opts: ['40%', '30%', '25%', '60%'], ans: '40%', exp: '(1,2 : 3) × 100% = 0,4 × 100% = 40%.' },
+          { q: 'Câu 6: Trong các hình sau: Hình chữ nhật, Hình bình hành, Hình thang cân, Hình tam giác đều — hình nào có TÂM ĐỐI XỨNG nhưng không có trục đối xứng?', opts: ['Hình bình hành', 'Hình chữ nhật', 'Hình thang cân', 'Hình tam giác đều'], ans: 'Hình bình hành', exp: 'Hình bình hành nhận giao điểm hai đường chéo làm tâm đối xứng nhưng không có trục đối xứng.' },
+          { q: 'Câu 7: Cho đoạn thẳng MN = 10cm, điểm I là trung điểm của MN. Điểm K là trung điểm của MI. Độ dài đoạn thẳng MK là:', opts: ['2,5 cm', '5 cm', '7,5 cm', '4 cm'], ans: '2,5 cm', exp: 'MI = MN : 2 = 5cm. Vì K là trung điểm MI nên MK = MI : 2 = 2,5 (cm).' },
+          { q: 'Câu 8: Cho góc xOy = 115°. Góc xOy thuộc loại góc nào?', opts: ['Góc tù', 'Góc nhọn', 'Góc vuông', 'Góc bẹt'], ans: 'Góc tù', exp: '90° < 115° < 180° nên góc xOy là góc tù.' },
+          { q: 'Câu 9: Trong hộp có 1 quả bóng xanh, 1 quả bóng đỏ và 1 quả bóng vàng. Lấy ngẫu nhiên 1 quả bóng, tập hợp các kết quả có thể xảy ra là:', opts: ['{Xanh; Đỏ; Vàng}', '{Xanh; Đỏ}', '{Đỏ; Vàng}', '{Xanh}'], ans: '{Xanh; Đỏ; Vàng}', exp: 'Có 3 màu bóng trong hộp nên tập hợp kết quả có thể là {Xanh; Đỏ; Vàng}.' },
+          { q: 'Câu 10: Tính tổng dãy phân số: S = 1/(2×3) + 1/(3×4) + 1/(4×5) + 1/(5×6):', opts: ['1/3', '1/2', '5/6', '2/3'], ans: '1/3', exp: 'S = 1/2 - 1/3 + 1/3 - 1/4 + 1/4 - 1/5 + 1/5 - 1/6 = 1/2 - 1/6 = 2/6 = 1/3.' }
+        ];
+      }
+      if (id === 'g6-hk2-phucloc' || id === 'g6-hk2-suongnguyetanh') {
+        return [
+          { q: 'Câu 1 (THCS Phúc Lộc & Sương Nguyệt Anh): Kết quả của phép tính (7/12 - 5/8) : (1/6) là:', opts: ['-1/4', '1/4', '-1/24', '1/6'], ans: '-1/4', exp: '7/12 - 5/8 = 14/24 - 15/24 = -1/24. Chia cho 1/6 tức nhân 6: (-1/24) × 6 = -1/4.' },
+          { q: 'Câu 2: Tìm x, biết: (2x - 1)/6 = -3/2:', opts: ['x = -4', 'x = 4', 'x = -5', 'x = -8'], ans: 'x = -4', exp: '2x - 1 = (-3/2) × 6 = -9 ⇒ 2x = -8 ⇒ x = -4.' },
+          { q: 'Câu 3: Một cửa hàng bán một chiếc áo với giá sau khi giảm 20% là 240.000đ. Giá niêm yết ban đầu của chiếc áo đó là:', opts: ['300.000đ', '288.000đ', '260.000đ', '320.000đ'], ans: '300.000đ', exp: '240.000đ ứng với 80% giá niêm yết ⇒ Giá ban đầu = 240.000 : 80% = 300.000đ.' },
+          { q: 'Câu 4: Một người đọc một cuốn sách dày 180 trang trong 3 ngày. Ngày thứ nhất đọc 1/3 cuốn sách, ngày thứ hai đọc 40% số trang còn lại. Ngày thứ ba người đó đọc bao nhiêu trang?', opts: ['72 trang', '60 trang', '48 trang', '80 trang'], ans: '72 trang', exp: 'Ngày 1 đọc: 180 × 1/3 = 60 trang (còn 120 trang). Ngày 2 đọc: 120 × 40% = 48 trang. Ngày 3 đọc: 120 - 48 = 72 (trang).' },
+          { q: 'Câu 5: Cho 5 điểm phân biệt trong đó không có 3 điểm nào thẳng hàng. Cứ qua 2 điểm ta vẽ được 1 đường thẳng. Số đường thẳng vẽ được là:', opts: ['10 đường thẳng', '5 đường thẳng', '20 đường thẳng', '8 đường thẳng'], ans: '10 đường thẳng', exp: 'Số đường thẳng = n(n - 1)/2 = 5 × 4 : 2 = 10 (đường thẳng).' },
+          { q: 'Câu 6: Trên tia Ox lấy OA = 3cm, OB = 7cm. Gọi M là trung điểm của đoạn thẳng AB. Độ dài đoạn thẳng OM là:', opts: ['5 cm', '4 cm', '2 cm', '6 cm'], ans: '5 cm', exp: 'AB = 7 - 3 = 4cm ⇒ AM = 4 : 2 = 2cm. Vì A nằm giữa O và M nên OM = OA + AM = 3 + 2 = 5 (cm).' },
+          { q: 'Câu 7: Sắp xếp các số thập phân -3,05; -3,5; 0; 2,15 theo thứ tự TĂNG DẦN:', opts: ['-3,5 < -3,05 < 0 < 2,15', '-3,05 < -3,5 < 0 < 2,15', '0 < -3,05 < -3,5 < 2,15', '2,15 < 0 < -3,05 < -3,5'], ans: '-3,5 < -3,05 < 0 < 2,15', exp: 'Trong hai số âm, số có phần số lớn hơn thì nhỏ hơn: -3,5 < -3,05 < 0 < 2,15.' },
+          { q: 'Câu 8: Gieo một xúc xắc 50 lần, số lần xuất hiện mặt số chấm chẵn là 28 lần. Xác suất thực nghiệm xuất hiện mặt số chấm LẺ là:', opts: ['11/25 (44%)', '14/25 (56%)', '1/2 (50%)', '12/25 (48%)'], ans: '11/25 (44%)', exp: 'Số lần xuất hiện mặt lẻ = 50 - 28 = 22 lần. Xác suất = 22/50 = 11/25 = 44%.' },
+          { q: 'Câu 9 (Câu điểm 10): Tính tổng A = 3/(1×4) + 3/(4×7) + 3/(7×10) + ... + 3/(28×31):', opts: ['30/31', '10/31', '27/31', '1'], ans: '30/31', exp: 'A = 1 - 1/4 + 1/4 - 1/7 + ... + 1/28 - 1/31 = 1 - 1/31 = 30/31.' },
+          { q: 'Câu 10: Tìm số nguyên n để phân số P = (n + 5)/(n + 1) nhận giá trị là số nguyên:', opts: ['n ∈ {-5; -3; -2; 0; 1; 3}', 'n ∈ {0; 1; 3; 5}', 'n ∈ {-1; 0; 1; 3}', 'n ∈ {-4; -2; 0; 2}'], ans: 'n ∈ {-5; -3; -2; 0; 1; 3}', exp: 'P = 1 + 4/(n + 1) ∈ ℤ ⇔ (n + 1) ∈ Ư(4) = {±1; ±2; ±4} ⇒ n ∈ {-5; -3; -2; 0; 1; 3}.' }
+        ];
+      }
       return [
         { q: 'Câu 1: Giá trị của biểu thức 2⁴ + 3² × 2 là:', opts: ['34', '50', '28', '32'], ans: '34', exp: '2⁴ = 16; 3² = 9. Vậy 16 + 9 × 2 = 16 + 18 = 34.' },
         { q: 'Câu 2: Ước chung lớn nhất ƯCLN(24, 36) bằng:', opts: ['12', '6', '72', '8'], ans: '12', exp: '24 = 2³ × 3; 36 = 2² × 3² ⇒ ƯCLN(24, 36) = 2² × 3 = 12.' },
@@ -959,6 +1354,34 @@
     }
 
     if (g === 7) {
+      if (id === 'g7-hk2-chilang' || id === 'g7-hk2-tonthattung') {
+        return [
+          { q: 'Câu 1 (THCS Chi Lăng & Tôn Thất Tùng): Tìm x trong tỉ lệ thức (x - 1)/4 = 3/2:', opts: ['x = 7', 'x = 6', 'x = 5', 'x = 8'], ans: 'x = 7', exp: 'x - 1 = (4 × 3) : 2 = 6 ⇒ x = 7.' },
+          { q: 'Câu 2: Biết hai đại lượng x và y tỉ lệ nghịch với nhau và khi x = 4 thì y = 9. Hệ số tỉ lệ a và giá trị của y khi x = 6 là:', opts: ['a = 36; y = 6', 'a = 36; y = 4', 'a = 13; y = 7', 'a = 9/4; y = 6'], ans: 'a = 36; y = 6', exp: 'Hai đại lượng tỉ lệ nghịch: a = x · y = 4 × 9 = 36. Khi x = 6 ⇒ y = 36 : 6 = 6.' },
+          { q: 'Câu 3: Ba lớp 7A, 7B, 7C trồng được tất cả 120 cây xanh. Biết số cây của ba lớp tỉ lệ với 3 : 4 : 5. Số cây lớp 7C trồng được là:', opts: ['50 cây', '40 cây', '30 cây', '60 cây'], ans: '50 cây', exp: 'Theo tính chất dãy tỉ số bằng nhau: x/3 = y/4 = z/5 = 120/(3+4+5) = 10 ⇒ z = 10 × 5 = 50 (cây).' },
+          { q: 'Câu 4: Bậc của đa thức P(x) = -5x⁴ + 3x³ - 2x + 5x⁴ - 7 là:', opts: ['Bậc 3', 'Bậc 4', 'Bậc 1', 'Bậc 0'], ans: 'Bậc 3', exp: 'Thu gọn P(x) = (-5x⁴ + 5x⁴) + 3x³ - 2x - 7 = 3x³ - 2x - 7. Số mũ cao nhất của biến x là 3 nên đa thức có bậc 3.' },
+          { q: 'Câu 5: Cho hai đa thức A(x) = 2x² - 3x + 5 và B(x) = x² + 3x - 1. Tổng A(x) + B(x) bằng:', opts: ['3x² + 4', '3x² - 6x + 4', 'x² - 6x + 6', '3x² - 4'], ans: '3x² + 4', exp: 'A(x) + B(x) = (2x² + x²) + (-3x + 3x) + (5 - 1) = 3x² + 4.' },
+          { q: 'Câu 6: Đa thức Q(x) = x² - 9 có tập nghiệm là:', opts: ['x ∈ {-3; 3}', 'x = 3', 'x = 9', 'Vô nghiệm'], ans: 'x ∈ {-3; 3}', exp: 'Cho x² - 9 = 0 ⇒ x² = 9 ⇒ x = 3 hoặc x = -3.' },
+          { q: 'Câu 7: Bộ ba độ dài nào sau đây có thể là độ dài ba cạnh của một tam giác?', opts: ['4cm, 5cm, 7cm', '2cm, 3cm, 5cm', '3cm, 4cm, 8cm', '1cm, 2cm, 4cm'], ans: '4cm, 5cm, 7cm', exp: 'Theo bất đẳng thức tam giác: 4 + 5 = 9 > 7 (thỏa mãn). Các bộ còn lại đều vi phạm vì tổng 2 cạnh bé ≤ cạnh lớn nhất.' },
+          { q: 'Câu 8: Cho tam giác ABC có góc A = 80°, góc B = 60°. So sánh độ dài các cạnh của tam giác ABC:', opts: ['AB < AC < BC', 'AC < AB < BC', 'BC < AB < AC', 'AC < BC < AB'], ans: 'AB < AC < BC', exp: 'Góc C = 180° - (80° + 60°) = 40°. Vì góc C (40°) < góc B (60°) < góc A (80°) nên cạnh đối diện tương ứng: AB < AC < BC.' },
+          { q: 'Câu 9: Cho tam giác ABC có AM là đường trung tuyến (AM = 12cm) và G là trọng tâm của tam giác. Độ dài đoạn thẳng AG là:', opts: ['8 cm', '4 cm', '6 cm', '9 cm'], ans: '8 cm', exp: 'Trọng tâm G cách đỉnh A một khoảng bằng 2/3 độ dài đường trung tuyến: AG = (2/3) × 12 = 8 (cm).' },
+          { q: 'Câu 10: Một hình hộp chữ nhật có đáy là hình vuông cạnh 5cm và chiều cao 8cm. Thể tích của hình hộp chữ nhật đó là:', opts: ['200 cm³', '160 cm³', '40 cm³', '100 cm³'], ans: '200 cm³', exp: 'V = S_đáy × h = (5 × 5) × 8 = 200 (cm³).' }
+        ];
+      }
+      if (id === 'g7-hk2-tanbinh' || id === 'g7-hk2-letanbe' || id === 'g7-hk2-tranquoctoan') {
+        return [
+          { q: 'Câu 1 (THCS Tân Bình / Lê Tấn Bê / Trần Quốc Toản): Thực hiện phép nhân đơn thức với đa thức: 2x · (3x² - 4x + 1) ta được:', opts: ['6x³ - 8x² + 2x', '6x³ - 4x + 1', '5x³ - 6x² + 2x', '6x² - 8x + 2'], ans: '6x³ - 8x² + 2x', exp: '2x · 3x² - 2x · 4x + 2x · 1 = 6x³ - 8x² + 2x.' },
+          { q: 'Câu 2: Kết quả của phép chia đa thức (x² - 5x + 6) cho (x - 2) là:', opts: ['x - 3', 'x + 3', 'x - 2', 'x + 2'], ans: 'x - 3', exp: 'Vì (x - 2)(x - 3) = x² - 5x + 6 nên (x² - 5x + 6) : (x - 2) = x - 3.' },
+          { q: 'Câu 3: Tìm hệ số tự do của đa thức M(x) = 4x³ - 7x² + 5x - 9:', opts: ['-9', '4', '-7', '5'], ans: '-9', exp: 'Hệ số tự do (hạng tử bậc 0) của đa thức M(x) là -9.' },
+          { q: 'Câu 4: Để hoàn thành một công đoạn sản xuất, 12 công nhân cần làm trong 5 giờ. Nếu tăng lên 15 công nhân (năng suất như nhau) thì hoàn thành công đoạn đó trong mấy giờ?', opts: ['4 giờ', '6 giờ', '3,5 giờ', '4,5 giờ'], ans: '4 giờ', exp: 'Số công nhân và thời gian là hai đại lượng tỉ lệ nghịch: 12 × 5 = 15 × t ⇒ t = 60 : 15 = 4 (giờ).' },
+          { q: 'Câu 5: Cho tam giác ABC cân tại A có góc ở đỉnh A = 50°. Số đo mỗi góc ở đáy (góc B và góc C) là:', opts: ['65°', '50°', '80°', '70°'], ans: '65°', exp: 'Trong tam giác cân tại A: Góc B = Góc C = (180° - 50°) : 2 = 65°.' },
+          { q: 'Câu 6: Giao điểm của ba đường trung trực trong một tam giác là điểm có tính chất gì?', opts: ['Cách đều 3 đỉnh của tam giác', 'Cách đều 3 cạnh của tam giác', 'Là trọng tâm tam giác', 'Là trực tâm tam giác'], ans: 'Cách đều 3 đỉnh của tam giác', exp: 'Giao điểm 3 đường trung trực cách đều 3 đỉnh của tam giác (tâm đường tròn ngoại tiếp).' },
+          { q: 'Câu 7: Giao điểm của ba đường phân giác trong một tam giác có tính chất gì?', opts: ['Cách đều 3 cạnh của tam giác', 'Cách đều 3 đỉnh của tam giác', 'Cách mỗi đỉnh bằng 2/3 trung tuyến', 'Luôn nằm ngoài tam giác'], ans: 'Cách đều 3 cạnh của tam giác', exp: 'Giao điểm 3 đường phân giác trong cách đều 3 cạnh của tam giác.' },
+          { q: 'Câu 8: Trong một hộp kín có 10 tấm thẻ đánh số từ 1 đến 10. Rút ngẫu nhiên 1 tấm thẻ, xác suất để rút được thẻ ghi số chia hết cho 3 là:', opts: ['3/10 (30%)', '1/3', '2/5 (40%)', '1/5 (20%)'], ans: '3/10 (30%)', exp: 'Các số chia hết cho 3 từ 1 đến 10 là {3; 6; 9} (có 3 số) ⇒ P = 3/10 = 30%.' },
+          { q: 'Câu 9 (Câu vận dụng cao): Giá trị nhỏ nhất của đa thức P(x) = (x - 3)² + 2025 là:', opts: ['2025 (khi x = 3)', '0 (khi x = 3)', '2022', '2028'], ans: '2025 (khi x = 3)', exp: 'Vì (x - 3)² ≥ 0 với mọi x nên P(x) = (x - 3)² + 2025 ≥ 2025. Dấu "=" xảy ra khi x = 3.' },
+          { q: 'Câu 10: Tìm đa thức f(x) = ax + b biết f(0) = 3 và f(2) = 11:', opts: ['f(x) = 4x + 3', 'f(x) = 3x + 4', 'f(x) = 4x - 3', 'f(x) = 2x + 3'], ans: 'f(x) = 4x + 3', exp: 'f(0) = b = 3; f(2) = 2a + 3 = 11 ⇒ 2a = 8 ⇒ a = 4. Vậy f(x) = 4x + 3.' }
+        ];
+      }
       return [
         { q: 'Câu 1: Kết quả của phép tính lũy thừa (1/2)³ × 2⁵ là:', opts: ['4', '2', '8', '16'], ans: '4', exp: '(1/8) × 32 = 4 (hoặc 2⁻³ × 2⁵ = 2² = 4).' },
         { q: 'Câu 2: Tìm x trong tỉ lệ thức x / 6 = 10 / 15:', opts: ['x = 4', 'x = 5', 'x = 9', 'x = 3'], ans: 'x = 4', exp: 'x = (6 × 10) : 15 = 60 : 15 = 4.' },
@@ -974,6 +1397,34 @@
     }
 
     if (g === 8) {
+      if (id === 'g8-hk2-tonthattung' || id === 'g8-hk2-phutho') {
+        return [
+          { q: 'Câu 1 (THCS Tôn Thất Tùng & Phú Thọ): Nghiệm của phương trình (2x - 1)/3 - (x + 2)/2 = 1 là:', opts: ['x = 14', 'x = 10', 'x = -14', 'x = 8'], ans: 'x = 14', exp: 'Quy đồng mẫu chung 6: 2(2x - 1) - 3(x + 2) = 6 ⇔ 4x - 2 - 3x - 6 = 6 ⇔ x - 8 = 6 ⇔ x = 14.' },
+          { q: 'Câu 2: Rút gọn phân thức P = (x² - 9) / (x² + 6x + 9) với x ≠ -3 ta được:', opts: ['(x - 3)/(x + 3)', '(x + 3)/(x - 3)', 'x - 3', '-1'], ans: '(x - 3)/(x + 3)', exp: 'P = (x - 3)(x + 3) / (x + 3)² = (x - 3)/(x + 3).' },
+          { q: 'Câu 3: Cho hàm số bậc nhất y = (m - 2)x + 5. Tìm m để đồ thị hàm số đi qua điểm A(1; 6):', opts: ['m = 3', 'm = 1', 'm = -3', 'm = 4'], ans: 'm = 3', exp: 'Thay x = 1, y = 6 vào hàm số: 6 = (m - 2)·1 + 5 ⇒ m - 2 = 1 ⇒ m = 3.' },
+          { q: 'Câu 4 (Bài toán lập phương trình): Một ô tô đi từ A đến B với vận tốc 50 km/giờ rồi đi từ B về A với vận tốc 40 km/giờ. Tổng thời gian cả đi và về là 4,5 giờ. Quãng đường AB dài:', opts: ['100 km', '90 km', '120 km', '80 km'], ans: '100 km', exp: 'Gọi quãng đường AB là x (km, x > 0). Phương trình: x/50 + x/40 = 4,5 ⇔ 9x/200 = 9/2 ⇒ x = 100 (km).' },
+          { q: 'Câu 5 (Định lý Thalès): Cho tam giác ABC có DE // BC (D ∈ AB, E ∈ AC). Biết AD = 4cm, DB = 6cm, AE = 5cm. Độ dài đoạn thẳng EC là:', opts: ['7,5 cm', '6,5 cm', '8 cm', '12,5 cm'], ans: '7,5 cm', exp: 'Theo định lý Thalès: AD/DB = AE/EC ⇒ 4/6 = 5/EC ⇒ EC = (6 × 5) : 4 = 7,5 (cm).' },
+          { q: 'Câu 6 (Tính chất đường phân giác): Cho tam giác ABC có AD là tia phân giác của góc A (D ∈ BC). Biết AB = 6cm, AC = 9cm và BD = 4cm. Độ dài cạnh BC là:', opts: ['10 cm', '6 cm', '12 cm', '8 cm'], ans: '10 cm', exp: 'Theo tính chất đường phân giác: BD/DC = AB/AC = 6/9 = 2/3 ⇒ DC = 4 × 3 : 2 = 6cm. Vậy BC = BD + DC = 4 + 6 = 10 (cm).' },
+          { q: 'Câu 7: Cho ΔABC ∽ ΔDEF theo tỉ số đồng dạng k = 3/5. Nếu chu vi ΔABC bằng 24cm thì chu vi ΔDEF bằng:', opts: ['40 cm', '14,4 cm', '36 cm', '45 cm'], ans: '40 cm', exp: 'Tỉ số chu vi bằng tỉ số đồng dạng: P_ABC / P_DEF = 3/5 ⇒ P_DEF = 24 × 5 : 3 = 40 (cm).' },
+          { q: 'Câu 8: Cho tam giác ABC vuông tại A, đường cao AH. Hệ thức nào sau đây là ĐÚNG (do ΔHBA ∽ ΔABC)?', opts: ['AB² = BH · BC', 'AB² = CH · BC', 'AH² = AB · AC', 'AC² = BH · CH'], ans: 'AB² = BH · BC', exp: 'Vì ΔHBA ∽ ΔABC (g.g) nên AB/BC = BH/AB ⇒ AB² = BH · BC.' },
+          { q: 'Câu 9: Một hình chóp tứ giác đều có cạnh đáy bằng 6cm và chiều cao bằng 8cm. Thể tích của hình chóp đó là:', opts: ['96 cm³', '288 cm³', '48 cm³', '144 cm³'], ans: '96 cm³', exp: 'Diện tích đáy S = 6² = 36 cm². Thể tích V = (1/3) × 36 × 8 = 96 (cm³).' },
+          { q: 'Câu 10: Trong túi có 4 viên bi đỏ, 5 viên bi xanh và 6 viên bi vàng. Lấy ngẫu nhiên 1 viên bi, xác suất lấy được viên bi màu xanh là:', opts: ['1/3', '1/5', '4/15', '2/5'], ans: '1/3', exp: 'Tổng số viên bi = 4 + 5 + 6 = 15. Xác suất lấy được bi xanh = 5/15 = 1/3.' }
+        ];
+      }
+      if (id === 'g8-hk2-trandaiinghia') {
+        return [
+          { q: 'Câu 1 (THPT Chuyên Trần Đại Nghĩa): Giải phương trình chứa ẩn ở mẫu: (x + 1)/(x - 2) - 5/(x + 2) = 12/(x² - 4):', opts: ['x = 0', 'x = 2', 'x = 0 hoặc x = 2', 'Vô nghiệm'], ans: 'x = 0', exp: 'ĐKXĐ: x ≠ ±2. Quy đồng khử mẫu: (x + 1)(x + 2) - 5(x - 2) = 12 ⇔ x² - 2x = 0 ⇔ x = 0 (nhận) hoặc x = 2 (loại do ĐKXĐ).' },
+          { q: 'Câu 2: Tìm tập nghiệm của phương trình giá trị tuyệt đối |2x - 3| = x + 3:', opts: ['S = {0; 6}', 'S = {6}', 'S = {0; -6}', 'S = {3; 6}'], ans: 'S = {0; 6}', exp: 'Với x ≥ -3: 2x - 3 = x + 3 (⇔ x = 6) hoặc 2x - 3 = -(x + 3) (⇔ 3x = 0 ⇔ x = 0). Cả hai đều thỏa mãn.' },
+          { q: 'Câu 3: Cho a + b = 5 và a·b = 6. Giá trị của biểu thức P = a³ + b³ là:', opts: ['35', '125', '65', '45'], ans: '35', exp: 'a³ + b³ = (a + b)³ - 3ab(a + b) = 5³ - 3 × 6 × 5 = 125 - 90 = 35.' },
+          { q: 'Câu 4: Một ca nô đi xuôi dòng từ bến A đến bến B dài 48 km rồi lập tức quay về A. Biết vận tốc ca nô khi nước yên lặng là 20 km/giờ và vận tốc dòng nước là 4 km/giờ. Tổng thời gian cả đi và về là:', opts: ['5 giờ', '4,5 giờ', '5,5 giờ', '6 giờ'], ans: '5 giờ', exp: 'V_xuôi = 20 + 4 = 24 km/h; V_ngược = 20 - 4 = 16 km/h. Tổng thời gian = 48/24 + 48/16 = 2 + 3 = 5 (giờ).' },
+          { q: 'Câu 5: Tìm giá trị nhỏ nhất của biểu thức A = x² - 4x + 11:', opts: ['7 (khi x = 2)', '11 (khi x = 0)', '9 (khi x = 2)', '5 (khi x = 4)'], ans: '7 (khi x = 2)', exp: 'A = (x² - 4x + 4) + 7 = (x - 2)² + 7 ≥ 7 với mọi x. Dấu "=" xảy ra khi x = 2.' },
+          { q: 'Câu 6: Cho hình thang ABCD (AB // CD) có AB = 4cm, CD = 10cm. Hai đường chéo AC và BD cắt nhau tại O. Biết diện tích tam giác AOB bằng 8 cm². Diện tích tam giác COD là:', opts: ['50 cm²', '20 cm²', '40 cm²', '25 cm²'], ans: '50 cm²', exp: 'Vì AB // CD nên ΔAOB ∽ ΔCOD theo tỉ số k = AB/CD = 4/10 = 2/5. Tỉ số diện tích S_AOB / S_COD = k² = 4/25 ⇒ S_COD = 8 × 25 : 4 = 50 (cm²).' },
+          { q: 'Câu 7: Cho tam giác ABC vuông tại A có AB = 6cm, AC = 8cm. Độ dài đường cao AH hạ từ đỉnh A xuống cạnh huyền BC là:', opts: ['4,8 cm', '5 cm', '4,5 cm', '3,6 cm'], ans: '4,8 cm', exp: 'Cạnh huyền BC = √(6² + 8²) = 10cm. Ta có AH · BC = AB · AC ⇒ AH = (6 × 8) : 10 = 4,8 (cm).' },
+          { q: 'Câu 8: Tìm giá trị lớn nhất của phân thức M = 6 / (x² + 2x + 4):', opts: ['2 (khi x = -1)', '3/2 (khi x = 0)', '6 (khi x = -1)', '3 (khi x = 1)'], ans: '2 (khi x = -1)', exp: 'Mẫu thức x² + 2x + 4 = (x + 1)² + 3 ≥ 3 ⇒ M = 6 / [(x + 1)² + 3] ≤ 6/3 = 2. Đạt GTLN bằng 2 khi x = -1.' },
+          { q: 'Câu 9: Đa thức f(x) khi chia cho (x - 1) dư 4, khi chia cho (x - 3) dư 10. Phần dư khi chia f(x) cho (x - 1)(x - 3) là:', opts: ['3x + 1', '2x + 2', '3x - 1', '4x'], ans: '3x + 1', exp: 'Gọi dư là ax + b. Ta có f(1) = a + b = 4 và f(3) = 3a + b = 10 ⇒ 2a = 6 ⇒ a = 3, b = 1. Vậy dư là 3x + 1.' },
+          { q: 'Câu 10: Cho các số dương x, y thỏa mãn x + y = 4. Giá trị nhỏ nhất của biểu thức S = 1/x + 1/y là:', opts: ['1 (khi x = y = 2)', '2', '1/2', '4'], ans: '1 (khi x = y = 2)', exp: 'Theo BĐT Schwarz (hoặc Cauchy): 1/x + 1/y ≥ 4/(x + y) = 4/4 = 1. Dấu "=" xảy ra khi x = y = 2.' }
+        ];
+      }
       return [
         { q: 'Câu 1: Khai triển hằng đẳng thức (x + 3)² ta được:', opts: ['x² + 6x + 9', 'x² + 3x + 9', 'x² + 9', 'x² - 6x + 9'], ans: 'x² + 6x + 9', exp: '(a + b)² = a² + 2ab + b² = x² + 6x + 9.' },
         { q: 'Câu 2: Phân tích đa thức x² - 16 thành nhân tử ta được:', opts: ['(x - 4)(x + 4)', '(x - 4)²', '(x - 8)(x + 2)', '(x + 4)²'], ans: '(x - 4)(x + 4)', exp: 'x² - 4² = (x - 4)(x + 4).' },
@@ -988,7 +1439,38 @@
       ];
     }
 
-    // LỚP 9 (HK1, HK2 & TUYỂN SINH VÀO LỚP 10)
+    // LỚP 9 (CHUYÊN BIỆT THEO CÁC TRƯỜNG THCS BÌNH HƯNG HOÀ, CHÁNH HƯNG, AN LẠC, BÌNH CHIỂU & TUYỂN SINH 10)
+    if (id === 'g9-hk2-binhhunghoa' || id === 'g9-hk2-chanhhung') {
+      return [
+        { q: 'Câu 1 (THCS Bình Hưng Hoà & Chánh Hưng): Nghiệm của hệ phương trình { 2x + y = 9 ; 3x - 2y = 10 } là:', opts: ['(x; y) = (4; 1)', '(x; y) = (3; 3)', '(x; y) = (2; 5)', '(x; y) = (5; -1)'], ans: '(x; y) = (4; 1)', exp: 'Nhân phương trình đầu với 2: 4x + 2y = 18. Cộng với phương trình hai: 7x = 28 ⇒ x = 4 ⇒ y = 9 - 2×4 = 1.' },
+        { q: 'Câu 2: Tìm tọa độ các giao điểm của Parabol (P): y = x² và đường thẳng (d): y = 2x + 3:', opts: ['(-1; 1) và (3; 9)', '(1; 1) và (-3; 9)', '(-1; -1) và (3; 9)', '(1; 1) và (3; 9)'], ans: '(-1; 1) và (3; 9)', exp: 'Phương trình hoành độ giao điểm: x² - 2x - 3 = 0 (a - b + c = 0) ⇒ x₁ = -1 (y₁ = 1); x₂ = 3 (y₂ = 9).' },
+        { q: 'Câu 3 (Định lý Vi-ét): Cho phương trình x² - 7x + 10 = 0 có hai nghiệm x₁, x₂. Không giải phương trình, hãy tính giá trị của biểu thức A = 1/x₁ + 1/x₂:', opts: ['7/10', '10/7', '-7/10', '29/10'], ans: '7/10', exp: 'Theo định lý Vi-ét: x₁ + x₂ = 7; x₁x₂ = 10. Vậy A = (x₁ + x₂)/(x₁x₂) = 7/10.' },
+        { q: 'Câu 4: Với phương trình x² - 7x + 10 = 0 ở Câu 3, giá trị của biểu thức B = x₁² + x₂² - 3x₁x₂ là:', opts: ['-1', '19', '29', '9'], ans: '-1', exp: 'B = (x₁ + x₂)² - 5x₁x₂ = 7² - 5 × 10 = 49 - 50 = -1.' },
+        { q: 'Câu 5 (Toán thực tế hàm bậc nhất): Giá cước taxi của một hãng được tính theo công thức T = 15000 + 12000·(x - 1) (đồng) với x (km, x ≥ 1) là số km di chuyển. Nếu khách hàng đi 11 km thì phải trả bao nhiêu tiền?', opts: ['135.000 đồng', '147.000 đồng', '132.000 đồng', '120.000 đồng'], ans: '135.000 đồng', exp: 'Thay x = 11 vào công thức: T = 15000 + 12000 × (11 - 1) = 15000 + 120000 = 135.000 (đồng).' },
+        { q: 'Câu 6 (Toán thực tế lập hệ PT): Hai tổ sản xuất trong tháng thứ nhất làm được 800 sản phẩm. Sang tháng thứ hai, tổ I vượt mức 15%, tổ II vượt mức 20% nên cả hai tổ làm được 945 sản phẩm. Trong tháng thứ nhất, tổ I làm được:', opts: ['300 sản phẩm', '500 sản phẩm', '400 sản phẩm', '350 sản phẩm'], ans: '300 sản phẩm', exp: 'Hệ PT: { x + y = 800 ; 1,15x + 1,2y = 945 } ⇒ x = 300 sản phẩm (tổ I), y = 500 sản phẩm (tổ II).' },
+        { q: 'Câu 7: Trong đường tròn (O; 6cm), độ dài cung tròn 60° bằng bao nhiêu?', opts: ['2π cm', '4π cm', '6π cm', 'π cm'], ans: '2π cm', exp: 'Công thức độ dài cung tròn: l = (π · R · n) / 180 = (π · 6 · 60) / 180 = 2π (cm).' },
+        { q: 'Câu 8: Diện tích hình quạt tròn có bán kính R = 6cm, số đo cung 60° là:', opts: ['6π cm²', '12π cm²', '36π cm²', '3π cm²'], ans: '6π cm²', exp: 'S_quạt = (π · R² · n) / 360 = (π · 36 · 60) / 360 = 6π (cm²).' },
+        { q: 'Câu 9: Một lon nước ngọt hình trụ có bán kính đáy R = 3cm và chiều cao h = 12cm. Diện tích xung quanh của lon nước đó là:', opts: ['72π cm²', '36π cm²', '108π cm²', '90π cm²'], ans: '72π cm²', exp: 'Diện tích xung quanh hình trụ: S_xq = 2 · π · R · h = 2 · π · 3 · 12 = 72π (cm²).' },
+        { q: 'Câu 10: Cho tam giác ABC nhọn nội tiếp đường tròn (O), hai đường cao BD và CE cắt nhau tại H. Tứ giác nào sau đây NỘI TIẾP được trong một đường tròn?', opts: ['Cả ADHE và BEDC đều nội tiếp', 'Chỉ ADHE nội tiếp', 'Chỉ BEDC nội tiếp', 'Không tứ giác nào nội tiếp'], ans: 'Cả ADHE và BEDC đều nội tiếp', exp: 'Tứ giác ADHE có góc ADH + góc AEH = 90° + 90° = 180° (nội tiếp đường tròn đường kính AH). Tứ giác BEDC có góc BDC = góc BEC = 90° cùng nhìn cạnh BC (nội tiếp đường tròn đường kính BC).' }
+      ];
+    }
+
+    if (id === 'g9-hk2-anlac' || id === 'g9-hk2-binhchieu' || id === 'g9-ts10-2') {
+      return [
+        { q: 'Câu 1 (THCS An Lạc & Bình Chiểu): Với x ≥ 0, x ≠ 4, rút gọn biểu thức P = [√x/(√x - 2) - 2/(√x + 2)] : [(x + 4)/(x - 4)] ta được:', opts: ['1', '(√x - 2)/(√x + 2)', '√x/(√x + 2)', '2'], ans: '1', exp: 'Trong ngoặc thứ nhất: [√x(√x + 2) - 2(√x - 2)] / (x - 4) = (x + 4)/(x - 4). Khi chia cho (x + 4)/(x - 4) ta được kết quả P = 1.' },
+        { q: 'Câu 2: Tìm giá trị của tham số m để phương trình x² - 2(m - 1)x + m² - 3 = 0 có hai nghiệm phân biệt:', opts: ['m < 2', 'm ≤ 2', 'm > 2', 'm ≥ 2'], ans: 'm < 2', exp: 'Ta có Δ\' = (m - 1)² - (m² - 3) = m² - 2m + 1 - m² + 3 = 4 - 2m. Để PT có 2 nghiệm phân biệt thì Δ\' > 0 ⇔ 4 - 2m > 0 ⇔ m < 2.' },
+        { q: 'Câu 3: Cho phương trình x² - 2x + m - 1 = 0. Tìm m để phương trình có hai nghiệm x₁, x₂ thỏa mãn x₁² + x₂² = 10:', opts: ['m = -2', 'm = 2', 'm = -1', 'm = 4'], ans: 'm = -2', exp: 'Theo Vi-ét: x₁ + x₂ = 2; x₁x₂ = m - 1. Ta có x₁² + x₂² = (x₁ + x₂)² - 2x₁x₂ = 4 - 2(m - 1) = 10 ⇔ 6 - 2m = 10 ⇔ m = -2 (thỏa Δ\' = 1 - (-3) = 4 > 0).' },
+        { q: 'Câu 4: Giải phương trình trùng phương x⁴ - 5x² + 4 = 0:', opts: ['x ∈ {±1; ±2}', 'x ∈ {1; 4}', 'x ∈ {±1; ±4}', 'x ∈ {1; 2}'], ans: 'x ∈ {±1; ±2}', exp: 'Đặt t = x² (t ≥ 0), phương trình trở thành t² - 5t + 4 = 0 ⇒ t = 1 hoặc t = 4 ⇒ x = ±1 hoặc x = ±2.' },
+        { q: 'Câu 5: Một bồn chứa nước hình cầu có bán kính R = 3m. Thể tích của bồn chứa đó là:', opts: ['36π m³', '27π m³', '108π m³', '12π m³'], ans: '36π m³', exp: 'Công thức thể tích hình cầu: V = (4/3) · π · R³ = (4/3) · π · 27 = 36π (m³).' },
+        { q: 'Câu 6: Một chiếc nón lá có dạng hình nón với bán kính đáy R = 20cm và độ dài đường sinh l = 30cm. Diện tích xung quanh của chiếc nón là:', opts: ['600π cm²', '400π cm²', '1200π cm²', '300π cm²'], ans: '600π cm²', exp: 'Diện tích xung quanh hình nón: S_xq = π · R · l = π · 20 · 30 = 600π (cm²).' },
+        { q: 'Câu 7 (Hình học Đường tròn - Tiếp tuyến & Cát tuyến): Từ điểm M nằm ngoài đường tròn (O; R), kẻ tiếp tuyến MA (A là tiếp điểm) và cát tuyến MBC với đường tròn (MB < MC). Hệ thức nào sau đây là ĐÚNG?', opts: ['MA² = MB · MC', 'MA² = MB · BC', 'MB² = MA · MC', 'MC² = MA · MB'], ans: 'MA² = MB · MC', exp: 'Chứng minh ΔMAB ∽ ΔMCA (g.g) vì chung góc M và góc MAB = góc MCA (góc tạo bởi tia tiếp tuyến và dây cung bằng góc nội tiếp cùng chắn cung AB) ⇒ MA/MC = MB/MA ⇒ MA² = MB · MC.' },
+        { q: 'Câu 8: Từ điểm M cách tâm O của đường tròn (O; 5cm) một khoảng OM = 13cm, kẻ tiếp tuyến MA tới đường tròn (A là tiếp điểm). Độ dài đoạn tiếp tuyến MA bằng:', opts: ['12 cm', '8 cm', '10 cm', '14 cm'], ans: '12 cm', exp: 'Tam giác OAM vuông tại A (do tiếp tuyến vuông góc với bán kính tại tiếp điểm) ⇒ MA = √(OM² - OA²) = √(13² - 5²) = √144 = 12 (cm).' },
+        { q: 'Câu 9 (Toán thực tế Mua sắm Khuyến mãi): Một siêu thị khuyến mãi giảm 20% cho mặt hàng A và giảm 15% cho mặt hàng B. Bác Lan mua 1 món hàng A và 1 món hàng B phải trả tổng cộng 670.000đ. Biết tổng giá niêm yết khi chưa giảm của hai món hàng là 800.000đ. Giá niêm yết của mặt hàng A là:', opts: ['200.000đ', '600.000đ', '300.000đ', '500.000đ'], ans: '200.000đ', exp: 'Hệ PT: { x + y = 800.000 ; 0,8x + 0,85y = 670.000 } ⇒ x = 200.000đ (mặt hàng A), y = 600.000đ (mặt hàng B).' },
+        { q: 'Câu 10 (Câu điểm 10 Tuyển sinh 10): Cho hai số thực dương a, b thỏa mãn a + b ≤ 2. Giá trị nhỏ nhất của biểu thức P = a² + b² + 4/(a + b) là:', opts: ['4 (khi a = b = 1)', '3', '5', '6'], ans: '4 (khi a = b = 1)', exp: 'Với a = b = 1 (a + b = 2): a² + b² = 2 và 4/(a + b) = 2 ⇒ P đạt giá trị nhỏ nhất bằng 4.' }
+      ];
+    }
+
+    // Mặc định Lớp 9 (HK1 & Đề số 1 Tuyển sinh vào Lớp 10)
     return [
       { q: 'Câu 1: Điều kiện xác định của căn thức √(2x - 6) là:', opts: ['x ≥ 3', 'x > 3', 'x ≤ 3', 'x ≠ 3'], ans: 'x ≥ 3', exp: 'Biểu thức dưới dấu căn không âm: 2x - 6 ≥ 0 ⇔ x ≥ 3.' },
       { q: 'Câu 2: Rút gọn biểu thức A = √27 + √12 - √75 ta được:', opts: ['0', '√3', '2√3', '-√3'], ans: '0', exp: '√27 + √12 - √75 = 3√3 + 2√3 - 5√3 = 0.' },
@@ -1021,6 +1503,7 @@
 
     const urlTerm = new URLSearchParams(window.location.search).get('term');
     let activeFilter = (urlTerm && ['hk1', 'hk2', 'final', 'all'].includes(urlTerm)) ? urlTerm : 'all';
+    let selectedEmbedIdx = 0;
 
     const scoreStoreKey = `mathpro_g${g}_exam_scores`;
     let savedExamScores = JSON.parse(localStorage.getItem(scoreStoreKey) || '{}');
@@ -1121,16 +1604,77 @@
           ? (isEn ? '🎓 Grade 10 Entrance' : '🎓 Tuyển sinh vào Lớp 10')
           : (isEn ? '🏆 Final / Honors' : '🏆 Đề Cuối cấp & HSG');
 
-      const pdfSectionHtml = pdfResources.length ? `
+      const visiblePdfs = activeFilter === 'all'
+        ? pdfResources
+        : pdfResources.filter(p => p.term === activeFilter);
+      const embedPdfs = visiblePdfs.filter(p => p.embedUrl);
+      const curEmbedIdx = Math.min(selectedEmbedIdx, Math.max(0, embedPdfs.length - 1));
+      const curEmbed = embedPdfs[curEmbedIdx] || null;
+
+      const embedViewerHtml = curEmbed ? `
+        <div class="pdf-vault-box" id="slideshare-embed-stage" style="margin-bottom:22px; background:linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%); border-color:#bae6fd;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <div>
+              <span class="exam-term-pill ${curEmbed.term}" style="margin-right:8px;">
+                ${curEmbed.term === 'hk1' ? (isEn ? 'Semester 1' : 'Đề Học kì 1') : (isEn ? 'Semester 2' : 'Đề Học kì 2')}
+              </span>
+              <strong style="font-size:16.5px; color:#0f172a;">📑 ${curEmbed.title}</strong>
+            </div>
+            <span style="background:#0284c7; color:#fff; font-size:12px; font-weight:800; padding:4px 12px; border-radius:999px;">
+              ${curEmbed.badge} (${curEmbedIdx + 1}/${embedPdfs.length})
+            </span>
+          </div>
+
+          ${embedPdfs.length > 1 ? `
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+              ${embedPdfs.map((p, idx) => `
+                <button type="button" class="exam-embed-tab" data-eidx="${idx}" style="padding:7px 13px; border-radius:10px; border:1.5px solid ${idx === curEmbedIdx ? '#0284c7' : '#cbd5e1'}; background:${idx === curEmbedIdx ? '#0284c7' : '#fff'}; color:${idx === curEmbedIdx ? '#fff' : '#334155'}; font-weight:700; font-size:13px; cursor:pointer; transition:0.15s;">
+                  🏫 ${p.badge}
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <div style="display:flex; flex-direction:column; align-items:center;">
+            <iframe
+              src="${curEmbed.embedUrl}"
+              width="610"
+              height="515"
+              frameborder="0"
+              marginwidth="0"
+              marginheight="0"
+              scrolling="no"
+              style="border: 1px solid #CCC; border-width:1px; margin-bottom:5px; max-width:100%; border-radius:12px; background:#fff;"
+              allowfullscreen>
+            </iframe>
+            <div style="margin-bottom:5px; font-size:13.5px; color:#334155;">
+              <strong>
+                <a href="${curEmbed.url}" title="${curEmbed.slugTitle || curEmbed.title}" target="_blank" rel="noopener noreferrer" style="color:#0284c7; text-decoration:none;">
+                  ${curEmbed.slugTitle || curEmbed.title}
+                </a>
+              </strong>
+              from
+              <strong>
+                <a href="${curEmbed.authorUrl || 'https://www.slideshare.net/VietTriEdu'}" target="_blank" rel="noopener noreferrer" style="color:#059669; text-decoration:none;">
+                  ${curEmbed.authorName || 'Trung Tâm Gia Sư Việt Trí'}
+                </a>
+              </strong>
+            </div>
+          </div>
+        </div>
+      ` : '';
+
+      const pdfSectionHtml = visiblePdfs.length ? `
+        ${embedViewerHtml}
         <div class="pdf-vault-box">
           <h3 style="margin:0 0 6px; font-size:17px; color:#0f172a;">
-            📂 ${isEn ? `Official Reference Exam PDFs & Drive (Grade ${g})` : `Kho Đề Thi PDF Gốc & Tài Liệu Tham Khảo (Lớp ${g})`}
+            📂 ${isEn ? `Official Reference Exam PDFs & SlideShare (Grade ${g})` : `Kho Đề Thi Gốc SlideShare, PDF & Tài Liệu Tham Khảo (Lớp ${g})`}
           </h3>
           <p style="margin:0; font-size:13.5px; color:#64748b;">
-            ${isEn ? 'Click to view or download original PDF exam sets from Scribd, VietJack & Google Drive.' : 'Bấm để xem hoặc tải về bộ đề PDF gốc từ Kết nối tri thức, Cánh diều, VietJack & Google Drive.'}
+            ${isEn ? 'Click to view original exam sets from SlideShare, Scribd, VietJack & Google Drive.' : 'Bấm để xem trực tiếp trên khung trình chiếu hoặc mở bộ đề gốc từ SlideShare, Kết nối tri thức, Cánh diều, VietJack & Google Drive.'}
           </p>
           <div class="pdf-list">
-            ${pdfResources.map(p => `
+            ${visiblePdfs.map(p => `
               <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="pdf-item">
                 <div>
                   <div style="font-weight:700; font-size:14px; line-height:1.4;">📄 ${p.title}</div>
@@ -1200,7 +1744,7 @@
                       : (best !== undefined ? (isEn ? '🔄 Retake Exam' : '🔄 Làm lại đề này') : (isEn ? '▶️ Start Exam' : '▶️ Bắt đầu làm bài'))}
                   </button>
                   ${ex.pdfUrl ? `
-                    <a href="${ex.pdfUrl}" target="_blank" rel="noopener noreferrer" class="exam-btn-pdf" title="Xem đề PDF gốc">
+                    <a href="${ex.pdfUrl}" target="_blank" rel="noopener noreferrer" class="exam-btn-pdf" title="Xem đề gốc">
                       📄 PDF
                     </a>` : ''}
                 </div>
@@ -1215,7 +1759,17 @@
       box.querySelectorAll('.exam-subtab').forEach(btn => {
         btn.onclick = () => {
           activeFilter = btn.dataset.filter;
+          selectedEmbedIdx = 0;
           renderCatalogView();
+        };
+      });
+
+      box.querySelectorAll('.exam-embed-tab').forEach(btn => {
+        btn.onclick = () => {
+          selectedEmbedIdx = Number(btn.dataset.eidx) || 0;
+          renderCatalogView();
+          const stg = document.getElementById('slideshare-embed-stage');
+          if (stg) stg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         };
       });
 

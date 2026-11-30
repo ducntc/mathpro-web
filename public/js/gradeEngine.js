@@ -535,14 +535,14 @@ window.initGradePage = function (config) {
       const clickAction = locked ? `window.MathProVIP.openVipModal()` : `openLessonModal(${i})`;
       return `
       <div class="lesson-card ${locked ? 'vip-locked-card' : ''}">
-        <div class="lesson-top" style="background:\${gradients[i % gradients.length]}" onclick="\${clickAction}">
+        <div class="lesson-top" style="background:${gradients[i % gradients.length]}" onclick="${clickAction}">
           ${locked ? `<span class="vip-lock-badge">🔒 VIP</span>` : `<span class="free-badge">FREE</span>`}
-          <span class="lesson-tag">\${ls.tag} • Bài \${i + 1}</span>
+          <span class="lesson-tag">${ls.tag} • Bài ${i + 1}</span>
           <h3 style="margin:0; font-size:17px; line-height:1.35;">${ls.title}</h3>
         </div>
         <div class="lesson-body">
           <p style="color:#475569; font-size:14px; margin:0; line-height:1.5;">${ls.summary}</p>
-          <button class="btn-primary" style="width:100%; \${locked ? 'background:#f59e0b; border-color:#d97706;' : ''}" onclick="\${clickAction}">
+          <button class="btn-primary" style="width:100%; ${locked ? 'background:#f59e0b; border-color:#d97706;' : ''}" onclick="${clickAction}">
             ${locked ? '🔒 Mở khóa VIP để học' : '📖 Đọc bài học & Ví dụ'}
           </button>
         </div>
@@ -602,7 +602,7 @@ window.initGradePage = function (config) {
 
       return `
       <div class="video-card ${locked ? 'vip-locked-card' : ''}">
-        <div class="video-thumb" style="background:\${gradients[i % gradients.length]}" onclick="\${clickAction}">
+        <div class="video-thumb" style="background:${gradients[i % gradients.length]}" onclick="${clickAction}">
           ${locked ? `<span class="vip-lock-badge">🔒 VIP</span>` : `<span class="free-badge">FREE</span>`}
           <div class="video-play-circle">${locked ? '🔒' : '▶'}</div>
           <span class="video-duration">🎬 Bài giảng #${i + 1}</span>
@@ -612,7 +612,7 @@ window.initGradePage = function (config) {
             <h3 style="margin-bottom:6px; font-size:17px;">${v.title}</h3>
             <p style="color:var(--muted); font-size:14px;">${v.desc}</p>
           </div>
-          <button class="btn-primary" style="width:100%; \${locked ? 'background:#f59e0b; border-color:#d97706;' : ''}" onclick="\${clickAction}">
+          <button class="btn-primary" style="width:100%; ${locked ? 'background:#f59e0b; border-color:#d97706;' : ''}" onclick="${clickAction}">
             ${locked ? '🔒 Mở khóa VIP để xem' : '▶ Xem bài giảng'}
           </button>
         </div>
