@@ -90,11 +90,62 @@ function renderCourses(courses) {
     const lblMath = lang === 'en' ? 'Math Thinking' : 'Toán tư duy';
     const lblPractice = lang === 'en' ? 'Practice' : 'Luyện tập';
     const lblLecture = lang === 'en' ? 'Lectures' : 'Bài giảng';
+    const lblExamRow = lang === 'en' ? 'Exam Prep' : 'Luyện đề thi';
     const lblSkills = lang === 'en' ? `${lessonCount} skills` : `${lessonCount} kỹ năng`;
     const lblVideos = lang === 'en' ? 'Videos' : 'Video bài giảng';
     const lblLessons = lang === 'en' ? '📖 Lessons' : '📖 Bài học';
     const lblGames = lang === 'en' ? 'Games' : 'Trò chơi';
     const lblFluency = lang === 'en' ? 'Fluency' : 'Phản xạ';
+
+    // Dòng Luyện đề thi ngang hàng với Kỹ năng / Trò chơi cho Lớp 1 -> Lớp 9
+    let examRowHtml = '';
+    if (gradeNum === 5) {
+      examRowHtml = `
+        <div class="ixl-row">
+          <span class="ixl-row-label">${lblExamRow}</span>
+          <div class="ixl-row-actions">
+            <a href="${href}?tab=exams&term=hk1" class="ixl-link">${lang === 'en' ? 'Sem 1' : 'Đề HK1'} &rsaquo;</a>
+            <span class="ixl-sep">|</span>
+            <a href="${href}?tab=exams&term=hk2" class="ixl-link">${lang === 'en' ? 'Sem 2' : 'Đề HK2'} &rsaquo;</a>
+            <span class="ixl-sep">|</span>
+            <a href="${href}?tab=exams&term=final" class="ixl-link" style="color:#d97706; font-weight:700;">🏆 ${lang === 'en' ? 'G6 CLC' : 'Vào Lớp 6 CLC'} &rsaquo;</a>
+          </div>
+        </div>`;
+    } else if (gradeNum === 6) {
+      examRowHtml = `
+        <div class="ixl-row">
+          <span class="ixl-row-label">${lblExamRow}</span>
+          <div class="ixl-row-actions">
+            <a href="${href}?tab=exams&term=hk1" class="ixl-link">${lang === 'en' ? 'Sem 1' : 'Đề HK1'} &rsaquo;</a>
+            <span class="ixl-sep">|</span>
+            <a href="${href}?tab=exams&term=hk2" class="ixl-link">${lang === 'en' ? 'Sem 2' : 'Đề HK2'} &rsaquo;</a>
+            <span class="ixl-sep">|</span>
+            <a href="${href}?tab=exams&term=final" class="ixl-link" style="color:#ea580c; font-weight:700;">🏆 ${lang === 'en' ? 'Honors' : 'Đề Cuối cấp'} &rsaquo;</a>
+          </div>
+        </div>`;
+    } else if (gradeNum === 9) {
+      examRowHtml = `
+        <div class="ixl-row">
+          <span class="ixl-row-label">${lblExamRow}</span>
+          <div class="ixl-row-actions">
+            <a href="${href}?tab=exams&term=hk1" class="ixl-link">${lang === 'en' ? 'Sem 1' : 'Đề HK1'} &rsaquo;</a>
+            <span class="ixl-sep">|</span>
+            <a href="${href}?tab=exams&term=hk2" class="ixl-link">${lang === 'en' ? 'Sem 2' : 'Đề HK2'} &rsaquo;</a>
+            <span class="ixl-sep">|</span>
+            <a href="${href}?tab=exams&term=final" class="ixl-link" style="color:#6d28d9; font-weight:700;">🎓 ${lang === 'en' ? 'G10 Prep' : 'Thi vào 10'} &rsaquo;</a>
+          </div>
+        </div>`;
+    } else if (gradeNum >= 1) {
+      examRowHtml = `
+        <div class="ixl-row">
+          <span class="ixl-row-label">${lblExamRow}</span>
+          <div class="ixl-row-actions">
+            <a href="${href}?tab=exams&term=hk1" class="ixl-link">📝 ${lang === 'en' ? 'Sem 1 Exams' : 'Đề Học kì 1'} &rsaquo;</a>
+            <span class="ixl-sep">|</span>
+            <a href="${href}?tab=exams&term=hk2" class="ixl-link">📗 ${lang === 'en' ? 'Sem 2 Exams' : 'Đề Học kì 2'} &rsaquo;</a>
+          </div>
+        </div>`;
+    }
 
     const linksHtml = g.includes('mầm non')
       ? `
@@ -127,7 +178,8 @@ function renderCourses(courses) {
           <div class="ixl-row-actions">
             <a href="${href}?tab=videos" class="ixl-link">🎬 ${lblVideos} &rsaquo;</a>
           </div>
-        </div>`
+        </div>
+        ${examRowHtml}`
         : `
         <div class="ixl-row">
           <span class="ixl-row-label">${lblMath}</span>
@@ -144,7 +196,8 @@ function renderCourses(courses) {
             <span class="ixl-sep">|</span>
             <a href="${href}?tab=fluency" class="ixl-link">${lblFluency} &rsaquo;</a>
           </div>
-        </div>`);
+        </div>
+        ${examRowHtml}`);
 
     return `
       <div class="ixl-card" style="--grade-color: ${style.color};">
@@ -279,7 +332,6 @@ function switchLang(lang) {
   localStorage.setItem('mathpro_lang', lang);
   document.cookie = `mathpro_lang=${lang}; path=/; max-age=31536000; SameSite=Lax`;
 
-  // Cập nhật trạng thái nút Pill
   document.querySelectorAll('.lang-opt').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.lang === lang);
   });

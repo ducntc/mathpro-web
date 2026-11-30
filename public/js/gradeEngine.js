@@ -1,4 +1,4 @@
-// === VIP & TRIAL ACCESS HELPER (Dùng chung cho Skills, Lessons, Videos, Games, Fluency) ===
+// === VIP & TRIAL ACCESS HELPER (Dùng chung cho Skills, Lessons, Videos, Games, Fluency, Exams) ===
 window.MathProVIP = {
   isVipUser: false,
   isTrialUser: false,
@@ -36,6 +36,24 @@ window.MathProVIP = {
     }
   }
 };
+
+// Tự động nạp /js/examBank.js nếu trang HTML chưa gắn thẻ <script src="/js/examBank.js">
+function ensureExamBankLoaded() {
+  if (window.MathProExams) return Promise.resolve();
+  return new Promise((resolve) => {
+    const existing = document.querySelector('script[src*="examBank.js"]');
+    if (existing) {
+      existing.addEventListener('load', () => resolve());
+      existing.addEventListener('error', () => resolve());
+      return;
+    }
+    const sc = document.createElement('script');
+    sc.src = '/js/examBank.js';
+    sc.onload = () => resolve();
+    sc.onerror = () => resolve();
+    document.head.appendChild(sc);
+  });
+}
 
 // === KHO BÀI HỌC LÝ THUYẾT (LESSONS) CHO LỚP 6 - 9 ===
 const GRADE_LESSONS = {
@@ -107,7 +125,6 @@ window.initGradePage = function (config) {
   let progressMap = JSON.parse(localStorage.getItem(storageKey) || '{}');
 
   // Cách A: Xây dựng danh sách 10 kỹ năng mở khóa cố định cho Gói Dùng Thử (21 ngày)
-  // Lấy kỹ năng đầu tiên của 10 chuyên đề đầu tiên (A -> J) mỗi khối lớp (đảm bảo đúng 10 kỹ năng)
   const trialUnlockedIds = new Set();
   (topics || []).forEach(tp => {
     if (trialUnlockedIds.size < 10 && Array.isArray(tp.skills) && tp.skills.length > 0) {
@@ -122,14 +139,13 @@ window.initGradePage = function (config) {
     });
   }
 
-  // Hàm kiểm tra 1 kỹ năng có được mở khóa cho người dùng hiện tại không
   function isSkillUnlocked(sk) {
     if (isVipUser) return true;
     if (isTrialUser) return trialUnlockedIds.has(sk.id) || Boolean(sk.free);
     return Boolean(sk.free);
   }
 
-  // 1. Tiêm CSS nâng cấp cho nút Trang chủ, Tab Videos, Lessons, Games & Thẻ khóa VIP
+  // 1. Tiêm CSS nâng cấp cho nút Trang chủ, Tab Videos, Lessons, Games, Exams & Thẻ khóa VIP
   if (!document.getElementById('grade-engine-enhancements')) {
     const style = document.createElement('style');
     style.id = 'grade-engine-enhancements';
@@ -223,6 +239,9 @@ window.initGradePage = function (config) {
     navActions.insertBefore(homeBtn, navActions.firstChild);
   }
 
+  const tabsBar = document.querySelector('.tabs') || document.querySelector('.tab-btn')?.parentElement;
+  const skillsSec = document.getElementById('tab-skills');
+
   // 2b. Tự động cấu hình Tab cho Lớp 6 - 9: Ẩn Games & Fluency Zone, Thêm 📖 Lessons
   if (grade >= 6) {
     document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -236,7 +255,6 @@ window.initGradePage = function (config) {
     if (gSec) gSec.style.display = 'none';
     if (fSec) fSec.style.display = 'none';
 
-    const tabsBar = document.querySelector('.tabs') || document.querySelector('.tab-btn')?.parentElement;
     if (tabsBar && !tabsBar.querySelector('[data-tab="lessons"]')) {
       const lessonBtn = document.createElement('button');
       lessonBtn.className = 'tab-btn';
@@ -252,7 +270,6 @@ window.initGradePage = function (config) {
     }
 
     if (!document.getElementById('tab-lessons')) {
-      const skillsSec = document.getElementById('tab-skills');
       const lessonSec = document.createElement('div');
       lessonSec.id = 'tab-lessons';
       lessonSec.className = 'section';
@@ -261,6 +278,24 @@ window.initGradePage = function (config) {
         skillsSec.parentElement.insertBefore(lessonSec, skillsSec.nextSibling);
       }
     }
+  }
+
+  // 2c. Tự động thêm Tab 📝 Luyện đề thi (Exams) cho tất cả các khối Lớp 1 - Lớp 9
+  if (tabsBar && !tabsBar.querySelector('[data-tab="exams"]')) {
+    const examBtn = document.createElement('button');
+    examBtn.className = 'tab-btn';
+    examBtn.setAttribute('data-tab', 'exams');
+    examBtn.innerHTML = '📝 Luyện đề thi';
+    examBtn.onclick = function () { window.switchTab('exams', this); };
+    tabsBar.appendChild(examBtn);
+  }
+
+  if (!document.getElementById('tab-exams') && skillsSec && skillsSec.parentElement) {
+    const examSec = document.createElement('div');
+    examSec.id = 'tab-exams';
+    examSec.className = 'section';
+    examSec.innerHTML = `<div id="exams-container"></div>`;
+    skillsSec.parentElement.appendChild(examSec);
   }
 
   document.getElementById('grade-header-title').innerText = `| ${title}`;
@@ -293,6 +328,14 @@ window.initGradePage = function (config) {
     applyGradeI18n();
   }
 
+  function renderExams() {
+    ensureExamBankLoaded().then(() => {
+      if (window.MathProExams && typeof window.MathProExams.renderExamHub === 'function') {
+        window.MathProExams.renderExamHub(grade, 'exams-container', launchFireworks);
+      }
+    });
+  }
+
   window.switchTab = function (tabName, btn) {
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -304,6 +347,7 @@ window.initGradePage = function (config) {
       window.renderFluencyZone(grade, launchFireworks);
     }
     if (tabName === 'lessons' && grade >= 6) renderLessons();
+    if (tabName === 'exams') renderExams();
   };
 
   function formatTopicOrSkill(raw) {
@@ -491,14 +535,14 @@ window.initGradePage = function (config) {
       const clickAction = locked ? `window.MathProVIP.openVipModal()` : `openLessonModal(${i})`;
       return `
       <div class="lesson-card ${locked ? 'vip-locked-card' : ''}">
-        <div class="lesson-top" style="background:${gradients[i % gradients.length]}" onclick="${clickAction}">
+        <div class="lesson-top" style="background:\${gradients[i % gradients.length]}" onclick="\${clickAction}">
           ${locked ? `<span class="vip-lock-badge">🔒 VIP</span>` : `<span class="free-badge">FREE</span>`}
-          <span class="lesson-tag">${ls.tag} • Bài ${i + 1}</span>
+          <span class="lesson-tag">\${ls.tag} • Bài \${i + 1}</span>
           <h3 style="margin:0; font-size:17px; line-height:1.35;">${ls.title}</h3>
         </div>
         <div class="lesson-body">
           <p style="color:#475569; font-size:14px; margin:0; line-height:1.5;">${ls.summary}</p>
-          <button class="btn-primary" style="width:100%; ${locked ? 'background:#f59e0b; border-color:#d97706;' : ''}" onclick="${clickAction}">
+          <button class="btn-primary" style="width:100%; \${locked ? 'background:#f59e0b; border-color:#d97706;' : ''}" onclick="\${clickAction}">
             ${locked ? '🔒 Mở khóa VIP để học' : '📖 Đọc bài học & Ví dụ'}
           </button>
         </div>
@@ -558,7 +602,7 @@ window.initGradePage = function (config) {
 
       return `
       <div class="video-card ${locked ? 'vip-locked-card' : ''}">
-        <div class="video-thumb" style="background:${gradients[i % gradients.length]}" onclick="${clickAction}">
+        <div class="video-thumb" style="background:\${gradients[i % gradients.length]}" onclick="\${clickAction}">
           ${locked ? `<span class="vip-lock-badge">🔒 VIP</span>` : `<span class="free-badge">FREE</span>`}
           <div class="video-play-circle">${locked ? '🔒' : '▶'}</div>
           <span class="video-duration">🎬 Bài giảng #${i + 1}</span>
@@ -568,7 +612,7 @@ window.initGradePage = function (config) {
             <h3 style="margin-bottom:6px; font-size:17px;">${v.title}</h3>
             <p style="color:var(--muted); font-size:14px;">${v.desc}</p>
           </div>
-          <button class="btn-primary" style="width:100%; ${locked ? 'background:#f59e0b; border-color:#d97706;' : ''}" onclick="${clickAction}">
+          <button class="btn-primary" style="width:100%; \${locked ? 'background:#f59e0b; border-color:#d97706;' : ''}" onclick="\${clickAction}">
             ${locked ? '🔒 Mở khóa VIP để xem' : '▶ Xem bài giảng'}
           </button>
         </div>
@@ -871,7 +915,6 @@ window.initGradePage = function (config) {
     }
     if (!skill) return;
 
-    // Kiểm tra quyền truy cập theo 3 cấp độ: Khách (4 bài) | Học thử 21 ngày (10 bài) | VIP (toàn bộ)
     if (!isSkillUnlocked(skill)) {
       window.MathProVIP.openVipModal();
       return;
@@ -924,184 +967,214 @@ window.initGradePage = function (config) {
     isAnswering = false;
     const rawQ = generator(currentSkill.type, currentSkill.max);
     currentQuestion = typeof translateQuestionObj === 'function' ? translateQuestionObj(rawQ) : rawQ;
-    document.getElementById('q-text').innerText = currentQuestion.q;
-    document.getElementById('q-feedback').innerText = '';
-    const optBox = document.getElementById('q-options');
-    optBox.innerHTML = '';
-    currentQuestion.opts.forEach(opt => {
-      const btn = document.createElement('button');
-      btn.className = 'opt-btn';
-      btn.innerText = opt;
-      btn.onclick = () => checkAnswer(opt);
-      optBox.appendChild(btn);
-    });
-  }
-
-  async function checkAnswer(chosen) {
-    if (isAnswering) return;
-    isAnswering = true;
-    const isEn = (localStorage.getItem('mathpro_lang') || 'vi') === 'en';
-    const fb = document.getElementById('q-feedback');
-
-    if (String(chosen) === String(currentQuestion.ans)) {
-      smartScore = Math.min(100, smartScore + 10);
-      fb.innerText = isEn ? '🎉 Correct! Great job!' : '🎉 Chính xác! Tuyệt vời quá!';
-      fb.className = 'feedback-msg fb-ok';
-
-      // Chỉ chặn ở mốc 90% đối với khách chưa đăng nhập (chưa kích hoạt gói Học thử hoặc VIP)
-      if (!isVipUser && !isTrialUser && smartScore >= 90) {
-        smartScore = 90;
-        saveProgress(currentSkill.id, smartScore);
-        updateScoreUI();
-        window.MathProVIP.openVipModal();
-        isAnswering = false;
-        return;
-      }
-
-      if (smartScore >= 100) {
-        smartScore = 100;
-        saveProgress(currentSkill.id, 100);
-        updateScoreUI();
-        launchFireworks();
-        showMasteryScreen();
-        return;
-      }
-    } else {
-      smartScore = Math.max(0, smartScore - 5);
-      fb.innerText = isEn ? `❌ Not quite! Answer: ${currentQuestion.ans}` : `❌ Chưa đúng rồi! Đáp án đúng là: ${currentQuestion.ans}`;
-      fb.className = 'feedback-msg fb-err';
+    const qTextEl = document.getElementById('q-text');
+    const qFeedbackEl = document.getElementById('q-feedback');
+    const qOptsEl = document.getElementById('q-options');
+    if (qTextEl) qTextEl.innerText = currentQuestion.q;
+    if (qFeedbackEl) qFeedbackEl.innerText = '';
+    if (qOptsEl) {
+      qOptsEl.innerHTML = (currentQuestion.opts || []).map(opt => {
+        const safeOpt = String(opt).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        return `<button class="opt-btn" onclick="checkAnswer('${safeOpt}', this)">${opt}</button>`;
+      }).join('');
     }
-
-    saveProgress(currentSkill.id, smartScore);
-    updateScoreUI();
-    setTimeout(nextQuestion, 950);
   }
 
   function updateScoreUI() {
-    document.getElementById('smart-score').innerText = smartScore;
-    document.getElementById('ss-bar').style.width = smartScore + '%';
+    const scoreEl = document.getElementById('smart-score');
+    const barEl = document.getElementById('progress-bar') || document.getElementById('smart-score-fill');
+    if (scoreEl) scoreEl.innerText = smartScore;
+    if (barEl) barEl.style.width = `${Math.min(100, smartScore)}%`;
   }
 
-  async function saveProgress(skillId, score) {
-    progressMap[skillId] = Math.max(progressMap[skillId] || 0, score);
-    localStorage.setItem(storageKey, JSON.stringify(progressMap));
-    try {
-      await fetch('/api/progress', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ skill_id: skillId, smart_score: score, grade })
-      });
-    } catch (e) {}
-  }
+  window.checkAnswer = function (selected, btn) {
+    if (isAnswering || !currentQuestion) return;
+    isAnswering = true;
+    const isEn = (localStorage.getItem('mathpro_lang') || 'vi') === 'en';
+    const fb = document.getElementById('q-feedback');
+    const isCorrect = String(selected).trim() === String(currentQuestion.ans).trim();
 
-  window.closeVipModal = () => document.getElementById('vip-modal').classList.remove('open');
-  window.toggleLang = () => {
-    const next = (localStorage.getItem('mathpro_lang') || 'vi') === 'vi' ? 'en' : 'vi';
-    localStorage.setItem('mathpro_lang', next);
-    alert(next === 'en' ? 'Switched to English!' : 'Đã chuyển sang Tiếng Việt!');
+    if (isCorrect) {
+      if (btn) {
+        btn.style.background = '#dcfce7';
+        btn.style.borderColor = '#16a34a';
+        btn.style.color = '#166534';
+      }
+      smartScore = Math.min(100, smartScore + 10);
+      progressMap[currentSkill.id] = Math.max(progressMap[currentSkill.id] || 0, smartScore);
+      localStorage.setItem(storageKey, JSON.stringify(progressMap));
+      updateScoreUI();
+
+      if (fb) {
+        fb.style.color = '#16a34a';
+        fb.innerText = isEn ? '🎉 Correct! Great job!' : '🎉 Chính xác! Tuyệt vời!';
+      }
+
+      if (smartScore >= 100) {
+        launchFireworks();
+        setTimeout(() => showMasteryScreen(), 650);
+      } else {
+        setTimeout(() => nextQuestion(), 800);
+      }
+    } else {
+      if (btn) {
+        btn.style.background = '#fee2e2';
+        btn.style.borderColor = '#dc2626';
+        btn.style.color = '#991b1b';
+      }
+      smartScore = Math.max(0, smartScore - 5);
+      updateScoreUI();
+
+      if (fb) {
+        fb.style.color = '#dc2626';
+        fb.innerText = isEn
+          ? `❌ Not quite! The correct answer is: ${currentQuestion.ans}`
+          : `❌ Chưa đúng! Đáp án đúng là: ${currentQuestion.ans}`;
+      }
+      setTimeout(() => nextQuestion(), 1500);
+    }
   };
+
+  // === MINI GAME (DÀNH CHO LỚP 1 - 5) ===
+  let gameScore = 0;
+  let gameQ = null;
+  let gameBusy = false;
 
   window.initGame = function () {
-    if (grade < 6 && window.renderMathArcade) {
-      window.renderMathArcade(grade, launchFireworks);
+    gameScore = 0;
+    const gScoreEl = document.getElementById('game-score');
+    if (gScoreEl) gScoreEl.innerText = gameScore;
+    nextGameQuestion();
+  };
+
+  function nextGameQuestion() {
+    if (!topics || !topics.length) return;
+    gameBusy = false;
+    const allSkills = [];
+    topics.forEach(t => (t.skills || []).forEach(s => allSkills.push(s)));
+    if (!allSkills.length) return;
+    const randSk = allSkills[Math.floor(Math.random() * allSkills.length)];
+    const rawQ = generator(randSk.type, randSk.max);
+    gameQ = typeof translateQuestionObj === 'function' ? translateQuestionObj(rawQ) : rawQ;
+
+    const gqEl = document.getElementById('game-q');
+    const gfbEl = document.getElementById('game-feedback');
+    const gOptsEl = document.getElementById('game-options');
+    if (gqEl) gqEl.innerText = gameQ.q;
+    if (gfbEl) gfbEl.innerText = '';
+    if (gOptsEl) {
+      gOptsEl.innerHTML = (gameQ.opts || []).map(opt => {
+        const safeOpt = String(opt).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        return `<button class="opt-btn" onclick="checkGameAnswer('${safeOpt}', this)">${opt}</button>`;
+      }).join('');
+    }
+  }
+
+  window.checkGameAnswer = function (selected, btn) {
+    if (gameBusy || !gameQ) return;
+    gameBusy = true;
+    const isEn = (localStorage.getItem('mathpro_lang') || 'vi') === 'en';
+    const gfbEl = document.getElementById('game-feedback');
+    const gScoreEl = document.getElementById('game-score');
+    const isCorrect = String(selected).trim() === String(gameQ.ans).trim();
+
+    if (isCorrect) {
+      if (btn) { btn.style.background = '#dcfce7'; btn.style.borderColor = '#16a34a'; }
+      gameScore += 10;
+      if (gScoreEl) gScoreEl.innerText = gameScore;
+      if (gfbEl) {
+        gfbEl.style.color = '#16a34a';
+        gfbEl.innerText = isEn ? '⚡ +10 pts! Awesome!' : '⚡ +10 điểm! Xuất sắc!';
+      }
+      if (gameScore > 0 && gameScore % 50 === 0) launchFireworks();
+      setTimeout(() => nextGameQuestion(), 700);
+    } else {
+      if (btn) { btn.style.background = '#fee2e2'; btn.style.borderColor = '#dc2626'; }
+      if (gfbEl) {
+        gfbEl.style.color = '#dc2626';
+        gfbEl.innerText = isEn
+          ? `❌ Oops! Answer: ${gameQ.ans}`
+          : `❌ Tiếc quá! Đáp án: ${gameQ.ans}`;
+      }
+      setTimeout(() => nextGameQuestion(), 1300);
     }
   };
 
+  // === HIỆU ỨNG PHÁO HOA CHÚC MỪNG ===
   function launchFireworks() {
-    const canvas = document.getElementById('fireworks-canvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    const particles = Array.from({ length: 80 }, () => ({
-      x: canvas.width / 2, y: canvas.height / 2,
-      vx: (Math.random() - 0.5) * 12, vy: (Math.random() - 0.5) * 12,
-      color: `hsl(${Math.random() * 360}, 90%, 60%)`, life: 60
-    }));
-    function animate() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      let alive = false;
-      particles.forEach(p => {
-        if (p.life > 0) {
-          alive = true; p.x += p.vx; p.y += p.vy; p.vy += 0.15; p.life--;
-          ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill();
-        }
+    const colors = ['#10b981', '#3b82f6', '#f59e0b', '#ec4899', '#8b5cf6', '#ef4444'];
+    for (let i = 0; i < 36; i++) {
+      const p = document.createElement('div');
+      p.style.position = 'fixed';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.top = '-12px';
+      p.style.width = '10px';
+      p.style.height = '10px';
+      p.style.borderRadius = i % 2 === 0 ? '50%' : '2px';
+      p.style.background = colors[i % colors.length];
+      p.style.zIndex = '99999';
+      p.style.pointerEvents = 'none';
+      p.style.transition = 'transform 1.6s ease-out, opacity 1.6s ease-out';
+      document.body.appendChild(p);
+      requestAnimationFrame(() => {
+        p.style.transform = `translate(${(Math.random() - 0.5) * 220}px, ${window.innerHeight * 0.85}px) rotate(${Math.random() * 720}deg)`;
+        p.style.opacity = '0';
       });
-      if (alive) requestAnimationFrame(animate);
-      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      setTimeout(() => p.remove(), 1700);
     }
-    animate();
   }
 
-  // === ĐỒNG BỘ ĐA NGÔN NGỮ TOÀN BỘ KHUNG HỌC TẬP (VN / EN) ===
+  // === ĐA NGÔN NGỮ (VI / EN) & RENDER TẤT CẢ CÁC TAB ===
   function applyGradeI18n() {
-    const lang = localStorage.getItem('mathpro_lang') || 'vi';
-    const isEn = lang === 'en';
+    const isEn = (localStorage.getItem('mathpro_lang') || 'vi') === 'en';
+    const displayTitle = isEn ? `Grade ${grade} Math` : title;
+    const headerTitleEl = document.getElementById('grade-header-title');
+    if (headerTitleEl) headerTitleEl.innerText = `| ${displayTitle}`;
+    document.title = `MathPro - ${displayTitle}`;
 
-    // 1. Header & Nút điều hướng
     const homeBtn = document.querySelector('.home-nav-btn');
     if (homeBtn) homeBtn.innerHTML = isEn ? '🏠 Home' : '🏠 Trang chủ';
-    const profBtn = document.querySelector('a[href="/profile.html"]');
-    if (profBtn) profBtn.innerHTML = isEn ? '👤 Profile' : '👤 Hồ sơ';
-    const vipBtn = document.querySelector('a[href="/subscribe.html"].nav-btn');
-    if (vipBtn) vipBtn.innerHTML = isEn ? '👑 Upgrade VIP' : '👑 Nâng cấp VIP';
 
-    // 2. Các Tab chính
     document.querySelectorAll('.tab-btn').forEach(btn => {
       const oc = btn.getAttribute('onclick') || '';
       const dt = btn.getAttribute('data-tab') || '';
-      if (oc.includes("'skills'")) btn.innerHTML = isEn ? '💎 Skills' : '💎 Kỹ năng';
-      else if (dt === 'lessons') btn.innerHTML = isEn ? '📖 Lessons' : '📖 Bài học';
+      if (oc.includes("'skills'")) btn.innerHTML = isEn ? '🎯 Skills' : '🎯 Kỹ năng (Skills)';
       else if (oc.includes("'videos'")) btn.innerHTML = isEn ? '🎬 Videos' : '🎬 Video bài giảng';
-      else if (oc.includes("'games'")) btn.innerHTML = isEn ? '🛸 Games' : '🛸 Trò chơi';
-      else if (oc.includes("'fluency'")) btn.innerHTML = isEn ? '🔥 Fluency Zone' : '🔥 Luyện phản xạ';
+      else if (oc.includes("'games'")) btn.innerHTML = isEn ? '🎮 Games' : '🎮 Trò chơi (Games)';
+      else if (oc.includes("'fluency'")) btn.innerHTML = isEn ? '⚡ Fluency Zone' : '⚡ Luyện phản xạ';
+      else if (dt === 'lessons') btn.innerHTML = isEn ? '📖 Lessons' : '📖 Bài học lý thuyết';
+      else if (dt === 'exams') btn.innerHTML = isEn ? '📝 Exam Prep' : '📝 Luyện đề thi';
     });
 
-    // 3. Khung làm bài (Practice Arena)
-    const backBtn = document.querySelector('#practice-arena .arena-top button');
-    if (backBtn) backBtn.innerHTML = isEn ? '⬅ Back' : '⬅ Quay lại';
-    const ssLabel = document.querySelector('.smartscore-box span');
-    if (ssLabel) ssLabel.innerText = isEn ? 'SmartScore:' : 'Điểm mục tiêu:';
-
-    // 4. Modal VIP (Tuỳ biến thông báo cho Gói Dùng Thử vs Khách chưa đăng nhập)
-    const vipTitle = document.querySelector('#vip-modal h2');
-    const vipDesc = document.querySelector('#vip-modal p');
-    const vipGo = document.querySelector('#vip-modal a.btn-primary');
-    const vipClose = document.querySelector('#vip-modal button.opt-btn');
-    if (vipTitle) vipTitle.innerText = isEn ? 'Unlock Full VIP Access!' : 'Nâng cấp gói VIP để mở khóa toàn bộ!';
-    if (vipDesc) {
-      if (isTrialUser) {
-        vipDesc.innerText = isEn
-          ? 'Your 21-Day Free Trial unlocks 10 featured skills per grade. Upgrade to the Core or Family Plan to unlock all 44 skills, lessons, and videos!'
-          : 'Gói Dùng Thử (21 ngày) hỗ trợ truy cập 10 kỹ năng miễn phí mỗi khối lớp. Hãy nâng cấp lên Gói Cơ Bản hoặc Gia Đình để mở khóa toàn bộ 44 kỹ năng, bài học và video!';
-      } else {
-        vipDesc.innerText = isEn
-          ? 'Register a 21-Day Free Trial (10 skills/grade) or upgrade to VIP to unlock all 44 skills, lessons, videos & earn 100% badges!'
-          : 'Đăng ký Gói Dùng Thử 21 ngày (10 kỹ năng/khối) hoặc nâng cấp VIP để mở khóa toàn bộ bài học, video và nhận huy hiệu 100%!';
-      }
-    }
-    if (vipGo) vipGo.innerText = isEn ? 'View Plans / Upgrade' : 'Xem gói học / Nâng cấp ngay';
-    if (vipClose) vipClose.innerText = isEn ? 'Close' : 'Đóng';
-
-    // 5. Tiêu đề trang
-    const gradeLabel = isEn ? `Grade ${grade}` : `Lớp ${grade}`;
-    const hdrTitle = document.getElementById('grade-header-title');
-    if (hdrTitle) hdrTitle.innerText = `| ${gradeLabel}`;
-    document.title = `MathPro - ${gradeLabel}`;
-  }
-
-  applyGradeI18n();
-  checkUserStatus().then(() => {
     renderTopics();
     renderVideos();
     if (grade >= 6) renderLessons();
-  });
-
-  // Mở đúng tab theo ?tab=...
-  const urlTab = new URLSearchParams(window.location.search).get('tab');
-  if (urlTab && ['skills', 'videos', 'games', 'fluency', 'lessons'].includes(urlTab)) {
-    const targetBtn = document.querySelector(`.tab-btn[data-tab="${urlTab}"]`)
-      || document.querySelector(`.tab-btn[onclick*="'${urlTab}'"]`);
-    if (targetBtn) switchTab(urlTab, targetBtn);
+    if (document.getElementById('tab-exams')?.classList.contains('active')) {
+      renderExams();
+    }
   }
+
+  window.switchGradeLang = function (lang) {
+    localStorage.setItem('mathpro_lang', lang);
+    document.querySelectorAll('.lang-opt, .lang-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.lang === lang);
+    });
+    applyGradeI18n();
+  };
+
+  // === KHỞI CHẠY LẦN ĐẦU & TỰ ĐỘNG MỞ ĐÚNG TAB TỪ URL (?tab=exams&term=hk1) ===
+  renderTopics();
+  renderVideos();
+  if (grade >= 6) renderLessons();
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const initialTab = urlParams.get('tab');
+  if (initialTab) {
+    const targetBtn =
+      document.querySelector(`.tab-btn[data-tab="${initialTab}"]`) ||
+      document.querySelector(`.tab-btn[onclick*="'${initialTab}'"]`);
+    window.switchTab(initialTab, targetBtn);
+  }
+
+  checkUserStatus();
 };
