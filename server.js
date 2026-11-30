@@ -767,7 +767,7 @@ app.get('/api/progress', async (req, res) => {
 // --- API ĐĂNG KÝ GÓI HỌC & XÁC NHẬN THANH TOÁN ---
 app.post('/api/subscribe', async (req, res) => {
   const { parentName, contact, planName, billingCycle, amount } = req.body;
-  if (!parentName || !contact || !planName || !amount) {
+  if (!parentName || !contact || !planName || amount === undefined || amount === null || amount === '') {
     return res.status(400).json({ message: 'Vui lòng điền đầy đủ thông tin.' });
   }
   const orderCode = 'MP' + Math.floor(100000 + Math.random() * 900000);
@@ -775,7 +775,7 @@ app.post('/api/subscribe', async (req, res) => {
     await db.execute({
       sql: `INSERT INTO subscriptions (order_code, parent_name, contact, plan_name, billing_cycle, amount)
             VALUES (?, ?, ?, ?, ?, ?)`,
-      args: [orderCode, parentName, contact, planName, billingCycle, Number(amount)]
+      args: [orderCode, parentName, contact, planName, billingCycle || 'monthly', Number(amount)]
     });
     res.json({ ok: true, orderCode });
   } catch (err) {
@@ -815,7 +815,6 @@ app.post('/api/admin/subscriptions/:id/approve', async (req, res) => {
       args: [sub.parent_name, loginUser, hashedPassword]
     });
 
-    const monthsToAdd = sub.billing_cycle === 'yearly' ? 12 : 1;
     const existingUser = await db.execute({
       sql: 'SELECT vip_expires_at FROM users WHERE LOWER(email) = LOWER(?)',
       args: [loginUser]
@@ -826,7 +825,14 @@ app.post('/api/admin/subscriptions/:id/approve', async (req, res) => {
     const baseDate = (oldExp && oldExp > now) ? oldExp : now;
 
     const newExpireDate = new Date(baseDate);
-    newExpireDate.setMonth(newExpireDate.getMonth() + monthsToAdd);
+    const isTrial21d = sub.billing_cycle === 'trial_21d' || /dùng thử|trial/i.test(sub.plan_name || '') || Number(sub.amount) === 0;
+
+    if (isTrial21d) {
+      newExpireDate.setDate(newExpireDate.getDate() + 21);
+    } else {
+      const monthsToAdd = sub.billing_cycle === 'yearly' ? 12 : 1;
+      newExpireDate.setMonth(newExpireDate.getMonth() + monthsToAdd);
+    }
     const expireIso = newExpireDate.toISOString();
 
     await db.execute({
@@ -839,7 +845,7 @@ app.post('/api/admin/subscriptions/:id/approve', async (req, res) => {
       args: [confirmCode, loginUser, rawPassword, req.params.id]
     });
 
-    res.json({ ok: true, confirmCode, loginUser, tempPass: rawPassword, expiresAt: expireIso });
+    res.json({ ok: true, confirmCode, loginUser, tempPass: rawPassword, expiresAt: expireIso, isTrial: isTrial21d });
   } catch (err) {
     res.status(500).json({ message: 'Lỗi duyệt đơn: ' + err.message });
   }

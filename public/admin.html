@@ -79,6 +79,7 @@
 
     .badge { padding: 3px 9px; border-radius: 99px; font-size: 12px; font-weight: 700; display: inline-block; }
     .b-pending { background: #fef3c7; color: #b45309; }
+    .b-trial-pending { background: #e0f2fe; color: #0369a1; }
     .b-approved { background: #dcfce7; color: #15803d; }
   </style>
 </head>
@@ -98,18 +99,18 @@
 
   <main class="container">
     <div class="tabs">
-      <button class="tab-btn active" data-tab="tab-subs" data-vi="💎 1. Duyệt đơn VIP" data-en="💎 1. VIP Orders">💎 1. Duyệt đơn VIP</button>
+      <button class="tab-btn active" data-tab="tab-subs" data-vi="💎 1. Duyệt đơn VIP & Học thử" data-en="💎 1. VIP & Trial Orders">💎 1. Duyệt đơn VIP &amp; Học thử</button>
       <button class="tab-btn" data-tab="tab-course" data-vi="📚 2. Khóa học (Mầm non – Lớp 9)" data-en="📚 2. Courses (K–9)">📚 2. Khóa học (Mầm non – Lớp 9)</button>
       <button class="tab-btn" data-tab="tab-lesson" data-vi="📖 3. Bài học" data-en="📖 3. Lessons">📖 3. Bài học</button>
       <button class="tab-btn" data-tab="tab-quiz" data-vi="📝 4. Thêm Trắc nghiệm" data-en="📝 4. Add Quiz">📝 4. Thêm Trắc nghiệm</button>
       <button class="tab-btn" data-tab="tab-reg" data-vi="📋 5. Học thử (CSV)" data-en="📋 5. Trial Leads (CSV)">📋 5. Học thử (CSV)</button>
     </div>
 
-    <!-- TAB 1: DUYỆT ĐƠN VIP -->
+    <!-- TAB 1: DUYỆT ĐƠN VIP & HỌC THỬ -->
     <div id="tab-subs" class="tab-panel active">
       <div class="panel">
         <div class="panel-title">
-          <span data-vi="💳 Danh sách đăng ký gói VIP (VietQR)" data-en="💳 VIP Subscription Orders (VietQR)">💳 Danh sách đăng ký gói VIP (VietQR)</span>
+          <span data-vi="💳 Danh sách đăng ký gói học (Học thử 21 ngày & VIP VietQR)" data-en="💳 Subscription & 21-Day Trial Orders">💳 Danh sách đăng ký gói học (Học thử 21 ngày &amp; VIP VietQR)</span>
           <button class="btn btn-blue" onclick="loadSubscriptions()" data-vi="🔄 Làm mới" data-en="🔄 Refresh">🔄 Làm mới</button>
         </div>
         <div class="table-wrap">
@@ -339,9 +340,17 @@
 
     function trPlan(raw) {
       if (!raw) return '';
+      if (/dùng thử|trial/i.test(raw)) return t('Gói Dùng Thử (Miễn phí)', 'Trial Plan (Free)');
       if (/cơ bản|core/i.test(raw)) return t('Gói Cơ Bản (Toán học)', 'Core Plan (Math)');
       if (/toàn diện|gia đình|family/i.test(raw)) return t('Gói Toàn Diện (Gia đình)', 'Family Plan (All-in-One)');
       return raw;
+    }
+
+    function trCycle(row) {
+      if (row.billing_cycle === 'trial_21d' || /dùng thử|trial/i.test(row.plan_name || '') || Number(row.amount) === 0) {
+        return t('21 ngày', '21 days');
+      }
+      return row.billing_cycle === 'yearly' ? t('12 tháng', '12 months') : t('1 tháng', '1 month');
     }
 
     async function loadSubscriptions() {
@@ -353,39 +362,48 @@
           tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;">${t('Chưa có đơn đăng ký nào.', 'No subscription orders yet.')}</td></tr>`;
           return;
         }
-        tbody.innerHTML = rows.map(r => `
+        tbody.innerHTML = rows.map(r => {
+          const isTrial = r.billing_cycle === 'trial_21d' || /dùng thử|trial/i.test(r.plan_name || '') || Number(r.amount) === 0;
+          return `
           <tr>
             <td><strong>${r.order_code}</strong></td>
             <td>${r.parent_name}</td>
             <td>${r.contact}</td>
-            <td>${trPlan(r.plan_name)} (${r.billing_cycle === 'yearly' ? t('12 tháng', '12 months') : t('1 tháng', '1 month')})</td>
-            <td>${Number(r.amount).toLocaleString('vi-VN')}đ</td>
+            <td>${trPlan(r.plan_name)} (${trCycle(r)})</td>
+            <td>${isTrial ? `<span style="color:var(--blue);font-weight:700;">0đ (${t('Miễn phí', 'Free')})</span>` : `${Number(r.amount).toLocaleString('vi-VN')}đ`}</td>
             <td>
               ${r.status === 'approved'
                 ? `<span class="badge b-approved">✅ ${t('Đã duyệt', 'Approved')}</span><br>${t('Mã:', 'Code:')} <b>${r.confirm_code}</b><br>${t('TK:', 'User:')} <b>${r.login_user}</b> / ${t('MK:', 'Pass:')} <b>${r.temp_pass}</b>`
-                : `<span class="badge b-pending">⏳ ${t('Chờ chuyển khoản', 'Pending Transfer')}</span>`}
+                : isTrial
+                  ? `<span class="badge b-trial-pending">⏳ ${t('Chờ duyệt học thử', 'Pending Trial Approval')}</span>`
+                  : `<span class="badge b-pending">⏳ ${t('Chờ chuyển khoản', 'Pending Transfer')}</span>`}
             </td>
             <td>
               ${r.status === 'pending'
-                ? `<button class="btn btn-amber" onclick="approveOrder(${r.id})">✅ ${t('Duyệt & Cấp TK', 'Approve & Issue Account')}</button>`
+                ? `<button class="btn ${isTrial ? 'btn-blue' : 'btn-amber'}" onclick="approveOrder(${r.id}, ${isTrial})">✅ ${t('Duyệt & Cấp TK', 'Approve & Issue Account')}</button>`
                 : t('Đã xong', 'Completed')}
             </td>
-          </tr>`).join('');
+          </tr>`;
+        }).join('');
       } catch (err) {
         tbody.innerHTML = `<tr><td colspan="7" style="color:red;">${t('Lỗi tải danh sách đơn.', 'Failed to load orders.')}</td></tr>`;
       }
     }
 
-    async function approveOrder(id) {
-      if (!confirm(t('Xác nhận đã nhận tiền chuyển khoản cho đơn này?', 'Confirm payment received and approve this VIP order?'))) return;
+    async function approveOrder(id, isTrial) {
+      const confirmMsg = isTrial
+        ? t('Xác nhận duyệt và cấp tài khoản học thử (21 ngày) cho đơn này?', 'Approve and issue a 21-day free trial account for this request?')
+        : t('Xác nhận đã nhận tiền chuyển khoản cho đơn này?', 'Confirm payment received and approve this VIP order?');
+      if (!confirm(confirmMsg)) return;
+
       const res = await fetch(`/api/admin/subscriptions/${id}/approve`, { method: 'POST' });
       const data = await res.json();
       if (res.ok) {
         const loc = MP_I18N.isEn() ? 'en-GB' : 'vi-VN';
         const exp = new Date(data.expiresAt).toLocaleDateString(loc, { timeZone: 'Asia/Bangkok' });
         alert(t(
-          `✅ Đã duyệt VIP!\nMã xác nhận: ${data.confirmCode}\nTài khoản: ${data.loginUser}\nMật khẩu: ${data.tempPass}\nHạn VIP: ${exp}`,
-          `✅ VIP Approved!\nCode: ${data.confirmCode}\nUsername: ${data.loginUser}\nPassword: ${data.tempPass}\nExpires: ${exp}`
+          `✅ Đã duyệt tài khoản thành công!\nMã xác nhận: ${data.confirmCode}\nTài khoản: ${data.loginUser}\nMật khẩu: ${data.tempPass}\nHạn sử dụng: ${exp}`,
+          `✅ Account Approved!\nCode: ${data.confirmCode}\nUsername: ${data.loginUser}\nPassword: ${data.tempPass}\nExpires: ${exp}`
         ));
         loadSubscriptions();
       } else {
