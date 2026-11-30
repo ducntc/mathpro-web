@@ -3,155 +3,352 @@
   const t = (vi, en) => (localStorage.getItem('mathpro_lang') === 'en' ? en : vi);
 
   window.GRADE6_TOPICS = [
-    { code:'A', title:t('Tập hợp & Thứ tự thực hiện phép tính','Sets & Order of Operations'), skills:[
-      {id:'g6-a-1',title:t('Thứ tự thực hiện phép tính','Order of operations'),free:true,type:'pemdas',max:15},
-      {id:'g6-a-2',title:t('Biểu thức có dấu ngoặc & lũy thừa','Expressions with parentheses & powers'),free:false,type:'pemdas_parens',max:12}
+    { code:'A', title:t('Tập hợp & Số tự nhiên','Sets & Natural Numbers'), skills:[
+      {id:'g6-a-1',title:t('Phần tử thuộc tập hợp (∈, ∉)','Elements of a set (∈, ∉)'),free:true,type:'set_elem',max:10},
+      {id:'g6-a-2',title:t('Cách viết tập hợp: Liệt kê & Chỉ ra tính chất','Ways to write a set'),free:false,type:'set_write',max:15}
     ]},
-    { code:'B', title:t('Lũy thừa với số mũ tự nhiên','Whole Number Exponents'), skills:[
-      {id:'g6-b-1',title:t('Tính giá trị lũy thừa','Evaluate exponents'),free:true,type:'exp',max:5},
-      {id:'g6-b-2',title:t('Nhân, chia hai lũy thừa cùng cơ số','Multiply & divide powers with same base'),free:false,type:'exp_ops',max:6}
+    { code:'B', title:t('Phép tính Số tự nhiên & Lũy thừa','Operations & Powers'), skills:[
+      {id:'g6-b-1',title:t('Tính giá trị lũy thừa (ax = b)','Evaluate powers (ax = b)'),free:true,type:'pow_eval',max:5},
+      {id:'g6-b-2',title:t('Nhân, chia hai lũy thừa cùng cơ số','Multiply & divide powers'),free:false,type:'pow_op',max:8}
     ]},
-    { code:'C', title:t('Số nguyên tố & Hợp số','Prime & Composite Numbers'), skills:[
-      {id:'g6-c-1',title:t('Nhận biết số nguyên tố & hợp số','Identify prime & composite numbers'),free:false,type:'prime',max:50},
-      {id:'g6-c-2',title:t('Phân tích một số ra thừa số nguyên tố','Prime factorization'),free:false,type:'prime_f',max:60}
+    { code:'C', title:t('Thứ tự thực hiện phép tính','Order of Operations'), skills:[
+      {id:'g6-c-1',title:t('Thứ tự phép tính không ngoặc','Order of operations (no parentheses)'),free:false,type:'order_no',max:30},
+      {id:'g6-c-2',title:t('Thứ tự phép tính có ngoặc tròn, vuông, nhọn','Parentheses, brackets & braces'),free:false,type:'order_parentheses',max:40}
     ]},
-    { code:'D', title:t('Ước chung lớn nhất & Bội chung nhỏ nhất','GCF & LCM'), skills:[
-      {id:'g6-d-1',title:t('Tìm ƯCLN của hai số','Greatest common factor (GCF)'),free:false,type:'gcf',max:48},
-      {id:'g6-d-2',title:t('Tìm BCNN của hai số & Bài toán chia nhóm','Least common multiple (LCM)'),free:false,type:'lcm',max:20}
+    { code:'D', title:t('Tính chất chia hết & Chia có dư','Divisibility & Remainders'), skills:[
+      {id:'g6-d-1',title:t('Quan hệ chia hết (a ⋮ b) & Tìm x','Divisibility relation (a ⋮ b)'),free:false,type:'div_rel',max:20},
+      {id:'g6-d-2',title:t('Phép chia có dư (Số dư r < b)','Division with remainders (r < b)'),free:false,type:'div_rem_6',max:15}
     ]},
-    { code:'E', title:t('Số nguyên âm & Tập hợp số nguyên ℤ','Integers'), skills:[
-      {id:'g6-e-1',title:t('Thứ tự & So sánh hai số nguyên','Compare integers'),free:false,type:'int_cmp',max:30},
-      {id:'g6-e-2',title:t('Số đối của một số nguyên','Opposites of integers'),free:false,type:'int_opp',max:50}
+    { code:'E', title:t('Dấu hiệu chia hết (2, 3, 5, 9)','Divisibility Rules'), skills:[
+      {id:'g6-e-1',title:t('Dấu hiệu chia hết cho 2, 5 & Chữ số tận cùng','Divisibility by 2 and 5'),free:false,type:'div25',max:999},
+      {id:'g6-e-2',title:t('Dấu hiệu chia hết cho 3, 9 & Tổng chữ số','Divisibility by 3 and 9'),free:false,type:'div39',max:999}
     ]},
-    { code:'F', title:t('Cộng, Trừ, Nhân, Chia số nguyên','Integer Operations'), skills:[
-      {id:'g6-f-1',title:t('Cộng & Trừ hai số nguyên','Add & subtract integers'),free:false,type:'int_add_sub',max:30},
-      {id:'g6-f-2',title:t('Nhân, Chia số nguyên & Quy tắc dấu','Multiply & divide integers'),free:false,type:'int_mul_div',max:15}
+    { code:'F', title:t('Ước & Bội','Factors & Multiples'), skills:[
+      {id:'g6-f-1',title:t('Tìm tập hợp Ước Ư(a) & Bội B(a)','Find set of Factors & Multiples'),free:false,type:'fac_mult',max:30},
+      {id:'g6-f-2',title:t('Bài toán thực tế tìm Ước / Bội','Word problems: factors & multiples'),free:false,type:'word_fac_mult',max:40}
     ]},
-    { code:'G', title:t('Phân số (Có tử và mẫu là số nguyên)','Fractions with Integers'), skills:[
-      {id:'g6-g-1',title:t('Phân số bằng nhau & Rút gọn phân số','Equivalent & simplified fractions'),free:true,type:'eq_simp_frac',max:9},
-      {id:'g6-g-2',title:t('Cộng & Trừ phân số','Add & subtract fractions'),free:false,type:'add_sub_frac',max:9}
+    { code:'G', title:t('Số nguyên tố & Hợp số','Prime & Composite Numbers'), skills:[
+      {id:'g6-g-1',title:t('Phân biệt Số nguyên tố & Hợp số','Prime vs Composite numbers'),free:true,type:'prime',max:40},
+      {id:'g6-g-2',title:t('Phân tích một số ra thừa số nguyên tố','Prime factorization'),free:false,type:'prime_factor',max:120}
     ]},
-    { code:'H', title:t('Phép nhân & Phép chia phân số','Multiply & Divide Fractions'), skills:[
-      {id:'g6-h-1',title:t('Nhân hai phân số','Multiply fractions'),free:false,type:'mul_frac',max:8},
-      {id:'g6-h-2',title:t('Chia hai phân số','Divide fractions'),free:false,type:'div_frac',max:8}
+    { code:'H', title:t('Ước chung lớn nhất (ƯCLN)','Greatest Common Divisor (GCD)'), skills:[
+      {id:'g6-h-1',title:t('Tìm ƯCLN của hai hoặc ba số','Find GCD/GCF of two or three numbers'),free:false,type:'gcd',max:60},
+      {id:'g6-h-2',title:t('Ứng dụng ƯCLN chia tổ, chia quà đều','Applications of GCD/GCF'),free:false,type:'word_gcd',max:50}
     ]},
-    { code:'I', title:t('Hai bài toán cơ bản về Phân số','Two Fundamental Fraction Problems'), skills:[
-      {id:'g6-i-1',title:t('Tìm giá trị phân số của một số cho trước','Find a fraction of a number'),free:false,type:'frac_of_num6',max:60},
-      {id:'g6-i-2',title:t('Tìm một số biết giá trị phân số của nó','Find a number given its fractional part'),free:false,type:'num_from_frac6',max:60}
+    { code:'I', title:t('Bội chung nhỏ nhất (BCNN)','Least Common Multiple (LCM)'), skills:[
+      {id:'g6-i-1',title:t('Tìm BCNN của hai hoặc ba số','Find LCM of two or three numbers'),free:false,type:'lcm',max:30},
+      {id:'g6-i-2',title:t('Ứng dụng BCNN xe khởi hành, tiếng chuông reo','Applications of LCM'),free:false,type:'word_lcm',max:40}
     ]},
-    { code:'J', title:t('Số thập phân (Âm & Dương)','Decimals (Positive & Negative)'), skills:[
-      {id:'g6-j-1',title:t('Cộng, trừ, nhân, chia số thập phân','Operations with decimals'),free:false,type:'dec_ops6',max:20},
-      {id:'g6-j-2',title:t('Làm tròn và ước lượng số thập phân','Round & estimate decimals'),free:false,type:'dec_round6',max:20}
+    { code:'J', title:t('Tập hợp Số nguyên & Thứ tự','Integers & Order'), skills:[
+      {id:'g6-j-1',title:t('So sánh hai số nguyên (âm và dương)','Compare integers'),free:false,type:'cmp_int',max:50},
+      {id:'g6-j-2',title:t('Tìm số đối của số nguyên & Điểm biểu diễn','Opposite of an integer'),free:false,type:'opp_int',max:100}
     ]},
-    { code:'K', title:t('Tỉ số & Tỉ số phần trăm','Ratios & Percentages'), skills:[
-      {id:'g6-k-1',title:t('Tỉ số của hai đại lượng (rút gọn tối giản)','Ratios in simplest form'),free:false,type:'ratio',max:10},
-      {id:'g6-k-2',title:t('Tỉ số phần trăm của hai số','Percentage of two numbers'),free:false,type:'pct_of',max:200}
+    { code:'K', title:t('Cộng & Trừ số nguyên','Add & Subtract Integers'), skills:[
+      {id:'g6-k-1',title:t('Cộng hai số nguyên cùng dấu & khác dấu','Add integers'),free:false,type:'add_int',max:30},
+      {id:'g6-k-2',title:t('Trừ hai số nguyên & Quy tắc dấu ngoặc','Subtract integers & bracket rules'),free:false,type:'sub_int',max:30}
     ]},
-    { code:'L', title:t('Bài toán thực tế Phần trăm (Giảm giá, VAT)','Consumer Math'), skills:[
-      {id:'g6-l-1',title:t('Tính giá sau khuyến mãi giảm %','Sale prices & discounts'),free:false,type:'sale',max:200},
-      {id:'g6-l-2',title:t('Tính tiền hóa đơn gồm thuế VAT','VAT tax calculations'),free:false,type:'tax_tip',max:100}
+    { code:'L', title:t('Nhân & Chia số nguyên','Multiply & Divide Integers'), skills:[
+      {id:'g6-l-1',title:t('Nhân hai số nguyên (Quy tắc dấu)','Multiply integers'),free:false,type:'mul_int',max:15},
+      {id:'g6-l-2',title:t('Tìm ước & bội của một số nguyên','Factors & multiples of integers'),free:false,type:'fac_mult_int',max:20}
     ]},
-    { code:'M', title:t('Tính nhanh & Quy tắc dấu ngoặc','Distributive Property & Bracket Rules'), skills:[
-      {id:'g6-m-1',title:t('Tính nhanh bằng a·b + a·c = a·(b + c)','Mental math with distributive property'),free:false,type:'distrib_num',max:20},
-      {id:'g6-m-2',title:t('Quy tắc dấu ngoặc trong tổng đại số','Bracket rules in algebraic sums'),free:false,type:'bracket_rule',max:30}
+    { code:'M', title:t('Phân số & Tính chất cơ bản','Fractions & Properties'), skills:[
+      {id:'g6-m-1',title:t('Khái niệm phân số & Hai phân số bằng nhau','Concept of fraction & equivalence'),free:false,type:'frac_eq',max:15},
+      {id:'g6-m-2',title:t('Rút gọn phân số về tối giản','Simplify fractions to lowest terms'),free:false,type:'frac_simp',max:60}
     ]},
-    { code:'N', title:t('Tìm số chưa biết x (Trong ℕ và ℤ)','Find Unknown x (in ℕ & ℤ)'), skills:[
-      {id:'g6-n-1',title:t('Tìm x trong phép cộng, trừ số nguyên','Find x in integer add/sub'),free:false,type:'find_x_add',max:40},
-      {id:'g6-n-2',title:t('Tìm x trong phép nhân, chia & lũy thừa','Find x in mul/div & powers'),free:false,type:'find_x_mul',max:12}
+    { code:'N', title:t('Phép tính Phân số','Fraction Arithmetic'), skills:[
+      {id:'g6-n-1',title:t('Cộng & Trừ phân số khác mẫu số','Add & subtract unlike fractions'),free:false,type:'add_sub_frac',max:15},
+      {id:'g6-n-2',title:t('Nhân & Chia phân số','Multiply & divide fractions'),free:false,type:'mul_div_frac',max:15}
     ]},
-    { code:'O', title:t('Hình trực quan: Tam giác đều, Hình vuông, Lục giác đều','Regular Polygons'), skills:[
-      {id:'g6-o-1',title:t('Đặc điểm Tam giác đều & Lục giác đều','Equilateral triangles & regular hexagons'),free:false,type:'reg_poly',max:15},
-      {id:'g6-o-2',title:t('Hình chữ nhật, Hình thoi, Hình bình hành, Hình thang cân','Properties of special quadrilaterals'),free:false,type:'quad_props6',max:15}
+    { code:'O', title:t('Số thập phân & Phép tính','Decimals & Arithmetic'), skills:[
+      {id:'g6-o-1',title:t('Cộng, trừ, nhân, chia số thập phân có dấu','Operations with signed decimals'),free:false,type:'dec_op',max:20},
+      {id:'g6-o-2',title:t('Làm tròn số thập phân & Ước lượng kết quả','Round decimals & estimation'),free:false,type:'dec_round',max:100}
     ]},
-    { code:'P', title:t('Tính đối xứng của hình phẳng trong tự nhiên','Symmetry in Plane Figures'), skills:[
-      {id:'g6-p-1',title:t('Hình có trục đối xứng & Số trục đối xứng','Line symmetry & axes of symmetry'),free:false,type:'line_sym',max:10},
-      {id:'g6-p-2',title:t('Hình có tâm đối xứng','Point (rotational) symmetry'),free:false,type:'point_sym',max:10}
+    { code:'P', title:t('Tỉ số, Tỉ số phần trăm & Hai bài toán phân số','Ratios & Percents'), skills:[
+      {id:'g6-p-1',title:t('Rút gọn tỉ số của hai đại lượng','Simplify ratios'),free:true,type:'ratio',max:10},
+      {id:'g6-p-2',title:t('Tìm giá trị phân số của một số & Tìm số ban đầu','Find fraction of a number & reverse'),free:false,type:'frac_prob',max:100}
     ]},
-    { code:'Q', title:t('Chu vi & Diện tích các tứ giác đặc biệt','Perimeter & Area of Quadrilaterals'), skills:[
-      {id:'g6-q-1',title:t('Diện tích Hình bình hành & Hình thoi','Area of parallelograms & rhombuses'),free:false,type:'area_para_rhom',max:20},
-      {id:'g6-q-2',title:t('Diện tích Hình thang cân & Hình ghép','Area of trapezoids'),free:false,type:'area_trap',max:15}
+    { code:'Q', title:t('Hình học trực quan: Đối xứng','Visual Geometry: Symmetry'), skills:[
+      {id:'g6-q-1',title:t('Hình có trục đối xứng (Tròn, Tam giác đều, Trái tim)','Identify line symmetry'),free:false,type:'sym_line',max:4},
+      {id:'g6-q-2',title:t('Hình có tâm đối xứng (Tròn, S hình, Chữ nhật)','Identify rotational symmetry'),free:false,type:'sym_center',max:4}
     ]},
-    { code:'R', title:t('Điểm, Đường thẳng, Tia & Đoạn thẳng','Points, Lines, Rays & Segments'), skills:[
-      {id:'g6-r-1',title:t('Điểm nằm giữa & Độ dài đoạn thẳng','Collinear points & segment length'),free:false,type:'seg_len',max:25},
-      {id:'g6-r-2',title:t('Trung điểm của đoạn thẳng','Midpoint of a line segment'),free:false,type:'midpoint6',max:30}
+    { code:'R', title:t('Điểm, Đường thẳng & Đoạn thẳng','Points, Lines & Segments'), skills:[
+      {id:'g6-r-1',title:t('Điểm thuộc đường thẳng (A ∈ d) & Ba điểm thẳng hàng','Collinear points & line membership'),free:false,type:'point_line',max:3},
+      {id:'g6-r-2',title:t('Độ dài đoạn thẳng & Trung điểm đoạn thẳng','Segment length & midpoint'),free:false,type:'midpoint',max:50}
     ]},
-    { code:'S', title:t('Góc & Số đo góc','Angles & Angle Measures'), skills:[
-      {id:'g6-s-1',title:t('Phân loại góc: Nhọn, Vuông, Tù, Bẹt','Classify acute, right, obtuse, straight angles'),free:false,type:'angle_type6',max:180},
-      {id:'g6-s-2',title:t('Cộng số đo góc khi tia nằm giữa hai tia','Angle addition'),free:false,type:'angle_sum6',max:150}
+    { code:'S', title:t('Góc & Số đo góc','Angles & Measurement'), skills:[
+      {id:'g6-s-1',title:t('Nhận diện góc nhọn, vuông, tù, bẹt','Classify acute, right, obtuse & straight angles'),free:false,type:'angles',max:180},
+      {id:'g6-s-2',title:t('Tính số đo góc kề bù, kề phụ','Calculate supplementary & complementary angles'),free:false,type:'angle_calc',max:180}
     ]},
-    { code:'T', title:t('Thu thập dữ liệu, Bảng thống kê & Biểu đồ','Data, Tables & Charts'), skills:[
-      {id:'g6-t-1',title:t('Đọc Biểu đồ tranh & Biểu đồ cột','Read pictographs & bar charts'),free:true,type:'bar_chart6',max:40},
-      {id:'g6-t-2',title:t('Phân tích Biểu đồ cột kép','Interpret double bar charts'),free:false,type:'double_bar6',max:40}
+    { code:'T', title:t('Thu thập & Phân tích số liệu','Data Collection & Analysis'), skills:[
+      {id:'g6-t-1',title:t('Đọc dữ liệu từ biểu đồ cột đơn / cột kép','Read single/double bar charts'),free:true,type:'bar_chart',max:100},
+      {id:'g6-t-2',title:t('Đọc dữ liệu từ biểu đồ tranh','Read picture graphs'),free:false,type:'pictograph',max:50}
     ]},
-    { code:'U', title:t('Kết quả có thể & Sự kiện trong trò chơi, thí nghiệm','Outcomes & Events'), skills:[
-      {id:'g6-u-1',title:t('Tập hợp các kết quả có thể xảy ra','List possible outcomes'),free:false,type:'outcomes6',max:12},
-      {id:'g6-u-2',title:t('Kết quả thuận lợi cho một sự kiện','Identify favorable outcomes of an event'),free:false,type:'event_check6',max:12}
+    { code:'U', title:t('Xác suất thực nghiệm','Experimental Probability'), skills:[
+      {id:'g6-u-1',title:t('Tính xác suất thực nghiệm tung đồng xu','Probability of coin flips'),free:false,type:'prob_coin',max:100},
+      {id:'g6-u-2',title:t('Tính xác suất thực nghiệm gieo xúc xắc','Probability of rolling a die'),free:false,type:'prob_die',max:100}
     ]},
-    { code:'V', title:t('Xác suất thực nghiệm','Experimental Probability'), skills:[
-      {id:'g6-v-1',title:t('Tính xác suất thực nghiệm khi tung đồng xu / xúc xắc','Experimental probability (coins & dice)'),free:false,type:'exp_prob6',max:30},
-      {id:'g6-v-2',title:t('Dự đoán từ dữ liệu thực nghiệm nhiều lần','Predictions from repeated trials'),free:false,type:'exp_pred6',max:50}
+    { code:'V', title:t('Chu vi & Diện tích một số hình phẳng','Perimeter & Area of 2D Shapes'), skills:[
+      {id:'g6-v-1',title:t('Chu vi & Diện tích hình chữ nhật, hình vuông','Perimeter & Area of rectangles & squares'),free:false,type:'rect_sq_area',max:25},
+      {id:'g6-v-2',title:t('Diện tích hình thoi, hình bình hành, hình thang','Area of rhombus, parallelogram & trapezoid'),free:false,type:'rhom_para_trap',max:20}
     ]}
   ];
 
-  window.generateGrade6Question = function (type, max = 50) {
+  window.generateGrade6Question = function (type, max = 10) {
     const r = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
     const sh = a => [...a].sort(() => Math.random() - 0.5);
-    const pick = arr => arr.at(r(0, arr.length - 1));
+    const pick = arr => arr[r(0, arr.length - 1)];
     const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
     const opts = (ans, cands) => {
-      const s = new Set();
-      s.add(String(ans));
+      const s = new Set([String(ans)]);
       cands.forEach(c => { if (s.size < 4) s.add(String(c)); });
       let k = 1; while (s.size < 4) s.add(String(k++));
       return sh([...s]);
     };
 
     switch (type) {
-      case 'pemdas': { const a = r(6, 18), b = r(2, 6), c = r(2, 5); if (r(0, 1)) { const v = a + b * c; return { q: t(`Tính: ${a} + ${b} · ${c} = ?`, `Evaluate: ${a} + ${b} · ${c} = ?`), opts: opts(v, Array.of((a + b) * c, v + 2, v - 2)), ans: String(v) }; } const top = b * c + a; return { q: t(`Tính: ${top} - ${b} · ${c} = ?`, `Evaluate: ${top} - ${b} · ${c} = ?`), opts: opts(a, Array.of((top - b) * c, a + b, a + 2)), ans: String(a) }; }
-      case 'pemdas_parens': { const a = r(2, 6), b = r(2, 5), c = r(2, 4), ans = (a + b) * c * c; return { q: t(`Tính giá trị biểu thức: (${a} + ${b}) · ${c}² = ?`, `Evaluate: (${a} + ${b}) · ${c}² = ?`), opts: opts(ans, Array.of((a + b) * c * 2, a + b * c * c, ans + c)), ans: String(ans) }; }
-      case 'exp': { const b = r(2, 5), e = r(2, 4), ans = Math.pow(b, e); return { q: t(`Tính giá trị lũy thừa: ${b}^${e} = ?`, `Evaluate: ${b}^${e} = ?`), opts: opts(ans, Array.of(b * e, ans + b, Math.max(1, ans - b))), ans: String(ans) }; }
-      case 'exp_ops': { const a = r(2, 7), m = r(4, 7), n = r(2, 3), isMul = r(0, 1) === 1, ans = isMul ? `${a}^${m + n}` : `${a}^${m - n}`; return { q: isMul ? t(`Viết kết quả dưới dạng một lũy thừa: ${a}^${m} · ${a}^${n}`, `Write as a single power: ${a}^${m} · ${a}^${n}`) : t(`Viết kết quả dưới dạng một lũy thừa: ${a}^${m} : ${a}^${n}`, `Write as a single power: ${a}^${m} ÷ ${a}^${n}`), opts: sh(Array.of(ans, `${a}^${m * n}`, `${a}^${isMul ? m - n : m + n}`, `${a * 2}^${m}`)), ans }; }
-      case 'prime': { const ps = sh(Array.of(2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)), cs = sh(Array.of(4, 6, 8, 9, 10, 12, 14, 15, 21, 25, 27)); if (r(0, 1)) return { q: t('Số nào sau đây là SỐ NGUYÊN TỐ?', 'Which of the following is a PRIME number?'), opts: sh(Array.of(String(ps.at(0)), String(cs.at(0)), String(cs.at(1)), '1')), ans: String(ps.at(0)) }; return { q: t('Số nào sau đây là HỢP SỐ?', 'Which of the following is a COMPOSITE number?'), opts: sh(Array.of(String(cs.at(0)), String(ps.at(0)), String(ps.at(1)), String(ps.at(2)))), ans: String(cs.at(0)) }; }
-      case 'prime_f': { const p = pick(Array.of(2, 3, 5)), q = pick(Array.of(7, 11, 13)); if (r(0, 1)) return { q: t(`Phân tích số ${p * p * q} ra thừa số nguyên tố:`, `Prime factorization of ${p * p * q}:`), opts: sh(Array.of(`${p}² · ${q}`, `${p} · ${q}²`, `${p * 2} · ${q}`, `1 · ${p * p * q}`)), ans: `${p}² · ${q}` }; return { q: t(`Phân tích số ${p * q} ra thừa số nguyên tố:`, `Prime factorization of ${p * q}:`), opts: sh(Array.of(`${p} · ${q}`, `${p} · ${q + 2}`, `${p + 1} · ${q}`, `1 · ${p * q}`)), ans: `${p} · ${q}` }; }
-      case 'gcf': { const g = r(2, 8), a = g * r(2, 5), b = g * r(2, 5), ans = gcd(a, b); return { q: t(`ƯCLN(${a}, ${b}) bằng:`, `What is GCF(${a}, ${b})?`), opts: opts(ans, Array.of(ans * 2, ans + 1, Math.max(1, ans - 1))), ans: String(ans) }; }
-      case 'lcm': { const a = r(3, 9), b = r(4, 10), ans = (a * b) / gcd(a, b); return { q: t(`BCNN(${a}, ${b}) bằng:`, `What is LCM(${a}, ${b})?`), opts: opts(ans, Array.of(a * b + a, ans * 2, gcd(a, b))), ans: String(ans) }; }
-      case 'int_cmp': { const m = r(0, 2), a = m === 2 ? -r(2, 20) : -r(1, max), b = m === 2 ? a : (r(0, 1) ? -r(1, max) : r(0, 10)); return { q: t(`So sánh hai số nguyên: ${a} ___ ${b}`, `Compare: ${a} ___ ${b}`), opts: Array.of('<', '>', '='), ans: a < b ? '<' : (a > b ? '>' : '=') }; }
-      case 'int_opp': { const n = r(2, max) * (r(0, 1) ? -1 : 1), ans = -n; return { q: t(`Số đối của số nguyên ${n} là:`, `What is the opposite of ${n}?`), opts: opts(ans, Array.of(n, 0, Math.abs(n) + 1)), ans: String(ans) }; }
-      case 'int_add_sub': { const a = -r(5, 25), b = r(4, 25), isSub = r(0, 1) === 1, ans = isSub ? a - b : a + b; return { q: t(`Tính: (${a}) ${isSub ? '-' : '+'} ${b} = ?`, `Calculate: (${a}) ${isSub ? '-' : '+'} ${b} = ?`), opts: opts(ans, Array.of(-ans, isSub ? a + b : a - b, ans + 2)), ans: String(ans) }; }
-      case 'int_mul_div': { const a = -r(2, 9), b = r(3, 8) * (r(0, 1) ? -1 : 1); if (r(0, 1)) { const ans = a * b; return { q: t(`Tính: (${a}) · (${b}) = ?`, `Multiply: (${a}) · (${b}) = ?`), opts: opts(ans, Array.of(-ans, a + b, ans + a)), ans: String(ans) }; } const prod = a * b; return { q: t(`Tính: (${prod}) : (${a}) = ?`, `Divide: (${prod}) ÷ (${a}) = ?`), opts: opts(b, Array.of(-b, b + 1, b - 2)), ans: String(b) }; }
-      case 'eq_simp_frac': { const item = pick(Array.of({a:-2,b:3},{a:-3,b:4},{a:3,b:5},{a:-4,b:7})), k = r(2, 5), ans = `${item.a}/${item.b}`; return { q: t(`Rút gọn phân số ${item.a * k}/${item.b * k} về phân số tối giản (mẫu dương):`, `Simplify ${item.a * k}/${item.b * k} to lowest terms:`), opts: sh(Array.of(ans, `${-item.a}/${item.b}`, `${item.a}/${item.b * k}`, `${item.b}/${item.a}`)), ans }; }
-      case 'add_sub_frac': { const d = pick(Array.of(5, 7, 9, 11)), a = -r(1, 4), b = r(2, 6), num = a + b, g = gcd(Math.abs(num), d), ans = num === 0 ? '0' : `${num / g}/${d / g}`; return { q: t(`Tính tổng phân số: (${a}/${d}) + ${b}/${d} = ?`, `Add: (${a}/${d}) + ${b}/${d} = ?`), opts: sh(Array.of(ans, `${-num / g}/${d / g}`, `${Math.abs(a) + b}/${d * 2}`, `${a * b}/${d}`)), ans }; }
-      case 'mul_frac': { const a = r(1, 3), b = r(4, 7), c = r(1, 3), d = r(4, 7), g = gcd(a * c, b * d), ans = `${(a * c) / g}/${(b * d) / g}`; return { q: t(`Tính (tối giản): ${a}/${b} · ${c}/${d} = ?`, `Multiply (simplify): ${a}/${b} · ${c}/${d} = ?`), opts: sh(Array.of(ans, `${a + c}/${b + d}`, `${a * d}/${b * c}`, `${(a * c) / g + 1}/${(b * d) / g}`)), ans }; }
-      case 'div_frac': { const a = r(1, 3), b = r(4, 7), c = r(2, 3), d = r(5, 8), g = gcd(a * d, b * c), ans = `${(a * d) / g}/${(b * c) / g}`; return { q: t(`Tính (tối giản): ${a}/${b} : ${c}/${d} = ?`, `Divide (simplify): ${a}/${b} ÷ ${c}/${d} = ?`), opts: sh(Array.of(ans, `${a * c}/${b * d}`, `${(b * c) / g}/${(a * d) / g}`, `${a + d}/${b + c}`)), ans }; }
-      case 'frac_of_num6': { const d = pick(Array.of(3, 4, 5, 6)), k = r(5, 12), tot = d * k, a = r(2, d - 1), ans = a * k; return { q: t(`Tìm ${a}/${d} của ${tot}:`, `Find ${a}/${d} of ${tot}:`), opts: opts(ans, Array.of(k, tot - ans, Math.round((tot * d) / a))), ans: String(ans) }; }
-      case 'num_from_frac6': { const d = pick(Array.of(3, 4, 5)), a = r(2, d - 1), k = r(4, 12), val = a * k, ans = d * k; return { q: t(`Tìm một số biết ${a}/${d} của số đó bằng ${val}:`, `${a}/${d} of a number is ${val}. Find the number:`), opts: opts(ans, Array.of(val, Math.round((val * a) / d), ans + d)), ans: String(ans) }; }
-      case 'dec_ops6': { const a = -r(12, 45) / 10, b = r(15, 50) / 10, ans = Number((a + b).toFixed(1)); return { q: t(`Tính số thập phân: (${a}) + ${b} = ?`, `Calculate: (${a}) + ${b} = ?`), opts: opts(ans, Array.of(Number((-ans).toFixed(1)), Number((a - b).toFixed(1)), Number((ans + 1).toFixed(1)))), ans: String(ans) }; }
-      case 'dec_round6': { const n = r(12, 45), t1 = r(2, 8), h1 = r(5, 9), ans = `${n}.${t1 + 1}`; return { q: t(`Làm tròn số thập phân ${n}.${t1}${h1} đến hàng phần mười:`, `Round ${n}.${t1}${h1} to the nearest tenth:`), opts: sh(Array.of(ans, `${n}.${t1}`, `${n + 1}.0`, `${n}.${t1}${h1 - 1}`)), ans }; }
-      case 'ratio': { const pair = pick(Array.of({x:2,y:3},{x:3,y:4},{x:2,y:5},{x:3,y:5},{x:4,y:7})), k = r(2, 6), a = pair.x * k, b = pair.y * k, ans = `${pair.x} : ${pair.y}`; return { q: t(`Rút gọn tỉ số ${a} : ${b} về tối giản:`, `Simplify the ratio ${a} : ${b}:`), opts: sh(Array.of(ans, `${pair.y} : ${pair.x}`, `${pair.x} : ${b}`, `${a} : ${pair.y}`)), ans }; }
-      case 'pct_of': { const item = pick(Array.of({a:15,b:60,p:25},{a:12,b:40,p:30},{a:18,b:45,p:40},{a:36,b:48,p:75},{a:9,b:45,p:20})), ans = `${item.p}%`; return { q: t(`Tỉ số phần trăm của ${item.a} và ${item.b} là:`, `What percentage is ${item.a} of ${item.b}?`), opts: sh(Array.of(ans, `${100 - item.p}%`, `${item.a}%`, `${item.p + 10}%`)), ans }; }
-      case 'sale': { const d = pick(Array.of(10, 20, 25, 30)), pr = r(2, 10) * 40, ans = (pr * (100 - d)) / 100; return { q: t(`Một cuốn sách giá niêm yết ${pr} nghìn đồng được giảm giá ${d}%. Giá sau khi giảm là (nghìn đồng):`, `A $${pr} book is ${d}% off. Sale price:`), opts: opts(ans, Array.of((pr * d) / 100, ans + 10, ans - 10)), ans: String(ans) }; }
-      case 'tax_tip': { const tx = pick(Array.of(8, 10)), bill = r(2, 8) * 50, ans = bill + (bill * tx) / 100; return { q: t(`Hóa đơn chưa thuế là ${bill} nghìn đồng, cộng thêm ${tx}% thuế VAT. Tổng tiền thanh toán là (nghìn đồng):`, `A $${bill} bill plus ${tx}% VAT tax equals:`), opts: opts(ans, Array.of((bill * tx) / 100, bill - tx, ans + 10)), ans: String(ans) }; }
-      case 'distrib_num': { const a = r(13, 39), b = r(25, 75), c = 100 - b, ans = a * 100; return { q: t(`Tính nhanh: ${a} · ${b} + ${a} · ${c} = ?`, `Mental math: ${a} · ${b} + ${a} · ${c} = ?`), opts: opts(ans, Array.of(a * 10, ans + a, a + 100)), ans: String(ans) }; }
-      case 'bracket_rule': { const a = r(25, 85), b = r(12, 40), ans = b; return { q: t(`Bỏ dấu ngoặc rồi tính nhanh: (${a} + ${b}) - ${a} = ?`, `Simplify using bracket rules: (${a} + ${b}) - ${a} = ?`), opts: opts(ans, Array.of(-b, 2 * a + b, a - b)), ans: String(ans) }; }
-      case 'find_x_add': { const a = r(8, 25), x = -r(3, 18), rhs = x + a; return { q: t(`Tìm số nguyên x biết: x + ${a} = ${rhs}`, `Find integer x: x + ${a} = ${rhs}`), opts: opts(x, Array.of(-x, rhs + a, x - 2)), ans: String(x) }; }
-      case 'find_x_mul': { if (r(0, 1)) { const a = -r(2, 7), x = r(3, 9) * (r(0, 1) ? -1 : 1); return { q: t(`Tìm số nguyên x biết: (${a}) · x = ${a * x}`, `Find integer x: (${a}) · x = ${a * x}`), opts: opts(x, Array.of(-x, x + 1, a + x)), ans: String(x) }; } const x = r(2, 5), val = x * x * x; return { q: t(`Tìm số tự nhiên x biết: x³ = ${val}`, `Find natural number x: x³ = ${val}`), opts: opts(x, Array.of(x + 1, Math.round(val / 3), x * x)), ans: String(x) }; }
-      case 'reg_poly': { return pick(Array.of({ q: t('Mỗi góc trong của một TAM GIÁC ĐỀU có số đo bằng bao nhiêu độ?', 'Each interior angle of an equilateral triangle measures:'), ans: '60°', opts: Array.of('60°', '90°', '120°', '45°') }, { q: t('Hình LỤC GIÁC ĐỀU được ghép bởi mấy tam giác đều chung đỉnh ở tâm?', 'A regular hexagon can be divided into how many equilateral triangles meeting at its center?'), ans: t('6 tam giác đều', '6 equilateral triangles'), opts: Array.of(t('6 tam giác đều', '6 equilateral triangles'), t('4 tam giác đều', '4 equilateral triangles'), t('8 tam giác đều', '8 equilateral triangles')) }, { q: t('Hình lục giác đều có cạnh bằng 5 cm thì chu vi bằng:', 'Perimeter of a regular hexagon with side 5 cm:'), ans: '30 cm', opts: sh(Array.of('30 cm', '25 cm', '20 cm', '36 cm')) })); }
-      case 'quad_props6': { return pick(Array.of({ q: t('Trong HÌNH THOI, hai đường chéo có tính chất đặc biệt nào?', 'In a rhombus, the two diagonals are:'), ans: t('Vuông góc với nhau', 'Perpendicular to each other'), opts: Array.of(t('Vuông góc với nhau', 'Perpendicular to each other'), t('Song song với nhau', 'Parallel to each other'), t('Luôn bằng độ dài cạnh', 'Equal to the side length')) }, { q: t('Trong HÌNH THANG CÂN, hai đường chéo có tính chất gì?', 'In an isosceles trapezoid, the two diagonals are:'), ans: t('Bằng nhau', 'Equal in length'), opts: Array.of(t('Bằng nhau', 'Equal in length'), t('Song song với hai đáy', 'Parallel to the bases'), t('Không cắt nhau', 'Non-intersecting')) })); }
-      case 'line_sym': { return pick(Array.of({ q: t('HÌNH VUÔNG có tất cả bao nhiêu trục đối xứng?', 'How many lines of symmetry does a SQUARE have?'), ans: t('4 trục đối xứng', '4 lines of symmetry'), opts: Array.of(t('2 trục đối xứng', '2 lines of symmetry'), t('4 trục đối xứng', '4 lines of symmetry'), t('1 trục đối xứng', '1 line of symmetry'), t('Vô số', 'Infinitely many')) }, { q: t('HÌNH TRÒN có bao nhiêu trục đối xứng?', 'How many lines of symmetry does a CIRCLE have?'), ans: t('Vô số trục đối xứng', 'Infinitely many'), opts: Array.of(t('Vô số trục đối xứng', 'Infinitely many'), t('1 trục đối xứng', '1'), t('2 trục đối xứng', '2'), t('4 trục đối xứng', '4')) }, { q: t('TAM GIÁC ĐỀU có bao nhiêu trục đối xứng?', 'How many lines of symmetry does an equilateral triangle have?'), ans: t('3 trục đối xứng', '3 lines of symmetry'), opts: Array.of(t('3 trục đối xứng', '3 lines of symmetry'), t('1 trục đối xứng', '1'), t('2 trục đối xứng', '2'), t('6 trục đối xứng', '6')) })); }
-      case 'point_sym': { return pick(Array.of({ q: t('Hình nào sau đây KHÔNG có tâm đối xứng?', 'Which shape does NOT have point symmetry?'), ans: t('Tam giác đều', 'Equilateral triangle'), opts: sh(Array.of(t('Tam giác đều', 'Equilateral triangle'), t('Hình bình hành', 'Parallelogram'), t('Hình chữ nhật', 'Rectangle'), t('Hình lục giác đều', 'Regular hexagon'))) }, { q: t('Tâm đối xứng của hình bình hành ABCD là điểm nào?', 'What is the center of symmetry of parallelogram ABCD?'), ans: t('Giao điểm của hai đường chéo', 'Intersection of the two diagonals'), opts: Array.of(t('Giao điểm của hai đường chéo', 'Intersection of the two diagonals'), t('Đỉnh A', 'Vertex A'), t('Trung điểm cạnh AB', 'Midpoint of AB')) })); }
-      case 'area_para_rhom': { if (r(0, 1)) { const a = r(5, 14), h = r(4, 10), ans = `${a * h} cm²`; return { q: t(`Diện tích hình bình hành có độ dài đáy ${a} cm và chiều cao ${h} cm là:`, `Area of a parallelogram with base ${a} cm and height ${h} cm:`), opts: sh(Array.of(ans, `${(a + h) * 2} cm²`, `${(a * h) / 2} cm²`, `${a + h} cm²`)), ans }; } const d1 = r(3, 9) * 2, d2 = r(4, 10), ans = `${(d1 * d2) / 2} cm²`; return { q: t(`Diện tích hình thoi có độ dài hai đường chéo ${d1} cm và ${d2} cm là:`, `Area of a rhombus with diagonals ${d1} cm and ${d2} cm:`), opts: sh(Array.of(ans, `${d1 * d2} cm²`, `${(d1 + d2) * 2} cm²`, `${d1 + d2} cm²`)), ans }; }
-      case 'area_trap': { const a = r(4, 10), b = r(6, 14), h = r(2, 6) * 2, ans = `${((a + b) * h) / 2} cm²`; return { q: t(`Diện tích hình thang cân có hai đáy ${a} cm, ${b} cm và chiều cao ${h} cm là:`, `Area of an isosceles trapezoid with bases ${a} cm, ${b} cm and height ${h} cm:`), opts: sh(Array.of(ans, `${(a + b) * h} cm²`, `${a + b + h} cm²`, `${a * b} cm²`)), ans }; }
-      case 'seg_len': { const am = r(3, 12), mb = r(4, 15), ab = am + mb; return { q: t(`Điểm M nằm giữa hai điểm A và B. Biết AB = ${ab} cm và AM = ${am} cm. Độ dài đoạn thẳng MB là (cm):`, `M lies between A and B. Given AB = ${ab} cm and AM = ${am} cm, find MB (cm):`), opts: opts(mb, Array.of(ab + am, Math.abs(am - mb), mb + 2)), ans: String(mb) }; }
-      case 'midpoint6': { const half = r(4, 18), ab = half * 2; return { q: t(`I là trung điểm của đoạn thẳng AB dài ${ab} cm. Độ dài đoạn IA bằng (cm):`, `I is the midpoint of segment AB (${ab} cm). Find IA (cm):`), opts: opts(half, Array.of(ab, ab * 2, half + 2)), ans: String(half) }; }
-      case 'angle_type6': { const mode = r(0, 3), deg = mode === 0 ? r(15, 85) : (mode === 1 ? 90 : (mode === 2 ? r(95, 175) : 180)), labels = Array.of(t('Góc nhọn', 'Acute angle'), t('Góc vuông', 'Right angle'), t('Góc tù', 'Obtuse angle'), t('Góc bẹt', 'Straight angle')); return { q: t(`Góc có số đo bằng ${deg}° là góc gì?`, `Classify an angle measuring ${deg}°:`), opts: labels, ans: labels.at(mode) }; }
-      case 'angle_sum6': { const a = r(25, 65), b = r(30, 75), ans = `${a + b}°`; return { q: t(`Tia Oy nằm giữa hai tia Ox và Oz. Biết ∠xOy = ${a}° và ∠yOz = ${b}°. Số đo ∠xOz bằng:`, `Ray Oy is between Ox and Oz. Given ∠xOy = ${a}° and ∠yOz = ${b}°, find ∠xOz:`), opts: sh(Array.of(ans, `${Math.abs(a - b)}°`, `${180 - a - b}°`, `${a + b + 10}°`)), ans }; }
-      case 'bar_chart6': { const starVal = pick(Array.of(5, 10)), stars = r(3, 7), ans = starVal * stars; return { q: t(`Trong biểu đồ tranh, mỗi biểu tượng ⭐ ứng với ${starVal} học sinh Giỏi. Tổ 1 có ${'⭐'.repeat(stars)} thì có bao nhiêu học sinh Giỏi?`, `In a pictograph, each ⭐ = ${starVal} students. How many students do ${stars} stars represent?`), opts: opts(ans, Array.of(stars + starVal, ans + starVal, stars)), ans: String(ans) }; }
-      case 'double_bar6': { const g6a = r(15, 28), diff = r(3, 9), bVal = g6a + diff; return { q: t(`Biểu đồ cột kép số cây trồng: Lớp 6A trồng ${g6a} cây hoa, Lớp 6B trồng ${bVal} cây hoa. Cả hai lớp trồng được bao nhiêu cây hoa?`, `Double bar chart: Class 6A planted ${g6a} flowers, Class 6B planted ${bVal}. Total flowers:`), opts: opts(g6a + bVal, Array.of(diff, g6a + bVal + 4, g6a * 2)), ans: String(g6a + bVal) }; }
-      case 'outcomes6': { return { q: t('Gieo một con xúc xắc 6 mặt cân đối. Tập hợp tất cả các kết quả có thể xảy ra đối với mặt xuất hiện là:', 'Roll a standard 6-sided die. The set of possible outcomes is:'), opts: Array.of('{1; 2; 3; 4; 5; 6}', '{0; 1; 2; 3; 4; 5}', '{1; 3; 5}', '{2; 4; 6}'), ans: '{1; 2; 3; 4; 5; 6}' }; }
-      case 'event_check6': { const n = pick(Array.of(2, 4, 6)); return { q: t('Rút 1 thẻ từ hộp có các thẻ ghi số 1, 2, 3, 4, 5, 6. Kết quả nào làm cho sự kiện "Rút được số CHẴN" xảy ra?', 'Pick a card from 1–6. Which outcome satisfies "Picking an EVEN number"?'), opts: sh(Array.of(String(n), '1', '3', '5')), ans: String(n) }; }
-      case 'exp_prob6': { const tot = pick(Array.of(20, 25, 50)), k = r(7, tot - 5), g = gcd(k, tot), ans = `${k / g}/${tot / g}`; return { q: t(`Tung đồng xu ${tot} lần liên tiếp, thấy mặt Ngửa (N) xuất hiện ${k} lần. Xác suất thực nghiệm xuất hiện mặt Ngửa là:`, `Flip a coin ${tot} times and get ${k} Heads. Experimental probability of Heads:`), opts: sh(Array.of(ans, `${(tot - k) / g}/${tot / g}`, `${tot / g}/${k / g}`, '1/2')), ans }; }
-      case 'exp_pred6': { const trials = 20, red = pick(Array.of(6, 8, 10)), nextTrials = 100, ans = (red * nextTrials) / trials; return { q: t(`Lấy bóng từ hộp có hoàn lại ${trials} lần thì có ${red} lần được bóng đỏ. Nếu thực hiện ${nextTrials} lần như thế thì dự đoán khoảng bao nhiêu lần được bóng đỏ?`, `In ${trials} draws with replacement, red appeared ${red} times. Predict how many reds in ${nextTrials} draws:`), opts: opts(ans, Array.of(red, nextTrials - ans, ans + 10)), ans: String(ans) }; }
-      default: return { q: '2^3 = ?', opts: Array.of('6', '8', '9', '12'), ans: '8' };
+      case 'set_elem': {
+        const setChar = pick(['A', 'B', 'M', 'S']), val1 = r(1, 5), val2 = r(6, 9);
+        const ans = `${val1} ∈ ${setChar}`;
+        return {
+          q: t(`Cho tập hợp ${setChar} = {${val1}; ${val1+2}; ${val1+4}}. Khẳng định nào sau đây ĐÚNG?`, `Given set ${setChar} = {${val1}, ${val1+2}, ${val1+4}}. Which of the following is TRUE?`),
+          opts: sh([ans, `${val2} ∈ ${setChar}`, `${val1} ∉ ${setChar}`, `${val1+2} ∉ ${setChar}`]),
+          ans
+        };
+      }
+      case 'set_write': {
+        const primeList = [2, 3, 5, 7], evenList = [2, 4, 6, 8], oddList = [1, 3, 5, 7];
+        const mode = r(0, 2);
+        if (mode === 0) {
+          const ans = '{2; 3; 5; 7}';
+          return { q: t('Viết tập hợp P gồm các số nguyên tố nhỏ hơn 10 bằng cách liệt kê phần tử:', 'Write the set P of prime numbers less than 10 by listing elements:'), opts: sh([ans, '{1; 2; 3; 5; 7}', '{2; 3; 5; 7; 9}', '{3; 5; 7}']), ans };
+        }
+        if (mode === 1) {
+          const ans = '{2; 4; 6; 8}';
+          return { q: t('Viết tập hợp E gồm các số chẵn lớn hơn 0 và nhỏ hơn 10 bằng cách liệt kê:', 'Write the set E of even numbers greater than 0 and less than 10:'), opts: sh([ans, '{0; 2; 4; 6; 8}', '{2; 4; 6; 8; 10}', '{4; 6; 8}']), ans };
+        }
+        const ans = '{1; 3; 5; 7}';
+        return { q: t('Viết tập hợp O gồm các số lẻ nhỏ hơn 9 bằng cách liệt kê phần tử:', 'Write the set O of odd numbers less than 9 by listing elements:'), opts: sh([ans, '{1; 3; 5; 7; 9}', '{3; 5; 7}', '{1; 2; 3; 5; 7}']), ans };
+      }
+      case 'pow_eval': {
+        const base = r(2, 5), exp = r(2, 4), ans = Math.pow(base, exp);
+        return { q: t(`Tính giá trị lũy thừa: ${base}^${exp} = ?`, `Evaluate: ${base}^${exp} = ?`), opts: opts(ans, [base * exp, ans + 1, ans - 1]), ans: String(ans) };
+      }
+      case 'pow_op': {
+        const base = r(2, 5), exp1 = r(2, 5), exp2 = r(2, 4);
+        if (r(0, 1)) {
+          const ans = `${base}^${exp1 + exp2}`;
+          return { q: t(`Tính tích: ${base}^${exp1} · ${base}^${exp2} = ?`, `Multiply: ${base}^${exp1} · ${base}^${exp2} = ?`), opts: sh([ans, `${base}^${exp1 * exp2}`, `${base * 2}^${exp1 + exp2}`, `${base}^${Math.abs(exp1 - exp2)}`]), ans };
+        }
+        const ans = `${base}^${Math.max(1, exp1)}`;
+        const dividend = exp1 + exp2;
+        return { q: t(`Tính thương: ${base}^${dividend} : ${base}^${exp2} = ?`, `Divide: ${base}^${dividend} : ${base}^${exp2} = ?`), opts: sh([ans, `${base}^${dividend * exp2}`, `${base}^${exp2}`, '1']), ans };
+      }
+      case 'order_no': {
+        const a = r(10, 30), b = r(2, 5), c = r(3, 6), ans = a - b * c;
+        return { q: t(`Tính: ${a} - ${b} × ${c} = ?`, `Calculate: ${a} - ${b} × ${c} = ?`), opts: opts(ans, [(a - b) * c, a + b * c, ans + 2]), ans: String(ans) };
+      }
+      case 'order_parentheses': {
+        const a = r(3, 8), b = r(2, 4), c = r(1, 3), ans = a * (b + c);
+        return { q: t(`Tính: ${a} × (${b} + ${c}) = ?`, `Calculate: ${a} × (${b} + ${c}) = ?`), opts: opts(ans, [a * b + c, a + b * c, ans + 5]), ans: String(ans) };
+      }
+      case 'div_rel': {
+        const divisor = r(3, 9), k = r(3, 8), dividend = divisor * k;
+        return { q: t(`Tìm số tự nhiên x biết: ${dividend} : x = ${divisor}`, `Find x if: ${dividend} : x = ${divisor}`), opts: opts(k, [divisor, dividend, k + 1]), ans: String(k) };
+      }
+      case 'div_rem_6': {
+        const b = r(5, 9), q = r(3, 8), r_val = r(1, b - 1), a = b * q + r_val;
+        return { q: t(`Tìm số dư của phép chia ${a} cho ${b}:`, `Find the remainder when ${a} is divided by ${b}:`), opts: opts(r_val, [0, b, r_val + 1]), ans: String(r_val) };
+      }
+      case 'div25': {
+        const n = r(110, 990);
+        if (r(0, 1)) {
+          const ans = t('Chia hết cho 5 nhưng không chia hết cho 2', 'Divisible by 5 but not by 2');
+          const num = Math.floor(n / 10) * 10 + 5;
+          return { q: t(`Số ${num} có đặc điểm nào sau đây?`, `Which is true about ${num}?`), opts: [ans, t('Chia hết cho cả 2 và 5', 'Divisible by both 2 and 5'), t('Chia hết cho 2 nhưng không chia hết cho 5', 'Divisible by 2 but not by 5')], ans };
+        }
+        const ans = t('Chia hết cho cả 2 và 5', 'Divisible by both 2 and 5');
+        const num = Math.floor(n / 10) * 10;
+        return { q: t(`Số ${num} có đặc điểm nào sau đây?`, `Which is true about ${num}?`), opts: [ans, t('Chỉ chia hết cho 2', 'Only divisible by 2'), t('Chỉ chia hết cho 5', 'Only divisible by 5')], ans };
+      }
+      case 'div39': {
+        const n = r(12, 95) * 9, not9 = n + 3;
+        return { q: t('Số nào sau đây chia hết cho 9?', 'Which of the following is divisible by 9?'), opts: sh([String(n), String(not9), String(n + 1), String(n + 2)]), ans: String(n) };
+      }
+      case 'fac_mult': {
+        const base = pick([6, 8, 12]);
+        if (r(0, 1)) {
+          const ans = t('Tập hợp các ƯỚC của ' + base, 'Set of FACTORS of ' + base);
+          const facs = Array.from({length: base + 1}, (_, i) => i).filter(i => base % i === 0).join('; ');
+          return { q: t(`Tập hợp {${facs}} là:`, `What is the set {${facs}}?`), opts: [ans, t('Tập hợp các BỘI của ' + base, 'Set of MULTIPLES of ' + base), t('Tập hợp các số nguyên tố nhỏ hơn ' + base, 'Set of primes less than ' + base)], ans };
+        }
+        const ans = String(base * 3);
+        return { q: t(`Số nào sau đây là BỘI của ${base}?`, `Which of the following is a MULTIPLE of ${base}?`), opts: opts(ans, [base + 1, base + 2, base - 1]), ans };
+      }
+      case 'word_fac_mult': {
+        const classmates = pick([20, 24, 30]);
+        return {
+          q: t(`Lớp 6A có ${classmates} học sinh. Cô giáo muốn chia đều lớp thành các tổ. Phương án nào sau đây ĐÚNG?`, `Class 6A has ${classmates} students. The teacher wants to divide them into equal groups. Which option is correct?`),
+          opts: [t(`Có thể chia thành 4 tổ hoặc 5 tổ`, `Can be divided into 4 or 5 groups`), t(`Chỉ có thể chia thành 3 tổ`, `Can only be divided into 3 groups`), t(`Không thể chia đều`, `Cannot be divided equally`)],
+          ans: t(`Có thể chia thành 4 tổ hoặc 5 tổ`, `Can be divided into 4 or 5 groups`)
+        };
+      }
+      case 'prime': {
+        const ps = sh([2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37]), cs = sh([4, 6, 8, 9, 10, 12, 14, 15, 21, 25, 27]);
+        if (r(0, 1)) return { q: t('Số nào sau đây là SỐ NGUYÊN TỐ?', 'Which of the following is a PRIME number?'), opts: sh([String(ps[0]), String(cs[0]), String(cs[1]), '1']), ans: String(ps[0]) };
+        return { q: t('Số nào sau đây là HỢP SỐ?', 'Which of the following is a COMPOSITE number?'), opts: sh([String(cs[0]), String(ps[0]), String(ps[1]), String(ps[2])]), ans: String(cs[0]) };
+      }
+      case 'prime_factor': {
+        const bank = [
+          { n: 12, ans: '2² · 3' },
+          { n: 18, ans: '2 · 3²' },
+          { n: 20, ans: '2² · 5' },
+          { n: 30, ans: '2 · 3 · 5' }
+        ];
+        const item = pick(bank);
+        return { q: t(`Phân tích số ${item.n} ra thừa số nguyên tố:`, `Find the prime factorization of ${item.n}:`), opts: sh([item.ans, `2 · 3 · ${item.n/6}`, `2³ · 3`, `2 · ${item.n/2}`]), ans: item.ans };
+      }
+      case 'gcd': {
+        const a = pick([12, 18, 24]), b = pick([16, 20, 30]), ans = gcd(a, b);
+        return { q: t(`Tìm ƯCLN(${a}; ${b}):`, `Find GCD(${a}, ${b}):`), opts: opts(ans, [ans + 2, Math.max(1, ans - 1), a]), ans: String(ans) };
+      }
+      case 'word_gcd': {
+        const oranges = 24, apples = 36, maxGroups = gcd(oranges, apples);
+        return {
+          q: t(`Có ${oranges} quả cam và ${apples} quả táo. Cô giáo muốn chia đều cam và táo vào các đĩa sao cho số đĩa là nhiều nhất. Số đĩa nhiều nhất là:`, `There are ${oranges} oranges and ${apples} apples. What is the maximum number of plates to divide them equally?`),
+          opts: opts(maxGroups, [6, 8, oranges]),
+          ans: String(maxGroups)
+        };
+      }
+      case 'lcm': {
+        const a = pick([4, 6, 8]), b = pick([6, 9, 10]), ans = (a * b) / gcd(a, b);
+        return { q: t(`Tìm BCNN(${a}; ${b}):`, `Find LCM(${a}, ${b}):`), opts: opts(ans, [a * b, ans + 6, ans - 2]), ans: String(ans) };
+      }
+      case 'word_lcm': {
+        const intervalA = 8, intervalB = 12, ans = (intervalA * intervalB) / gcd(intervalA, intervalB);
+        return {
+          q: t(`Hai bạn An và Bình cùng trực nhật vào một ngày. An cứ ${intervalA} ngày trực nhật một lần, Bình cứ ${intervalB} ngày trực nhật một lần. Sau ít nhất bao nhiêu ngày hai bạn lại cùng trực nhật?`, `An duties every ${intervalA} days, B every ${intervalB} days. After how many days will they duty together again?`),
+          opts: opts(ans, [intervalA + intervalB, intervalA * intervalB, ans + 4]),
+          ans: String(ans)
+        };
+      }
+      case 'cmp_int': {
+        const a = -r(1, 20), b = -r(1, 20);
+        if (a === b) return { q: `So sánh: ${a} ___ ${b - 1}`, opts: ['>', '<', '='], ans: '>' };
+        return { q: `So sánh hai số nguyên: ${a} ___ ${b}`, opts: ['>', '<', '='], ans: a > b ? '>' : '<' };
+      }
+      case 'opp_int': {
+        const n = r(-50, 50);
+        const ans = -n;
+        return { q: t(`Số đối của số nguyên ${n} là:`, `What is the opposite of the integer ${n}?`), opts: opts(ans, [n, Math.abs(n) + 10, 0]), ans: String(ans) };
+      }
+      case 'add_int': {
+        const a = -r(5, 25), b = r(5, 20), ans = a + b;
+        return { q: `Tính: (${a}) + ${b} = ?`, opts: opts(ans, [Math.abs(a) + b, a - b, ans - 1]), ans: String(ans) };
+      }
+      case 'sub_int': {
+        const a = -r(5, 20), b = -r(5, 20), ans = a - b;
+        return { q: `Tính: (${a}) - (${b}) = ?`, opts: opts(ans, [a + b, Math.abs(a - b), ans + 2]), ans: String(ans) };
+      }
+      case 'mul_int': {
+        const a = -r(2, 9), b = r(3, 8), ans = a * b;
+        return { q: `Tính tích: (${a}) × ${b} = ?`, opts: opts(ans, [Math.abs(ans), a + b, ans - 5]), ans: String(ans) };
+      }
+      case 'fac_mult_int': {
+        const n = -r(3, 10), ans = n * 2;
+        return { q: t(`Số nào sau đây là BỘI của số nguyên ${n}?`, `Which of the following is a MULTIPLE of ${n}?`), opts: opts(ans, [n * 3, n * 4, 0]), ans: String(ans) };
+      }
+      case 'frac_eq': {
+        const a = r(1, 4), b = r(5, 9), k = r(2, 4), ans = `${a * k}/${b * k}`;
+        return { q: t(`Phân số nào bằng phân số ${a}/${b}?`, `Which fraction is equivalent to ${a}/${b}?`), opts: sh([ans, `${a + k}/${b}`, `${a}/${b * k}`, `${b}/${a}`]), ans };
+      }
+      case 'frac_simp': {
+        const [a, b] = pick([[2, 3], [3, 4], [2, 5], [3, 5], [4, 7]]), k = r(2, 5), ans = `${a}/${b}`;
+        return { q: t(`Rút gọn phân số ${a * k}/${b * k} về tối giản:`, `Simplify fraction ${a * k}/${b * k}:`), opts: sh([ans, `${a * 2}/${b * 2}`, `${a}/${b * k}`, `${b}/${a}`]), ans };
+      }
+      case 'add_sub_frac': {
+        const d1 = 2, d2 = 3, a = 1, b = 1, ans = '5/6';
+        return { q: `Tính: ${a}/${d1} + ${b}/${d2} = ?`, opts: sh([ans, '2/5', '1/6', '1/5']), ans };
+      }
+      case 'mul_div_frac': {
+        const a = 1, b = 2, c = 3, d = 4, ans = '2/3';
+        return { q: `Tính thương: (${a}/${b}) : (${c}/${d}) = ?`, opts: sh([ans, '3/8', '3/2', '4/3']), ans: '2/3' };
+      }
+      case 'dec_op': {
+        const a = -1.5, b = 2.4, ans = '0.9';
+        return { q: `Tính: (${a}) + ${b} = ?`, opts: sh([ans, '-0.9', '3.9', '-3.9']), ans };
+      }
+      case 'dec_round': {
+        const n = 15.674, ans = '15.7';
+        return { q: t(`Làm tròn số thập phân ${n} đến hàng phần mười (chữ số thập phân thứ nhất):`, `Round ${n} to the nearest tenth:`), opts: sh([ans, '15.6', '16.0', '15.68']), ans };
+      }
+      case 'ratio': {
+        const pair = pick([[2, 3], [3, 4], [2, 5], [3, 5], [4, 7]]), k = r(2, 6);
+        const a = pair[0] * k, b = pair[1] * k, ans = `${pair[0]} : ${pair[1]}`;
+        return {
+          q: t(`Rút gọn tỉ số ${a} : ${b} về tối giản:`, `Simplify the ratio ${a} : ${b}:`),
+          opts: sh([ans, `${pair[1]} : ${pair[0]}`, `${pair[0]} : ${b}`, `${a} : ${pair[1]}`]),
+          ans
+        };
+      }
+      case 'frac_prob': {
+        const total = 120, ans = 40;
+        return {
+          q: t(`Một thư viện có ${total} quyển sách. Số sách khoa học chiếm 1/3 tổng số sách. Số sách khoa học là:`, `A library has ${total} books. Science books are 1/3 of the total. How many science books?`),
+          opts: opts(ans, [60, 30, 80]),
+          ans: String(ans)
+        };
+      }
+      case 'sym_line': {
+        const o1 = t('Hình tròn', 'Circle'), o2 = t('Hình bình hành', 'Parallelogram'), o3 = t('Hình chữ S', 'Letter S');
+        return { q: t('Hình nào sau đây CÓ trục đối xứng?', 'Which of the following has line symmetry?'), opts: sh([o1, o2, o3, t('Hình phi đối xứng', 'Asymmetric shape')]), ans: o1 };
+      }
+      case 'sym_center': {
+        const o1 = t('Hình bình hành', 'Parallelogram'), o2 = t('Hình tam giác đều', 'Equilateral triangle'), o3 = t('Hình thang cân', 'Isosceles trapezoid');
+        return { q: t('Hình nào sau đây CÓ tâm đối xứng?', 'Which of the following has rotational (center) symmetry?'), opts: sh([o1, o2, o3, t('Hình ngũ giác đều', 'Regular pentagon')]), ans: o1 };
+      }
+      case 'point_line': {
+        const ans = t('Điểm thuộc đường thẳng', 'Point belongs to line');
+        return { q: t('Ký hiệu A ∈ d mô tả mối quan hệ nào?', 'What does A ∈ d represent?'), opts: [ans, t('Điểm không thuộc đường thẳng', 'Point does not belong to line'), t('Đường thẳng đi qua điểm', 'Line passes through point')], ans };
+      }
+      case 'midpoint': {
+        const len = r(6, 18) * 2, half = len / 2, ans = `${half} cm`;
+        return { q: t(`M là trung điểm của đoạn thẳng AB dài ${len} cm. Độ dài đoạn AM là:`, `M is the midpoint of segment AB = ${len} cm. AM = ?`), opts: opts(ans, [`${len} cm`, `${half+2} cm`, `${half-1} cm`]), ans };
+      }
+      case 'angles': {
+        const deg = pick([45, 90, 135, 180]);
+        const labels = [t('Góc nhọn', 'Acute angle'), t('Góc vuông', 'Right angle'), t('Góc tù', 'Obtuse angle'), t('Góc bẹt', 'Straight angle')];
+        const mode = deg === 45 ? 0 : (deg === 90 ? 1 : (deg === 135 ? 2 : 3));
+        return { q: t(`Góc có số đo ${deg}° là góc gì?`, `What angle measures ${deg}°?`), opts: labels, ans: labels[mode] };
+      }
+      case 'angle_calc': {
+        const a = r(25, 65), ans = `${180 - a}°`;
+        return { q: t(`Cho hai góc kề bù, biết một góc bằng ${a}°. Góc còn lại bằng:`, `For supplementary angles, one is ${a}°. Find the other:`), opts: opts(ans, [`${90 - a}°`, `${a}°`, `${360 - a}°`]), ans };
+      }
+      case 'bar_chart': {
+        const a = r(20, 50), b = r(15, 45), tot = a + b;
+        return { q: t(`Biểu đồ cột đôi cho biết lớp 6A quyên góp được ${a} quyển sách, lớp 6B quyên góp được ${b} quyển. Cả hai lớp quyên góp được:`, `Class 6A donated ${a} books, 6B donated ${b} books. Total books donated:`), opts: opts(tot, [tot + 5, tot - 5, a]), ans: String(tot) };
+      }
+      case 'pictograph': {
+        const star_val = 5, stars = r(3, 7), ans = stars * star_val;
+        return { q: t(`Biểu đồ tranh hiển thị ${stars} ngôi sao ⭐. Biết mỗi ngôi sao ứng với ${star_val} học sinh giỏi. Tổng số học sinh giỏi là:`, `A pictograph shows ${stars} stars ⭐. Each star is ${star_val} students. Total students:`), opts: opts(ans, [stars, star_val, ans + star_val]), ans: String(ans) };
+      }
+      case 'prob_coin': {
+        const flips = 100, heads = r(42, 58), ans = `${heads}%`;
+        return { q: t(`Tung đồng xu ${flips} lần, thấy mặt Sấp xuất hiện ${heads} lần. Xác suất thực nghiệm xuất hiện mặt Sấp là:`, `Fliped a coin ${flips} times, got Tails ${heads} times. Experimental probability:`), opts: sh([ans, `${flips - heads}%`, `${heads}/${flips - heads}`, `${flips}%`]), ans };
+      }
+      case 'prob_die': {
+        const rolls = 60, ones = r(8, 14), ans = `${ones}/${rolls}`;
+        return { q: t(`Gieo xúc xắc ${rolls} lần, thấy mặt 6 chấm xuất hiện ${ones} lần. Xác suất thực nghiệm xuất hiện mặt 6 chấm là:`, `Rolled a die ${rolls} times, got 6 dots ${ones} times. Experimental probability:`), opts: sh([ans, `${ones}/6`, `1/6`, `${rolls - ones}/${rolls}`]), ans };
+      }
+      case 'rect_sq_area': {
+        const a = r(5, 12), ans = `${a * a} cm²`;
+        return { q: t(`Diện tích hình vuông có cạnh dài ${a} cm là:`, `Area of a square with side ${a} cm:`), opts: sh([ans, `${a * 4} cm²`, `${a * 2} cm²`, `${a * a + 4} cm²`]), ans };
+      }
+      case 'rhom_para_trap': {
+        const base = r(6, 12), h = r(4, 10), ans = `${base * h} cm²`;
+        return { q: t(`Diện tích hình bình hành có độ dài đáy ${base} cm và chiều cao ${h} cm là:`, `Area of a parallelogram with base ${base} cm and height ${h} cm:`), opts: sh([ans, `${(base + h) * 2} cm²`, `${(base * h) / 2} cm²`, `${base + h} cm²`]), ans };
+      }
+      default: return { q: 'ƯCLN(12; 18) = ?', opts: ['6', '3', '2', '12'], ans: '6' };
     }
   };
 })();
