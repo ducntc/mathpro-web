@@ -1,0 +1,200 @@
+// public/js/exams/grade9.js
+window.registerGradeExamBank(9, {
+  pdfResources: [
+    {
+      term: 'hk2',
+      title: 'Đề thi Học kì 2 Toán 9 - Trường THCS Bình Hưng Hoà',
+      source: 'SlideShare Embed',
+      badge: 'THCS Bình Hưng Hoà',
+      url: 'https://www.slideshare.net/slideshow/thi-hk2-ton-9-thcs-bnh-hng-ho-244995492/244995492',
+      embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/Hn0VVdD1YfEtlV',
+      authorName: 'Trung Tâm Gia Sư Việt Trí',
+      authorUrl: 'https://www.slideshare.net/VietTriEdu',
+      slugTitle: 'thi-hk2-ton-9-thcs-bnh-hng-ho-244995492'
+    },
+    {
+      term: 'hk2',
+      title: 'Đề thi Học kì 2 Toán 9 - Trường THCS Chánh Hưng',
+      source: 'SlideShare Embed',
+      badge: 'THCS Chánh Hưng',
+      url: 'https://www.slideshare.net/slideshow/thi-hk2-ton-9-thcs-chnh-hng/244590590',
+      embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/dWWGwO6xoJneGS',
+      authorName: 'Trung Tâm Gia Sư Việt Trí',
+      authorUrl: 'https://www.slideshare.net/VietTriEdu',
+      slugTitle: 'thi-hk2-ton-9-thcs-chnh-hng'
+    },
+    {
+      term: 'hk2',
+      title: 'Đề thi Học kì 2 Toán 9 - Trường THCS An Lạc',
+      source: 'SlideShare Embed',
+      badge: 'THCS An Lạc',
+      url: 'https://www.slideshare.net/slideshow/thi-hk2-ton-9-thcs-an-lc-244995472/244995472',
+      embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/FMTm2gP399tKDd',
+      authorName: 'Trung Tâm Gia Sư Việt Trí',
+      authorUrl: 'https://www.slideshare.net/VietTriEdu',
+      slugTitle: 'thi-hk2-ton-9-thcs-an-lc-244995472'
+    },
+    {
+      term: 'hk2',
+      title: 'Đề thi Học kì 2 Toán 9 - Trường THCS Bình Chiểu',
+      source: 'SlideShare Embed',
+      badge: 'THCS Bình Chiểu',
+      url: 'https://www.slideshare.net/slideshow/thi-hk2-ton-9-thcs-bnh-chiu-244995491/244995491',
+      embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/lbOf4vnaHhsgT2',
+      authorName: 'Trung Tâm Gia Sư Việt Trí',
+      authorUrl: 'https://www.slideshare.net/VietTriEdu',
+      slugTitle: 'thi-hk2-ton-9-thcs-bnh-chiu-244995491'
+    }
+  ],
+
+  catalog: [
+    // HỌC KÌ 1
+    {
+      id: 'g9-hk1-1', term: 'hk1', order: 1, freeGuest: true, freeTrial: true,
+      title: 'Đề thi Học kì 1 Toán Lớp 9 - Đề số 1 (Kết nối tri thức)',
+      titleEn: 'Grade 9 Semester 1 Exam - Test #1',
+      durationMin: 45, questionCount: 10, pdfUrl: '',
+      topics: 'Căn bậc hai, rút gọn biểu thức chứa căn, hệ hai phương trình bậc nhất hai ẩn, tỉ số lượng giác & đường tròn'
+    },
+    {
+      id: 'g9-hk1-2', term: 'hk1', order: 2, freeGuest: false, freeTrial: true,
+      title: 'Đề thi Học kì 1 Toán Lớp 9 - Đề số 2 (Cánh Diều / Chân trời sáng tạo)',
+      titleEn: 'Grade 9 Semester 1 Exam - Test #2',
+      durationMin: 45, questionCount: 10, pdfUrl: '',
+      topics: 'Phương trình quy về phương trình bậc nhất, bất phương trình bậc nhất 1 ẩn, hệ thức lượng trong tam giác vuông & tiếp tuyến đường tròn'
+    },
+    {
+      id: 'g9-hk1-3', term: 'hk1', order: 3, freeGuest: false, freeTrial: false,
+      title: 'Đề thi Học kì 1 Toán Lớp 9 - Đề số 3 (Đề phân loại Khá - Giỏi)',
+      titleEn: 'Grade 9 Semester 1 Exam - Test #3 (Advanced)',
+      durationMin: 45, questionCount: 10, pdfUrl: '',
+      topics: 'Các bài toán vận dụng cao lấy điểm 9–10 Học kì 1 Toán Lớp 9'
+    },
+
+    // HỌC KÌ 2 (CHUẨN + 4 TRƯỜNG THCS)
+    {
+      id: 'g9-hk2-1', term: 'hk2', order: 1, freeGuest: true, freeTrial: true,
+      title: 'Đề thi Học kì 2 Toán Lớp 9 - Đề số 1 (Kết nối tri thức)',
+      titleEn: 'Grade 9 Semester 2 Exam - Test #1',
+      durationMin: 45, questionCount: 10,
+      pdfUrl: 'https://www.slideshare.net/slideshow/thi-hk2-ton-9-thcs-bnh-hng-ho-244995492/244995492',
+      topics: 'Hàm số y = ax², phương trình bậc hai một ẩn, định lý Vi-ét, góc nội tiếp, tứ giác nội tiếp & hình trụ - nón - cầu'
+    },
+    {
+      id: 'g9-hk2-2', term: 'hk2', order: 2, freeGuest: false, freeTrial: true,
+      title: 'Đề thi Học kì 2 Toán Lớp 9 - Đề số 2 (Đề tổng hợp cuối năm)',
+      titleEn: 'Grade 9 Semester 2 Exam - Test #2',
+      durationMin: 45, questionCount: 10,
+      pdfUrl: 'https://www.slideshare.net/slideshow/thi-hk2-ton-9-thcs-chnh-hng/244590590',
+      topics: 'Ôn tập toàn diện kiến thức cả năm học và vận dụng giải toán thực tế Lớp 9'
+    },
+    {
+      id: 'g9-hk2-3', term: 'hk2', order: 3, freeGuest: false, freeTrial: false,
+      title: 'Đề thi Học kì 2 Toán Lớp 9 - Đề số 3 (Đề nâng cao Điểm 10)',
+      titleEn: 'Grade 9 Semester 2 Exam - Test #3 (Honors)',
+      durationMin: 45, questionCount: 10,
+      pdfUrl: 'https://www.slideshare.net/slideshow/thi-hk2-ton-9-thcs-bnh-chiu-244995491/244995491',
+      topics: 'Câu hỏi phân loại học sinh giỏi cuối năm học Toán Lớp 9'
+    },
+    {
+      id: 'g9-hk2-binhhunghoa', term: 'hk2', order: 4, freeGuest: true, freeTrial: true,
+      title: 'Đề thi Học kì 2 Toán 9 - Trường THCS Bình Hưng Hoà (Đề chính thức)',
+      titleEn: 'Grade 9 Semester 2 Exam - Binh Hung Hoa Middle School',
+      durationMin: 45, questionCount: 10,
+      pdfUrl: 'https://www.slideshare.net/slideshow/thi-hk2-ton-9-thcs-bnh-hng-ho-244995492/244995492',
+      embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/Hn0VVdD1YfEtlV',
+      topics: 'Hệ phương trình bậc nhất hai ẩn, Parabol (P) & đường thẳng (d), định lý Vi-ét, tứ giác nội tiếp & thể tích hình trụ'
+    },
+    {
+      id: 'g9-hk2-chanhhung', term: 'hk2', order: 5, freeGuest: false, freeTrial: true,
+      title: 'Đề thi Học kì 2 Toán 9 - Trường THCS Chánh Hưng',
+      titleEn: 'Grade 9 Semester 2 Exam - Chanh Hung Middle School',
+      durationMin: 45, questionCount: 10,
+      pdfUrl: 'https://www.slideshare.net/slideshow/thi-hk2-ton-9-thcs-chnh-hng/244590590',
+      embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/dWWGwO6xoJneGS',
+      topics: 'Phương trình bậc hai một ẩn, biểu thức đối xứng nghiệm Vi-ét, bài toán thực tế lãi suất/tiền điện, góc nội tiếp & hình nón'
+    },
+    {
+      id: 'g9-hk2-anlac', term: 'hk2', order: 6, freeGuest: false, freeTrial: false,
+      title: 'Đề thi Học kì 2 Toán 9 - Trường THCS An Lạc',
+      titleEn: 'Grade 9 Semester 2 Exam - An Lac Middle School',
+      durationMin: 45, questionCount: 10,
+      pdfUrl: 'https://www.slideshare.net/slideshow/thi-hk2-ton-9-thcs-an-lc-244995472/244995472',
+      embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/FMTm2gP399tKDd',
+      topics: 'Giải bài toán bằng cách lập hệ phương trình, hàm số bậc nhất thực tế, độ dài cung tròn - diện tích quạt tròn & hình cầu'
+    },
+    {
+      id: 'g9-hk2-binhchieu', term: 'hk2', order: 7, freeGuest: false, freeTrial: false,
+      title: 'Đề thi Học kì 2 Toán 9 - Trường THCS Bình Chiểu (Đề phân hóa Điểm 9 - 10)',
+      titleEn: 'Grade 9 Semester 2 Exam - Binh Chieu Middle School',
+      durationMin: 45, questionCount: 10,
+      pdfUrl: 'https://www.slideshare.net/slideshow/thi-hk2-ton-9-thcs-bnh-chiu-244995491/244995491',
+      embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/lbOf4vnaHhsgT2',
+      topics: 'Tham số m trong định lý Vi-ét, phương trình quy về bậc hai, tiếp tuyến - cát tuyến đường tròn & cực trị hình học'
+    },
+
+    // TUYỂN SINH VÀO LỚP 10 THPT
+    {
+      id: 'g9-ts10-1', term: 'final', order: 1, freeGuest: false, freeTrial: true,
+      title: 'Đề thi thử Tuyển sinh vào Lớp 10 THPT - Đề số 1 (Chuẩn cấu trúc Sở GD&ĐT)',
+      titleEn: 'Grade 10 High School Entrance Mock Exam - Test #1',
+      durationMin: 45, questionCount: 10, pdfUrl: '',
+      topics: 'Rút gọn căn thức, hệ phương trình, Parabol & đường thẳng, định lý Vi-ét, tứ giác nội tiếp đường tròn'
+    },
+    {
+      id: 'g9-ts10-2', term: 'final', order: 2, freeGuest: false, freeTrial: false,
+      title: 'Đề thi thử Tuyển sinh vào Lớp 10 THPT - Đề số 2 (Phân loại Điểm 9 - 10)',
+      titleEn: 'Grade 10 High School Entrance Mock Exam - Test #2 (Advanced)',
+      durationMin: 45, questionCount: 10, pdfUrl: '',
+      topics: 'Bài toán lập phương trình/hệ phương trình thực tế, lượng giác không gian, cực trị đại số & hình học đường tròn'
+    }
+  ],
+
+  generateQuestions(examObj) {
+    const id = examObj.id || '';
+
+    if (id === 'g9-hk2-binhhunghoa' || id === 'g9-hk2-chanhhung' || id === 'g9-hk2-1' || id === 'g9-hk2-2') {
+      return [
+        { q: 'Câu 1 (THCS Bình Hưng Hoà & Chánh Hưng): Nghiệm của hệ phương trình { 2x + y = 9 ; 3x - 2y = 10 } là:', opts: ['(x; y) = (4; 1)', '(x; y) = (3; 3)', '(x; y) = (2; 5)', '(x; y) = (5; -1)'], ans: '(x; y) = (4; 1)', exp: 'Nhân phương trình đầu với 2: 4x + 2y = 18. Cộng với phương trình hai: 7x = 28 ⇒ x = 4 ⇒ y = 9 - 2×4 = 1.' },
+        { q: 'Câu 2: Tìm tọa độ các giao điểm của Parabol (P): y = x² và đường thẳng (d): y = 2x + 3:', opts: ['(-1; 1) và (3; 9)', '(1; 1) và (-3; 9)', '(-1; -1) và (3; 9)', '(1; 1) và (3; 9)'], ans: '(-1; 1) và (3; 9)', exp: 'Phương trình hoành độ giao điểm: x² - 2x - 3 = 0 (a - b + c = 0) ⇒ x₁ = -1 (y₁ = 1); x₂ = 3 (y₂ = 9).' },
+        { q: 'Câu 3 (Định lý Vi-ét): Cho phương trình x² - 7x + 10 = 0 có hai nghiệm x₁, x₂. Không giải phương trình, hãy tính giá trị của biểu thức A = 1/x₁ + 1/x₂:', opts: ['7/10', '10/7', '-7/10', '29/10'], ans: '7/10', exp: 'Theo định lý Vi-ét: x₁ + x₂ = 7; x₁x₂ = 10. Vậy A = (x₁ + x₂)/(x₁x₂) = 7/10.' },
+        { q: 'Câu 4: Với phương trình x² - 7x + 10 = 0 ở Câu 3, giá trị của biểu thức B = x₁² + x₂² - 3x₁x₂ là:', opts: ['-1', '19', '29', '9'], ans: '-1', exp: 'B = (x₁ + x₂)² - 5x₁x₂ = 7² - 5 × 10 = 49 - 50 = -1.' },
+        { q: 'Câu 5 (Toán thực tế hàm bậc nhất): Giá cước taxi của một hãng được tính theo công thức T = 15000 + 12000·(x - 1) (đồng) với x (km, x ≥ 1) là số km di chuyển. Nếu khách hàng đi 11 km thì phải trả bao nhiêu tiền?', opts: ['135.000 đồng', '147.000 đồng', '132.000 đồng', '120.000 đồng'], ans: '135.000 đồng', exp: 'Thay x = 11 vào công thức: T = 15000 + 12000 × (11 - 1) = 15000 + 120000 = 135.000 (đồng).' },
+        { q: 'Câu 6 (Toán thực tế lập hệ PT): Hai tổ sản xuất trong tháng thứ nhất làm được 800 sản phẩm. Sang tháng thứ hai, tổ I vượt mức 15%, tổ II vượt mức 20% nên cả hai tổ làm được 945 sản phẩm. Trong tháng thứ nhất, tổ I làm được:', opts: ['300 sản phẩm', '500 sản phẩm', '400 sản phẩm', '350 sản phẩm'], ans: '300 sản phẩm', exp: 'Hệ PT: { x + y = 800 ; 1,15x + 1,2y = 945 } ⇒ x = 300 sản phẩm (tổ I), y = 500 sản phẩm (tổ II).' },
+        { q: 'Câu 7: Trong đường tròn (O; 6cm), độ dài cung tròn 60° bằng bao nhiêu?', opts: ['2π cm', '4π cm', '6π cm', 'π cm'], ans: '2π cm', exp: 'Công thức độ dài cung tròn: l = (π · R · n) / 180 = (π · 6 · 60) / 180 = 2π (cm).' },
+        { q: 'Câu 8: Diện tích hình quạt tròn có bán kính R = 6cm, số đo cung 60° là:', opts: ['6π cm²', '12π cm²', '36π cm²', '3π cm²'], ans: '6π cm²', exp: 'S_quạt = (π · R² · n) / 360 = (π · 36 · 60) / 360 = 6π (cm²).' },
+        { q: 'Câu 9: Một lon nước ngọt hình trụ có bán kính đáy R = 3cm và chiều cao h = 12cm. Diện tích xung quanh của lon nước đó là:', opts: ['72π cm²', '36π cm²', '108π cm²', '90π cm²'], ans: '72π cm²', exp: 'Diện tích xung quanh hình trụ: S_xq = 2 · π · R · h = 2 · π · 3 · 12 = 72π (cm²).' },
+        { q: 'Câu 10: Cho tam giác ABC nhọn nội tiếp đường tròn (O), hai đường cao BD và CE cắt nhau tại H. Tứ giác nào sau đây NỘI TIẾP được trong một đường tròn?', opts: ['Cả ADHE và BEDC đều nội tiếp', 'Chỉ ADHE nội tiếp', 'Chỉ BEDC nội tiếp', 'Không tứ giác nào nội tiếp'], ans: 'Cả ADHE và BEDC đều nội tiếp', exp: 'Tứ giác ADHE có góc ADH + góc AEH = 90° + 90° = 180° (nội tiếp đường tròn đường kính AH). Tứ giác BEDC có góc BDC = góc BEC = 90° cùng nhìn cạnh BC (nội tiếp đường tròn đường kính BC).' }
+      ];
+    }
+
+    if (id === 'g9-hk2-anlac' || id === 'g9-hk2-binhchieu' || id === 'g9-hk2-3' || id === 'g9-ts10-2') {
+      return [
+        { q: 'Câu 1 (THCS An Lạc & Bình Chiểu): Với x ≥ 0, x ≠ 4, rút gọn biểu thức P = [√x/(√x - 2) - 2/(√x + 2)] : [(x + 4)/(x - 4)] ta được:', opts: ['1', '(√x - 2)/(√x + 2)', '√x/(√x + 2)', '2'], ans: '1', exp: 'Trong ngoặc thứ nhất: [√x(√x + 2) - 2(√x - 2)] / (x - 4) = (x + 4)/(x - 4). Khi chia cho (x + 4)/(x - 4) ta được kết quả P = 1.' },
+        { q: 'Câu 2: Tìm giá trị của tham số m để phương trình x² - 2(m - 1)x + m² - 3 = 0 có hai nghiệm phân biệt:', opts: ['m < 2', 'm ≤ 2', 'm > 2', 'm ≥ 2'], ans: 'm < 2', exp: 'Ta có Δ\' = (m - 1)² - (m² - 3) = m² - 2m + 1 - m² + 3 = 4 - 2m. Để PT có 2 nghiệm phân biệt thì Δ\' > 0 ⇔ 4 - 2m > 0 ⇔ m < 2.' },
+        { q: 'Câu 3: Cho phương trình x² - 2x + m - 1 = 0. Tìm m để phương trình có hai nghiệm x₁, x₂ thỏa mãn x₁² + x₂² = 10:', opts: ['m = -2', 'm = 2', 'm = -1', 'm = 4'], ans: 'm = -2', exp: 'Theo Vi-ét: x₁ + x₂ = 2; x₁x₂ = m - 1. Ta có x₁² + x₂² = (x₁ + x₂)² - 2x₁x₂ = 4 - 2(m - 1) = 10 ⇔ 6 - 2m = 10 ⇔ m = -2 (thỏa Δ\' = 1 - (-3) = 4 > 0).' },
+        { q: 'Câu 4: Giải phương trình trùng phương x⁴ - 5x² + 4 = 0:', opts: ['x ∈ {±1; ±2}', 'x ∈ {1; 4}', 'x ∈ {±1; ±4}', 'x ∈ {1; 2}'], ans: 'x ∈ {±1; ±2}', exp: 'Đặt t = x² (t ≥ 0), phương trình trở thành t² - 5t + 4 = 0 ⇒ t = 1 hoặc t = 4 ⇒ x = ±1 hoặc x = ±2.' },
+        { q: 'Câu 5: Một bồn chứa nước hình cầu có bán kính R = 3m. Thể tích của bồn chứa đó là:', opts: ['36π m³', '27π m³', '108π m³', '12π m³'], ans: '36π m³', exp: 'Công thức thể tích hình cầu: V = (4/3) · π · R³ = (4/3) · π · 27 = 36π (m³).' },
+        { q: 'Câu 6: Một chiếc nón lá có dạng hình nón với bán kính đáy R = 20cm và độ dài đường sinh l = 30cm. Diện tích xung quanh của chiếc nón là:', opts: ['600π cm²', '400π cm²', '1200π cm²', '300π cm²'], ans: '600π cm²', exp: 'Diện tích xung quanh hình nón: S_xq = π · R · l = π · 20 · 30 = 600π (cm²).' },
+        { q: 'Câu 7 (Hình học Đường tròn - Tiếp tuyến & Cát tuyến): Từ điểm M nằm ngoài đường tròn (O; R), kẻ tiếp tuyến MA (A là tiếp điểm) và cát tuyến MBC với đường tròn (MB < MC). Hệ thức nào sau đây là ĐÚNG?', opts: ['MA² = MB · MC', 'MA² = MB · BC', 'MB² = MA · MC', 'MC² = MA · MB'], ans: 'MA² = MB · MC', exp: 'Chứng minh ΔMAB ∽ ΔMCA (g.g) vì chung góc M và góc MAB = góc MCA (góc tạo bởi tia tiếp tuyến và dây cung bằng góc nội tiếp cùng chắn cung AB) ⇒ MA/MC = MB/MA ⇒ MA² = MB · MC.' },
+        { q: 'Câu 8: Từ điểm M cách tâm O của đường tròn (O; 5cm) một khoảng OM = 13cm, kẻ tiếp tuyến MA tới đường tròn (A là tiếp điểm). Độ dài đoạn tiếp tuyến MA bằng:', opts: ['12 cm', '8 cm', '10 cm', '14 cm'], ans: '12 cm', exp: 'Tam giác OAM vuông tại A (do tiếp tuyến vuông góc với bán kính tại tiếp điểm) ⇒ MA = √(OM² - OA²) = √(13² - 5²) = √144 = 12 (cm).' },
+        { q: 'Câu 9 (Toán thực tế Mua sắm Khuyến mãi): Một siêu thị khuyến mãi giảm 20% cho mặt hàng A và giảm 15% cho mặt hàng B. Bác Lan mua 1 món hàng A và 1 món hàng B phải trả tổng cộng 670.000đ. Biết tổng giá niêm yết khi chưa giảm của hai món hàng là 800.000đ. Giá niêm yết của mặt hàng A là:', opts: ['200.000đ', '600.000đ', '300.000đ', '500.000đ'], ans: '200.000đ', exp: 'Hệ PT: { x + y = 800.000 ; 0,8x + 0,85y = 670.000 } ⇒ x = 200.000đ (mặt hàng A), y = 600.000đ (mặt hàng B).' },
+        { q: 'Câu 10 (Câu điểm 10 Tuyển sinh 10): Cho hai số thực dương a, b thỏa mãn a + b ≤ 2. Giá trị nhỏ nhất của biểu thức P = a² + b² + 4/(a + b) là:', opts: ['4 (khi a = b = 1)', '3', '5', '6'], ans: '4 (khi a = b = 1)', exp: 'Với a = b = 1 (a + b = 2): a² + b² = 2 và 4/(a + b) = 2 ⇒ P đạt giá trị nhỏ nhất bằng 4.' }
+      ];
+    }
+
+    // Mặc định Lớp 9 (HK1 & Đề số 1 Tuyển sinh vào Lớp 10)
+    return [
+      { q: 'Câu 1: Điều kiện xác định của căn thức √(2x - 6) là:', opts: ['x ≥ 3', 'x > 3', 'x ≤ 3', 'x ≠ 3'], ans: 'x ≥ 3', exp: 'Biểu thức dưới dấu căn không âm: 2x - 6 ≥ 0 ⇔ x ≥ 3.' },
+      { q: 'Câu 2: Rút gọn biểu thức A = √27 + √12 - √75 ta được:', opts: ['0', '√3', '2√3', '-√3'], ans: '0', exp: '√27 + √12 - √75 = 3√3 + 2√3 - 5√3 = 0.' },
+      { q: 'Câu 3: Nghiệm của hệ phương trình { x + y = 7 ; 2x - y = 2 } là:', opts: ['(x; y) = (3; 4)', '(x; y) = (4; 3)', '(x; y) = (2; 5)', '(x; y) = (5; 2)'], ans: '(x; y) = (3; 4)', exp: 'Cộng hai vế: 3x = 9 ⇒ x = 3. Thay vào phương trình đầu: y = 7 - 3 = 4.' },
+      { q: 'Câu 4: Cho Parabol (P): y = 2x². Điểm nào sau đây thuộc Parabol (P)?', opts: ['M(2; 8)', 'N(2; 4)', 'P(-2; -8)', 'Q(1; 4)'], ans: 'M(2; 8)', exp: 'Thay x = 2 vào y = 2x² ta được y = 2 × 2² = 8 ⇒ M(2; 8) thuộc (P).' },
+      { q: 'Câu 5: Phương trình bậc hai x² - 5x + 6 = 0 có hai nghiệm là:', opts: ['x₁ = 2; x₂ = 3', 'x₁ = -2; x₂ = -3', 'x₁ = 1; x₂ = 6', 'x₁ = -1; x₂ = -6'], ans: 'x₁ = 2; x₂ = 3', exp: 'Ta có Δ = (-5)² - 4·1·6 = 1 > 0 ⇒ x₁ = 2, x₂ = 3.' },
+      { q: 'Câu 6 (Định lý Vi-ét): Gọi x₁, x₂ là hai nghiệm của phương trình x² - 6x + 7 = 0. Giá trị của biểu thức S = x₁² + x₂² bằng:', opts: ['22', '36', '29', '50'], ans: '22', exp: 'Theo Vi-ét: x₁ + x₂ = 6; x₁x₂ = 7. Vậy x₁² + x₂² = (x₁ + x₂)² - 2x₁x₂ = 6² - 2×7 = 22.' },
+      { q: 'Câu 7 (Lượng giác): Cho tam giác ABC vuông tại A, biết AB = 6cm, AC = 8cm. Giá trị của sin(C) bằng:', opts: ['3/5 (0,6)', '4/5 (0,8)', '3/4 (0,75)', '4/3'], ans: '3/5 (0,6)', exp: 'Cạnh huyền BC = √(6² + 8²) = 10cm. sin(C) = Đối / Huyền = AB / BC = 6/10 = 3/5.' },
+      { q: 'Câu 8 (Hình học Đường tròn): Trong một đường tròn, góc nội tiếp chắn nửa đường tròn có số đo bằng:', opts: ['90°', '180°', '60°', '45°'], ans: '90°', exp: 'Góc nội tiếp chắn nửa đường tròn là góc vuông (bằng 90°).' },
+      { q: 'Câu 9: Một tứ giác ABCD nội tiếp đường tròn có góc A = 75°. Số đo của góc C đối diện với góc A là:', opts: ['105°', '75°', '115°', '95°'], ans: '105°', exp: 'Trong tứ giác nội tiếp, tổng hai góc đối diện bằng 180° ⇒ Góc C = 180° - 75° = 105°.' },
+      { q: 'Câu 10: Thể tích của một hình trụ có bán kính đáy r = 3cm và chiều cao h = 10cm là:', opts: ['90π cm³', '30π cm³', '60π cm³', '120π cm³'], ans: '90π cm³', exp: 'V = π · r² · h = π · 3² · 10 = 90π (cm³).' }
+    ];
+  }
+});
