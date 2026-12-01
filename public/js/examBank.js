@@ -335,6 +335,46 @@
       }
     ];
 
+    // MỞ RỘNG ĐỀ SỐ 4 & ĐỀ SỐ 5 CHO LỚP 1, LỚP 3, LỚP 4, LỚP 5
+    if ([1, 3, 4, 5].includes(g)) {
+      baseExams.push(
+        {
+          id: `g${g}-hk1-4`, term: 'hk1', order: 4, freeGuest: false, freeTrial: true,
+          title: `Đề thi Học kì 1 Toán Lớp ${g} - Đề số 4 (Đề khảo sát thực tế & Tư duy)`,
+          titleEn: `Grade ${g} Semester 1 Exam - Test #4 (Applied Math)`,
+          durationMin: g <= 3 ? 25 : 35, questionCount: 10, pdfUrl: hk1Pdf,
+          topics: g === 1 ? 'Tách gộp số trong phạm vi 10, điền dấu + / -, bài toán thêm bớt và đếm khối hộp chữ nhật / khối lập phương'
+                : g === 3 ? 'Nhân chia số có 2–3 chữ số với số có 1 chữ số, tìm thành phần chưa biết, bài toán giải bằng hai bước tính & đổi đơn vị mm, g, ml'
+                : g === 4 ? 'Chia cho số có hai chữ số, hai đường thẳng vuông góc & song song, hình bình hành, bài toán Trung bình cộng & Tổng - Hiệu nâng cao'
+                : 'Nhân chia số thập phân nhẩm và đặt tính, giải toán tỉ số phần trăm mua bán - tiền gửi, diện tích hình thang & tam giác nâng cao'
+        },
+        {
+          id: `g${g}-hk1-5`, term: 'hk1', order: 5, freeGuest: false, freeTrial: false,
+          title: `Đề thi Học kì 1 Toán Lớp ${g} - Đề số 5 (Đề chinh phục Điểm 10 HK1)`,
+          titleEn: `Grade ${g} Semester 1 Exam - Test #5 (Honors 10-pt)`,
+          durationMin: g <= 3 ? 25 : 35, questionCount: 10, pdfUrl: hk1Pdf,
+          topics: `Tuyển tập 10 bài toán tư duy phân loại và vận dụng cao cuối Học kì 1 Toán Lớp ${g}`
+        },
+        {
+          id: `g${g}-hk2-4`, term: 'hk2', order: 4, freeGuest: false, freeTrial: true,
+          title: `Đề thi Học kì 2 Toán Lớp ${g} - Đề số 4 (Đề kiểm tra cuối năm Chuẩn kiến thức)`,
+          titleEn: `Grade ${g} Semester 2 Exam - Test #4 (Final Standard)`,
+          durationMin: g <= 3 ? 25 : 35, questionCount: 10, pdfUrl: hk2Pdf,
+          topics: g === 1 ? 'Cấu tạo số có hai chữ số, cộng trừ các số đến 100, ước lượng đo độ dài, ngày trong tuần & bài toán thực tế cuối năm'
+                : g === 3 ? 'Cộng trừ nhân chia trong phạm vi 100.000, bài toán liên quan đến rút về đơn vị, diện tích hình chữ nhật - hình vuông & thống kê xác suất'
+                : g === 4 ? 'Bốn phép tính phân số kết hợp, bài toán Tìm hai số khi biết Tổng - Tỉ / Hiệu - Tỉ, hình thoi & biểu đồ cột'
+                : 'Toán chuyển động hai xe ngược chiều / cùng chiều, diện tích xung quanh & thể tích hình hộp chữ nhật - lập phương, biểu đồ hình quạt tròn'
+        },
+        {
+          id: `g${g}-hk2-5`, term: 'hk2', order: 5, freeGuest: false, freeTrial: false,
+          title: `Đề thi Học kì 2 Toán Lớp ${g} - Đề số 5 (Đề thi Học sinh giỏi & Nâng cao Cuối năm)`,
+          titleEn: `Grade ${g} Semester 2 Exam - Test #5 (Olympiad & Honors)`,
+          durationMin: g <= 3 ? 30 : 40, questionCount: 10, pdfUrl: hk2Pdf,
+          topics: `Các dạng toán quy luật, suy luận logic, hình học cắt ghép và lời văn nâng cao cuối năm Toán Lớp ${g}`
+        }
+      );
+    }
+
     // BỘ ĐỀ THI CUỐI CẤP & CHẤT LƯỢNG CAO CHO LỚP 5
     if (g === 5) {
       baseExams.push(
@@ -588,9 +628,37 @@
     const id = examObj.id || '';
     const questions = [];
 
-    // --- LỚP 1 ---
+    // --- LỚP 1 (MỞ RỘNG ĐA DẠNG ĐỀ SỐ 1 -> ĐỀ SỐ 5 CHO CẢ HK1 & HK2) ---
     if (g === 1) {
       if (term === 'hk1') {
+        if (id === 'g1-hk1-2' || id === 'g1-hk1-4') {
+          return [
+            { q: 'Câu 1: Số 8 gồm 3 và mấy?', opts: ['5', '4', '6', '2'], ans: '5', exp: 'Vì 3 + 5 = 8 nên 8 gồm 3 và 5.' },
+            { q: 'Câu 2: Điền dấu thích hợp vào chỗ chấm: 5 + 4 ... 10 - 2', opts: ['>', '<', '=', '+'], ans: '>', exp: 'Ta có 5 + 4 = 9 và 10 - 2 = 8. Vì 9 > 8 nên điền dấu >.' },
+            { q: 'Câu 3: Kết quả của phép tính 10 - 6 + 3 là:', opts: ['7', '6', '8', '5'], ans: '7', exp: '10 - 6 = 4, sau đó 4 + 3 = 7.' },
+            { q: 'Câu 4: Trong các số 0, 9, 4, 10, số BÉ NHẤT là:', opts: ['0', '4', '9', '10'], ans: '0', exp: 'Số 0 là số bé nhất trong các số đã cho.' },
+            { q: 'Câu 5: Số nằm ngay giữa số 6 và số 8 trên tia số là:', opts: ['7', '5', '9', '6'], ans: '7', exp: 'Thứ tự trên tia số là 6, 7, 8 nên số ở giữa là 7.' },
+            { q: 'Câu 6: Hoa có 5 cái kẹo, Lan có 4 cái kẹo. Hỏi hai bạn có tất cả bao nhiêu cái kẹo?', opts: ['9 cái kẹo', '8 cái kẹo', '10 cái kẹo', '7 cái kẹo'], ans: '9 cái kẹo', exp: 'Hai bạn có tất cả: 5 + 4 = 9 (cái kẹo).' },
+            { q: 'Câu 7: Một hộp màu có 10 chiếc bút chì, bạn Minh lấy ra 3 chiếc để tô màu. Trong hộp còn lại mấy chiếc bút chì?', opts: ['7 chiếc', '6 chiếc', '8 chiếc', '5 chiếc'], ans: '7 chiếc', exp: 'Số bút chì còn lại là: 10 - 3 = 7 (chiếc).' },
+            { q: 'Câu 8: Khối lập phương (như con xúc xắc) có các mặt đều là hình gì?', opts: ['Hình vuông', 'Hình tròn', 'Hình tam giác', 'Hình chữ nhật dài'], ans: 'Hình vuông', exp: 'Mỗi mặt của khối lập phương đều là một hình vuông.' },
+            { q: 'Câu 9: Tìm số thích hợp điền vào ô trống: 9 - [ ? ] = 4', opts: ['5', '4', '6', '3'], ans: '5', exp: 'Vì 9 - 5 = 4 nên số cần điền là 5.' },
+            { q: 'Câu 10: Từ 1 đến 9 có tất cả bao nhiêu số lớn hơn 6?', opts: ['3 số (7, 8, 9)', '2 số (7, 8)', '4 số (6, 7, 8, 9)', '5 số'], ans: '3 số (7, 8, 9)', exp: 'Các số từ 1 đến 9 mà lớn hơn 6 gồm: 7, 8, 9 (có 3 số).' }
+          ];
+        }
+        if (id === 'g1-hk1-3' || id === 'g1-hk1-5') {
+          return [
+            { q: 'Câu 1 (Nâng cao): Số thích hợp điền vào chỗ chấm: 3 + 4 = 10 - ...', opts: ['3', '7', '4', '2'], ans: '3', exp: 'Vế trái: 3 + 4 = 7. Để vế phải cũng bằng 7 thì 10 - 3 = 7.' },
+            { q: 'Câu 2: Có bao nhiêu số tự nhiên lớn hơn 4 và nhỏ hơn 9?', opts: ['4 số', '3 số', '5 số', '6 số'], ans: '4 số', exp: 'Các số lớn hơn 4 và nhỏ hơn 9 là: 5, 6, 7, 8 (có 4 số).' },
+            { q: 'Câu 3: Điền dấu (+ hoặc -) để được phép tính đúng: 8 ... 3 ... 2 = 7', opts: ['Dấu - rồi dấu +', 'Dấu + rồi dấu -', 'Hai dấu +', 'Hai dấu -'], ans: 'Dấu - rồi dấu +', exp: 'Ta có 8 - 3 + 2 = 5 + 2 = 7.' },
+            { q: 'Câu 4: Anh có 8 viên bi, anh cho em 2 viên bi thì số bi của hai anh em bằng nhau. Hỏi sau khi được anh cho, em có mấy viên bi?', opts: ['6 viên bi', '4 viên bi', '8 viên bi', '10 viên bi'], ans: '6 viên bi', exp: 'Sau khi cho 2 viên, anh còn: 8 - 2 = 6 (viên). Lúc này số bi hai anh em bằng nhau nên em cũng có 6 viên bi.' },
+            { q: 'Câu 5: Hình bên được ghép bởi 2 hình tam giác nhỏ sát nhau. Tổng số cạnh ngoài của hình tứ giác tạo thành là:', opts: ['4 cạnh', '6 cạnh', '5 cạnh', '3 cạnh'], ans: '4 cạnh', exp: 'Hình tứ giác luôn có 4 cạnh bao quanh.' },
+            { q: 'Câu 6: Tiếp theo quy luật dãy số: 1, 3, 5, 7, ... là số nào?', opts: ['9', '8', '10', '6'], ans: '9', exp: 'Dãy các số lẻ tăng thêm 2 đơn vị: 7 + 2 = 9.' },
+            { q: 'Câu 7: Tổng của số lớn nhất có 1 chữ số và số bé nhất có 1 chữ số là:', opts: ['9', '10', '8', '1'], ans: '9', exp: 'Số lớn nhất có 1 chữ số là 9, số bé nhất có 1 chữ số là 0. Tổng = 9 + 0 = 9.' },
+            { q: 'Câu 8: Trên sân có 3 con gà và 2 con mèo. Hỏi có tất cả bao nhiêu con vật trên sân?', opts: ['5 con vật', '6 con vật', '4 con vật', '7 con vật'], ans: '5 con vật', exp: 'Tổng số con vật là: 3 + 2 = 5 (con).' },
+            { q: 'Câu 9: Tổ 1 xếp hàng dọc: trước bạn An có 3 bạn, sau bạn An có 4 bạn. Hỏi hàng dọc đó có tất cả bao nhiêu bạn?', opts: ['8 bạn', '7 bạn', '6 bạn', '9 bạn'], ans: '8 bạn', exp: 'Gồm 3 bạn phía trước + bạn An (1) + 4 bạn phía sau = 3 + 1 + 4 = 8 (bạn).' },
+            { q: 'Câu 10: Chọn phép tính có kết quả LỚN NHẤT:', opts: ['4 + 6', '10 - 1', '3 + 5', '9 - 2'], ans: '4 + 6', exp: '4 + 6 = 10 là kết quả lớn nhất trong các đáp án.' }
+          ];
+        }
         const a1 = rand(3, 6), b1 = rand(2, 10 - a1);
         questions.push({
           q: `Câu 1: Kết quả của phép tính ${a1} + ${b1} là bao nhiêu?`,
@@ -651,6 +719,35 @@
           exp: `Vì 2 < 5 < 7 < 9 nên dãy 2, 5, 7, 9 được xếp từ bé đến lớn.`
         });
       } else {
+        // HK2 Lớp 1
+        if (id === 'g1-hk2-2' || id === 'g1-hk2-4') {
+          return [
+            { q: 'Câu 1: Số "Bảy mươi lăm" được viết là:', opts: ['75', '57', '705', '74'], ans: '75', exp: 'Bảy mươi lăm gồm 7 chục và 5 đơn vị, viết là 75.' },
+            { q: 'Câu 2: Kết quả của phép tính 42 + 36 là:', opts: ['78', '76', '68', '88'], ans: '78', exp: '2 + 6 = 8; 4 chục + 3 chục = 7 chục ⇒ 78.' },
+            { q: 'Câu 3: Kết quả của phép tính 89 - 25 là:', opts: ['64', '54', '65', '74'], ans: '64', exp: '9 - 5 = 4; 8 chục - 2 chục = 6 chục ⇒ 64.' },
+            { q: 'Câu 4: Hôm nay là Thứ Tư ngày 12. Vậy ngày mai là Thứ mấy, ngày bao nhiêu?', opts: ['Thứ Năm ngày 13', 'Thứ Ba ngày 11', 'Thứ Sáu ngày 14', 'Thứ Năm ngày 14'], ans: 'Thứ Năm ngày 13', exp: 'Sau Thứ Tư là Thứ Năm, ngày 12 cộng 1 là ngày 13.' },
+            { q: 'Câu 5: Cây bút chì của em dài khoảng bao nhiêu xăng-ti-mét?', opts: ['15 cm', '1 cm', '95 cm', '2 cm'], ans: '15 cm', exp: 'Cây bút chì thông thường dài khoảng 15 cm (gần bằng 1 gang tay).' },
+            { q: 'Câu 6: Điền số thích hợp vào chỗ chấm: 35 + ... = 65', opts: ['30', '20', '40', '25'], ans: '30', exp: 'Vì 35 + 30 = 65 nên số cần điền là 30.' },
+            { q: 'Câu 7: Lớp 1A có 21 bạn nam và 17 bạn nữ. Hỏi lớp 1A có tất cả bao nhiêu học sinh?', opts: ['38 học sinh', '37 học sinh', '39 học sinh', '28 học sinh'], ans: '38 học sinh', exp: 'Tổng số học sinh lớp 1A là: 21 + 17 = 38 (học sinh).' },
+            { q: 'Câu 8: Sợi dây màu đỏ dài 65cm, em cắt bớt đi 20cm. Sợi dây còn lại dài bao nhiêu xăng-ti-mét?', opts: ['45cm', '35cm', '85cm', '40cm'], ans: '45cm', exp: 'Độ dài còn lại là: 65 - 20 = 45 (cm).' },
+            { q: 'Câu 9: Số có hai chữ số giống nhau lớn hơn 80 là số nào?', opts: ['88 và 99', '77', '80', '90'], ans: '88 và 99', exp: 'Các số có 2 chữ số giống nhau lớn hơn 80 là 88 và 99.' },
+            { q: 'Câu 10: Tính: 90cm - 40cm + 15cm = ?', opts: ['65cm', '55cm', '75cm', '50cm'], ans: '65cm', exp: '90cm - 40cm = 50cm; 50cm + 15cm = 65cm.' }
+          ];
+        }
+        if (id === 'g1-hk2-3' || id === 'g1-hk2-5') {
+          return [
+            { q: 'Câu 1 (Nâng cao): Hiệu của số lớn nhất có hai chữ số và số lớn nhất có một chữ số là:', opts: ['90', '99', '89', '98'], ans: '90', exp: 'Số lớn nhất có 2 chữ số là 99, số lớn nhất có 1 chữ số là 9. Hiệu = 99 - 9 = 90.' },
+            { q: 'Câu 2: Có bao nhiêu số tròn chục có hai chữ số?', opts: ['9 số', '10 số', '8 số', '11 số'], ans: '9 số', exp: 'Gồm các số: 10, 20, 30, 40, 50, 60, 70, 80, 90 (có 9 số).' },
+            { q: 'Câu 3: Tìm một số có hai chữ số biết chữ số hàng chục là số lớn nhất có 1 chữ số, chữ số hàng đơn vị kém chữ số hàng chục 6 đơn vị:', opts: ['93', '96', '39', '82'], ans: '93', exp: 'Chữ số hàng chục là 9. Chữ số hàng đơn vị là 9 - 6 = 3. Số đó là 93.' },
+            { q: 'Câu 4: Điền số thích hợp vào ô trống: 24 + 32 < [ ? ] < 98 - 40', opts: ['57', '56', '58', '55'], ans: '57', exp: 'Ta có 24 + 32 = 56 và 98 - 40 = 58. Số tự nhiên nằm giữa 56 và 58 là 57.' },
+            { q: 'Câu 5: Năm nay anh 12 tuổi, em 7 tuổi. Hỏi 5 năm nữa anh sẽ bao nhiêu tuổi?', opts: ['17 tuổi', '12 tuổi', '19 tuổi', '15 tuổi'], ans: '17 tuổi', exp: 'Sau 5 năm nữa, số tuổi của anh là: 12 + 5 = 17 (tuổi).' },
+            { q: 'Câu 6: Nếu hôm qua là Thứ Bảy thì ngày kia (2 ngày sau hôm nay) là Thứ mấy?', opts: ['Thứ Ba', 'Thứ Hai', 'Chủ Nhật', 'Thứ Tư'], ans: 'Thứ Ba', exp: 'Hôm qua là Thứ Bảy ⇒ Hôm nay là Chủ Nhật ⇒ Ngày mai là Thứ Hai ⇒ Ngày kia là Thứ Ba.' },
+            { q: 'Câu 7: Từ ba chữ số 2, 0, 5 ta lập được bao nhiêu số có hai chữ số khác nhau?', opts: ['4 số (20, 25, 50, 52)', '6 số', '3 số', '5 số'], ans: '4 số (20, 25, 50, 52)', exp: 'Hàng chục khác 0 nên chọn 2 hoặc 5. Các số lập được là: 20, 25, 50, 52 (4 số).' },
+            { q: 'Câu 8: Lúc 9 giờ đúng, kim ngắn và kim dài trên mặt đồng hồ chỉ vào những số nào?', opts: ['Kim ngắn chỉ số 9, kim dài chỉ số 12', 'Kim ngắn chỉ số 12, kim dài chỉ số 9', 'Hai kim cùng chỉ số 9', 'Kim ngắn chỉ số 9, kim dài chỉ số 6'], ans: 'Kim ngắn chỉ số 9, kim dài chỉ số 12', exp: '9 giờ đúng thì kim giờ (ngắn) chỉ số 9, kim phút (dài) chỉ số 12.' },
+            { q: 'Câu 9: Một băng giấy dài 86cm được cắt thành hai đoạn, đoạn thứ nhất dài 34cm. Hỏi đoạn thứ hai dài hơn đoạn thứ nhất bao nhiêu xăng-ti-mét?', opts: ['18cm', '52cm', '28cm', '16cm'], ans: '18cm', exp: 'Đoạn thứ hai dài: 86 - 34 = 52cm. Đoạn thứ hai dài hơn đoạn thứ nhất: 52 - 34 = 18 (cm).' },
+            { q: 'Câu 10: Tìm quy luật và điền số tiếp theo vào dãy: 12, 23, 34, 45, ...', opts: ['56', '55', '65', '54'], ans: '56', exp: 'Mỗi số sau bằng số liền trước cộng thêm 11: 45 + 11 = 56.' }
+          ];
+        }
         const t1 = rand(2, 8), o1 = rand(1, 9);
         const num1 = t1 * 10 + o1;
         questions.push({
@@ -839,9 +936,37 @@
       return questions;
     }
 
-    // --- LỚP 3 ---
+    // --- LỚP 3 (MỞ RỘNG ĐA DẠNG ĐỀ SỐ 1 -> ĐỀ SỐ 5 CHO CẢ HK1 & HK2) ---
     if (g === 3) {
       if (term === 'hk1') {
+        if (id === 'g3-hk1-2' || id === 'g3-hk1-4') {
+          return [
+            { q: 'Câu 1: Kết quả của phép nhân 124 × 3 là:', opts: ['372', '362', '382', '342'], ans: '372', exp: '124 × 3 = 372.' },
+            { q: 'Câu 2: Kết quả của phép chia 84 : 4 là:', opts: ['21', '24', '12', '22'], ans: '21', exp: '8 chục : 4 = 2 chục; 4 : 4 = 1 ⇒ 84 : 4 = 21.' },
+            { q: 'Câu 3: Tìm x, biết: x : 6 = 15:', opts: ['x = 90', 'x = 80', 'x = 96', 'x = 75'], ans: 'x = 90', exp: 'Muốn tìm số bị chia, ta lấy thương nhân với số chia: x = 15 × 6 = 90.' },
+            { q: 'Câu 4: Tính giá trị biểu thức: (135 - 45) : 9 = ?', opts: ['10', '15', '9', '12'], ans: '10', exp: 'Thực hiện trong ngoặc trước: 135 - 45 = 90, sau đó 90 : 9 = 10.' },
+            { q: 'Câu 5: Đổi đơn vị đo độ dài: 5 m 6 cm = ... cm?', opts: ['506 cm', '56 cm', '560 cm', '5006 cm'], ans: '506 cm', exp: 'Vì 5 m = 500 cm nên 5 m 6 cm = 500 + 6 = 506 (cm).' },
+            { q: 'Câu 6: Một bình nước chứa 1 lít nước. Rót ra 3 cốc, mỗi cốc 200 ml. Trong bình còn lại bao nhiêu mi-li-lít nước?', opts: ['400 ml', '600 ml', '800 ml', '300 ml'], ans: '400 ml', exp: '1 lít = 1000 ml. Đã rót ra: 200 × 3 = 600 ml. Còn lại: 1000 - 600 = 400 (ml).' },
+            { q: 'Câu 7: Một cuộn dây dài 48m, người ta đã dùng 1/4 cuộn dây đó. Hỏi cuộn dây còn lại dài bao nhiêu mét?', opts: ['36 m', '12 m', '24 m', '40 m'], ans: '36 m', exp: 'Đã dùng: 48 : 4 = 12m. Còn lại: 48 - 12 = 36 (m).' },
+            { q: 'Câu 8: Hình chữ nhật có chiều rộng 8cm, chiều dài gấp 3 lần chiều rộng. Chu vi hình chữ nhật đó là:', opts: ['64 cm', '32 cm', '48 cm', '72 cm'], ans: '64 cm', exp: 'Chiều dài = 8 × 3 = 24cm. Chu vi = (24 + 8) × 2 = 64 (cm).' },
+            { q: 'Câu 9: Mỗi góc của hình chữ nhật đều là:', opts: ['Góc vuông', 'Góc không vuông', 'Góc nhọn', 'Góc tù'], ans: 'Góc vuông', exp: 'Hình chữ nhật có 4 góc vuông.' },
+            { q: 'Câu 10: Trong một phép chia có số chia là 7, số dư lớn nhất có thể là bao nhiêu?', opts: ['6', '7', '8', '5'], ans: '6', exp: 'Số dư luôn nhỏ hơn số chia, nên khi chia cho 7 thì số dư lớn nhất là 7 - 1 = 6.' }
+          ];
+        }
+        if (id === 'g3-hk1-3' || id === 'g3-hk1-5') {
+          return [
+            { q: 'Câu 1 (Nâng cao): Tìm một số biết rằng lấy số đó chia cho 8 thì được thương là 12 và số dư là số dư lớn nhất có thể:', opts: ['103', '96', '104', '102'], ans: '103', exp: 'Số chia là 8 nên số dư lớn nhất là 7. Số bị chia = 12 × 8 + 7 = 96 + 7 = 103.' },
+            { q: 'Câu 2: Cần ít nhất bao nhiêu chuyến thuyền để chở hết 38 hành khách qua sông, biết mỗi chuyến thuyền chỉ chở được tối đa 6 hành khách (không kể người lái)?', opts: ['7 chuyến', '6 chuyến', '5 chuyến', '8 chuyến'], ans: '7 chuyến', exp: 'Ta có 38 : 6 = 6 (dư 2 khách). 2 hành khách còn lại cần thêm 1 chuyến thuyền nữa ⇒ Cần ít nhất 6 + 1 = 7 chuyến.' },
+            { q: 'Câu 3: Tính nhanh: 24 × 5 + 24 × 4 + 24 = ?', opts: ['240', '216', '200', '264'], ans: '240', exp: '24 × (5 + 4 + 1) = 24 × 10 = 240.' },
+            { q: 'Câu 4: Năm nay con 8 tuổi, tuổi bố gấp 5 lần tuổi con. Hỏi 4 năm trước bố bao nhiêu tuổi?', opts: ['36 tuổi', '40 tuổi', '44 tuổi', '32 tuổi'], ans: '36 tuổi', exp: 'Tuổi bố hiện nay = 8 × 5 = 40 tuổi. Cách đây 4 năm bố có số tuổi là: 40 - 4 = 36 (tuổi).' },
+            { q: 'Câu 5: Một hình chữ nhật có chu vi bằng chu vi hình vuông cạnh 15cm. Biết chiều rộng hình chữ nhật là 12cm. Chiều dài hình chữ nhật đó là:', opts: ['18 cm', '30 cm', '20 cm', '16 cm'], ans: '18 cm', exp: 'Chu vi hình vuông = 15 × 4 = 60cm. Nửa chu vi HCN = 60 : 2 = 30cm. Chiều dài = 30 - 12 = 18 (cm).' },
+            { q: 'Câu 6: Tìm x, biết: 148 - x × 4 = 100:', opts: ['x = 12', 'x = 14', 'x = 16', 'x = 62'], ans: 'x = 12', exp: 'x × 4 = 148 - 100 = 48 ⇒ x = 48 : 4 = 12.' },
+            { q: 'Câu 7: Bao thứ nhất có 36 kg gạo. Nếu lấy 6 kg gạo từ bao thứ nhất đổ sang bao thứ hai thì hai bao nặng bằng nhau. Hỏi lúc đầu bao thứ hai có bao nhiêu ki-lô-gam gạo?', opts: ['24 kg', '30 kg', '18 kg', '42 kg'], ans: '24 kg', exp: 'Sau khi chuyển 6 kg, mỗi bao có: 36 - 6 = 30 (kg). Vậy lúc đầu bao thứ hai có: 30 - 6 = 24 (kg).' },
+            { q: 'Câu 8: Có bao nhiêu số có 3 chữ số mà tích của ba chữ số bằng 3?', opts: ['3 số (113, 131, 311)', '1 số', '4 số', '6 số'], ans: '3 số (113, 131, 311)', exp: 'Vì 3 = 1 × 1 × 3 nên ba chữ số đó là 1, 1, 3. Lập được 3 số: 113, 131, 311.' },
+            { q: 'Câu 9: Để cưa một khúc gỗ dài thành 6 đoạn bằng nhau cần mấy lần cưa (biết mỗi lần cưa mất 4 phút)?', opts: ['5 lần cưa (20 phút)', '6 lần cưa (24 phút)', '4 lần cưa (16 phút)', '7 lần cưa (28 phút)'], ans: '5 lần cưa (20 phút)', exp: 'Cưa thành 6 đoạn chỉ cần 6 - 1 = 5 mạch cưa. Thời gian = 5 × 4 = 20 (phút).' },
+            { q: 'Câu 10: Trên một chiếc cân đĩa, đĩa bên trái đặt 1 quả bưởi, đĩa bên phải đặt 2 quả cân loại 500g và 1 quả cân loại 200g thì cân thăng bằng. Quả bưởi nặng:', opts: ['1200 g', '700 g', '1000 g', '1500 g'], ans: '1200 g', exp: '500 × 2 + 200 = 1000 + 200 = 1200 (g).' }
+          ];
+        }
         const a1 = rand(6, 9), b1 = rand(6, 9);
         questions.push({
           q: `Câu 1: Kết quả của phép nhân ${a1} × ${b1} là:`,
@@ -903,6 +1028,35 @@
           exp: `Cạnh hình vuông = Chu vi : 4 = 36 : 4 = 9 (cm).`
         });
       } else {
+        // HK2 Lớp 3
+        if (id === 'g3-hk2-2' || id === 'g3-hk2-4') {
+          return [
+            { q: 'Câu 1: Số gồm 5 chục nghìn, 3 nghìn, 8 chục và 4 đơn vị được viết là:', opts: ['53 084', '53 804', '50 384', '53 840'], ans: '53 084', exp: 'Hàng trăm bằng 0 nên số đó viết là 53 084.' },
+            { q: 'Câu 2: Kết quả của phép chia 36 480 : 4 là:', opts: ['9 120', '9 020', '8 120', '9 140'], ans: '9 120', exp: '36 : 4 = 9; 4 : 4 = 1; 8 : 4 = 2; 0 : 4 = 0 ⇒ 9 120.' },
+            { q: 'Câu 3: Giá trị của biểu thức 15 200 + 2 400 × 3 là:', opts: ['22 400', '52 800', '21 600', '23 400'], ans: '22 400', exp: 'Thực hiện phép nhân trước: 2 400 × 3 = 7 200. Sau đó 15 200 + 7 200 = 22 400.' },
+            { q: 'Câu 4 (Rút về đơn vị dạng 2): Có 45 lít mật ong rót đều vào 9 can. Hỏi có 30 lít mật ong thì rót được vào mấy can như thế?', opts: ['6 can', '5 can', '7 can', '8 can'], ans: '6 can', exp: 'Mỗi can chứa: 45 : 9 = 5 (lít). Vậy 30 lít rót được: 30 : 5 = 6 (can).' },
+            { q: 'Câu 5: Một tấm bìa hình chữ nhật có chiều dài 18cm, chiều rộng bằng 1/3 chiều dài. Diện tích tấm bìa đó là:', opts: ['108 cm²', '48 cm²', '54 cm²', '72 cm²'], ans: '108 cm²', exp: 'Chiều rộng = 18 : 3 = 6cm. Diện tích = 18 × 6 = 108 (cm²).' },
+            { q: 'Câu 6: Mua 3 quyển vở hết 27.000 đồng. Nếu bạn Nam đưa cô bán hàng tờ 50.000 đồng để mua 4 quyển vở như thế thì cô bán hàng trả lại bao nhiêu tiền thừa?', opts: ['14.000 đồng', '36.000 đồng', '16.000 đồng', '23.000 đồng'], ans: '14.000 đồng', exp: '1 quyển vở giá: 27.000 : 3 = 9.000đ. 4 quyển vở giá: 9.000 × 4 = 36.000đ. Tiền thừa = 50.000 - 36.000 = 14.000 (đồng).' },
+            { q: 'Câu 7: Làm tròn số 84 650 đến hàng chục nghìn ta được:', opts: ['80 000', '85 000', '90 000', '84 000'], ans: '80 000', exp: 'Chữ số hàng nghìn là 4 (< 5) nên làm tròn xuống thành 80 000.' },
+            { q: 'Câu 8: Tháng 2 của năm nhuận có bao nhiêu ngày?', opts: ['29 ngày', '28 ngày', '30 ngày', '31 ngày'], ans: '29 ngày', exp: 'Năm thường tháng 2 có 28 ngày, năm nhuận tháng 2 có 29 ngày.' },
+            { q: 'Câu 9: Số La Mã XIX biểu diễn số nào?', opts: ['19', '21', '14', '16'], ans: '19', exp: 'X = 10, IX = 9 ⇒ XIX = 19.' },
+            { q: 'Câu 10: Trong hộp có 5 quả bóng xanh và 1 quả bóng vàng. Không nhìn vào hộp, lấy ra 2 quả bóng bất kỳ. Sự kiện nào sau đây là CHẮC CHẮN xảy ra?', opts: ['Lấy được ít nhất 1 quả bóng xanh', 'Lấy được cả 2 quả bóng vàng', 'Không lấy được quả bóng xanh nào', 'Chắc chắn lấy được bóng đỏ'], ans: 'Lấy được ít nhất 1 quả bóng xanh', exp: 'Vì chỉ có 1 quả bóng vàng nên khi lấy 2 quả chắc chắn có ít nhất 1 quả bóng xanh.' }
+          ];
+        }
+        if (id === 'g3-hk2-3' || id === 'g3-hk2-5') {
+          return [
+            { q: 'Câu 1 (Nâng cao): Một hình chữ nhật có chiều rộng 7cm và diện tích bằng diện tích hình vuông cạnh 14cm. Chu vi của hình chữ nhật đó là:', opts: ['70 cm', '56 cm', '28 cm', '196 cm'], ans: '70 cm', exp: 'Diện tích hình vuông = 14 × 14 = 196 cm². Chiều dài HCN = 196 : 7 = 28cm. Chu vi HCN = (28 + 7) × 2 = 70 (cm).' },
+            { q: 'Câu 2: Nếu tăng cạnh của một hình vuông thêm 3cm thì chu vi của hình vuông đó tăng thêm bao nhiêu xăng-ti-mét?', opts: ['12 cm', '3 cm', '9 cm', '6 cm'], ans: '12 cm', exp: 'Chu vi hình vuông = Cạnh × 4. Khi mỗi cạnh tăng 3cm thì chu vi tăng thêm: 3 × 4 = 12 (cm).' },
+            { q: 'Câu 3: Tìm x, biết: (x - 12 500) : 5 = 6 300:', opts: ['x = 44 000', 'x = 31 500', 'x = 19 000', 'x = 43 000'], ans: 'x = 44 000', exp: 'x - 12 500 = 6 300 × 5 = 31 500 ⇒ x = 31 500 + 12 500 = 44 000.' },
+            { q: 'Câu 4: Tính nhanh tổng dãy số: S = 10 + 20 + 30 + 40 + 50 + 60 + 70 + 80 + 90:', opts: ['450', '400', '500', '420'], ans: '450', exp: 'Ghép cặp (10+90) + (20+80) + (30+70) + (40+60) + 50 = 100 × 4 + 50 = 450.' },
+            { q: 'Câu 5: Ngày 26 tháng 5 là Thứ Sáu. Hỏi ngày Quốc tế Thiếu nhi 1 tháng 6 cùng năm đó là Thứ mấy?', opts: ['Thứ Năm', 'Thứ Tư', 'Thứ Sáu', 'Thứ Bảy'], ans: 'Thứ Năm', exp: 'Tháng 5 có 31 ngày. Từ 26/5 đến 1/6 cách nhau: (31 - 26) + 1 = 6 ngày. Thứ Sáu đếm thêm 6 ngày là Thứ Năm.' },
+            { q: 'Câu 6: Có hai thùng dầu, thùng thứ nhất chứa 48 lít. Nếu lấy 1/4 số dầu ở thùng thứ nhất đổ sang thùng thứ hai thì hai thùng có số lít dầu bằng nhau. Tổng số dầu của cả hai thùng là:', opts: ['72 lít', '60 lít', '84 lít', '96 lít'], ans: '72 lít', exp: 'Số dầu chuyển sang = 48 : 4 = 12 lít. Sau khi chuyển, mỗi thùng có: 48 - 12 = 36 lít. Tổng số dầu hai thùng = 36 × 2 = 72 (lít).' },
+            { q: 'Câu 7: Từ các chữ số 0, 3, 5, 8, số lẻ nhỏ nhất có 4 chữ số khác nhau lập được là:', opts: ['3 085', '3 058', '3 508', '5 083'], ans: '3 085', exp: 'Để nhỏ nhất thì hàng nghìn là 3, hàng trăm là 0. Để là số lẻ thì chữ số tận cùng phải là 5 ⇒ Số đó là 3 085.' },
+            { q: 'Câu 8: Một sân chơi hình chữ nhật dài 20m, rộng 8m. Người ta lát sân bằng các viên gạch hình vuông có diện tích mỗi viên 1 m². Cần bao nhiêu viên gạch để lát kín sân?', opts: ['160 viên', '56 viên', '80 viên', '120 viên'], ans: '160 viên', exp: 'Diện tích sân = 20 × 8 = 160 m². Số viên gạch 1 m² cần dùng = 160 : 1 = 160 (viên).' },
+            { q: 'Câu 9: Khi viết thêm chữ số 2 vào bên trái một số có 3 chữ số thì số đó tăng thêm bao nhiêu đơn vị?', opts: ['2 000 đơn vị', '200 đơn vị', '20 đơn vị', '2 đơn vị'], ans: '2 000 đơn vị', exp: 'Chữ số 2 viết vào bên trái số có 3 chữ số sẽ đứng ở hàng nghìn nên số đó tăng thêm 2 000 đơn vị.' },
+            { q: 'Câu 10: Tìm số bị chia trong phép chia có số chia là 9, thương là số lớn nhất có 3 chữ số khác nhau và số dư là 5:', opts: ['8 888', '8 883', '8 996', '8 890'], ans: '8 888', exp: 'Số lớn nhất có 3 chữ số khác nhau là 987. Số bị chia = 987 × 9 + 5 = 8 883 + 5 = 8 888.' }
+          ];
+        }
         const l1 = rand(9, 16), w1 = rand(5, 8);
         questions.push({
           q: `Câu 1: Một hình chữ nhật có chiều dài ${l1}cm, chiều rộng ${w1}cm. Diện tích hình chữ nhật đó là:`,
@@ -964,9 +1118,37 @@
       return questions;
     }
 
-    // --- LỚP 4 ---
+    // --- LỚP 4 (MỞ RỘNG ĐA DẠNG ĐỀ SỐ 1 -> ĐỀ SỐ 5 CHO CẢ HK1 & HK2) ---
     if (g === 4) {
       if (term === 'hk1') {
+        if (id === 'g4-hk1-2' || id === 'g4-hk1-4') {
+          return [
+            { q: 'Câu 1: Kết quả của phép chia 3 456 : 24 là:', opts: ['144', '134', '154', '124'], ans: '144', exp: 'Thực hiện phép chia cho số có 2 chữ số: 3 456 : 24 = 144.' },
+            { q: 'Câu 2: Giá trị của chữ số 7 trong số 175 420 800 là:', opts: ['70 000 000', '7 000 000', '700 000', '700 000 000'], ans: '70 000 000', exp: 'Chữ số 7 đứng ở hàng chục triệu nên có giá trị là 70 000 000.' },
+            { q: 'Câu 3: Đổi đơn vị thời gian: 4 thế kỉ 25 năm = ... năm?', opts: ['425 năm', '4025 năm', '65 năm', '450 năm'], ans: '425 năm', exp: '1 thế kỉ = 100 năm ⇒ 4 thế kỉ 25 năm = 400 + 25 = 425 (năm).' },
+            { q: 'Câu 4: Hai đường thẳng cùng vuông góc với một đường thẳng thứ ba thì chúng có vị trí tương đối như thế nào?', opts: ['Song song với nhau (hoặc trùng nhau)', 'Vuông góc với nhau', 'Cắt nhau tại 1 điểm', 'Tạo thành góc nhọn'], ans: 'Song song với nhau (hoặc trùng nhau)', exp: 'Hai đường thẳng phân biệt cùng vuông góc với đường thẳng thứ ba thì song song với nhau.' },
+            { q: 'Câu 5: Trung bình cộng của hai số là 45. Biết một trong hai số là 32, tìm số kia:', opts: ['58', '13', '77', '48'], ans: '58', exp: 'Tổng của hai số là: 45 × 2 = 90. Số kia là: 90 - 32 = 58.' },
+            { q: 'Câu 6: Cả hai khối 4 và 5 trồng được 360 cây xanh. Khối 5 trồng được nhiều hơn khối 4 là 40 cây. Hỏi khối 4 trồng được bao nhiêu cây?', opts: ['160 cây', '200 cây', '180 cây', '140 cây'], ans: '160 cây', exp: 'Số cây khối 4 (số bé) = (360 - 40) : 2 = 160 (cây).' },
+            { q: 'Câu 7: Tính bằng cách thuận tiện nhất: 125 × 17 × 8 = ?', opts: ['17 000', '1 700', '13 600', '18 000'], ans: '17 000', exp: '(125 × 8) × 17 = 1 000 × 17 = 17 000.' },
+            { q: 'Câu 8: Trong các số 2 045; 3 510; 4 126; 7 205 — số nào chia hết cho cả 2, 5 và 9?', opts: ['3 510', '2 045', '4 126', '7 205'], ans: '3 510', exp: '3 510 có tận cùng là 0 (chia hết cho 2 và 5) và tổng các chữ số 3+5+1+0 = 9 (chia hết cho 9).' },
+            { q: 'Câu 9: Góc bẹt có số đo bằng mấy lần góc vuông?', opts: ['Gấp 2 lần góc vuông (180°)', 'Bằng góc vuông (90°)', 'Gấp 3 lần góc vuông', 'Bằng nửa góc vuông'], ans: 'Gấp 2 lần góc vuông (180°)', exp: 'Góc bẹt bằng 180°, góc vuông bằng 90° ⇒ Góc bẹt gấp 2 lần góc vuông.' },
+            { q: 'Câu 10: Một khu đất hình chữ nhật có chiều dài 35m, chiều rộng 20m. Người ta làm hàng rào xung quanh khu đất và để chừa cổng rộng 4m. Độ dài hàng rào là:', opts: ['106 m', '110 m', '700 m', '102 m'], ans: '106 m', exp: 'Chu vi khu đất = (35 + 20) × 2 = 110m. Độ dài hàng rào = 110 - 4 = 106 (m).' }
+          ];
+        }
+        if (id === 'g4-hk1-3' || id === 'g4-hk1-5') {
+          return [
+            { q: 'Câu 1 (Nâng cao): Trung bình cộng của 4 số chẵn liên tiếp là 27. Bốn số chẵn đó là:', opts: ['24, 26, 28, 30', '22, 24, 26, 28', '26, 28, 30, 32', '25, 26, 27, 28'], ans: '24, 26, 28, 30', exp: 'Trung bình cộng của 4 số chẵn liên tiếp bằng trung bình cộng của 2 số ở giữa là 27 ⇒ Hai số ở giữa là 26 và 28 ⇒ Bốn số là 24, 26, 28, 30.' },
+            { q: 'Câu 2: Hiệu của hai số chẵn là 18. Hỏi giữa hai số chẵn đó có bao nhiêu số chẵn khác?', opts: ['8 số chẵn', '9 số chẵn', '10 số chẵn', '7 số chẵn'], ans: '8 số chẵn', exp: 'Số khoảng cách 2 đơn vị là 18 : 2 = 9 khoảng. Số các số chẵn nằm giữa = 9 - 1 = 8 (số).' },
+            { q: 'Câu 3: Hiện nay tổng số tuổi của mẹ và con là 44 tuổi, mẹ hơn con 26 tuổi. Hỏi 3 năm nữa mẹ bao nhiêu tuổi?', opts: ['38 tuổi', '35 tuổi', '40 tuổi', '32 tuổi'], ans: '38 tuổi', exp: 'Tuổi mẹ hiện nay = (44 + 26) : 2 = 35 tuổi. Sau 3 năm nữa mẹ có số tuổi là: 35 + 3 = 38 (tuổi).' },
+            { q: 'Câu 4: Tính nhanh: A = 2025 × 78 + 2025 × 23 - 2025:', opts: ['202 500', '20 250', '204 525', '200 000'], ans: '202 500', exp: 'A = 2025 × (78 + 23 - 1) = 2025 × 100 = 202 500.' },
+            { q: 'Câu 5: Khi nhân một số tự nhiên với 25, bạn An đã đặt các tích riêng thẳng cột như trong phép cộng nên được kết quả sai là 840. Tích đúng của phép nhân đó là:', opts: ['3 000', '2 500', '3 500', '2 400'], ans: '3 000', exp: 'Đặt thẳng cột tức là lấy số đó nhân với (2 + 5) = 7. Số đã cho = 840 : 7 = 120. Tích đúng = 120 × 25 = 3 000.' },
+            { q: 'Câu 6: Một hình chữ nhật nếu tăng chiều rộng 6m và giảm chiều dài 4m thì trở thành một hình vuông có chu vi 80m. Diện tích hình chữ nhật ban đầu là:', opts: ['336 m²', '400 m²', '384 m²', '360 m²'], ans: '336 m²', exp: 'Cạnh hình vuông = 80 : 4 = 20m. Chiều rộng ban đầu = 20 - 6 = 14m; Chiều dài ban đầu = 20 + 4 = 24m. Diện tích ban đầu = 24 × 14 = 336 (m²).' },
+            { q: 'Câu 7: Có bao nhiêu số có 4 chữ số mà tổng các chữ số bằng 2?', opts: ['4 số (2000, 1100, 1010, 1001)', '3 số', '2 số', '5 số'], ans: '4 số (2000, 1100, 1010, 1001)', exp: 'Ta có 2 = 2+0+0+0 = 1+1+0+0 ⇒ Lập được 4 số: 2000, 1100, 1010, 1001.' },
+            { q: 'Câu 8: An có 28 viên bi, Bình có 36 viên bi. Cường có số bi nhiều hơn trung bình cộng của cả 3 bạn là 4 viên. Hỏi Cường có bao nhiêu viên bi?', opts: ['38 viên bi', '34 viên bi', '36 viên bi', '40 viên bi'], ans: '38 viên bi', exp: 'Trung bình cộng của 3 bạn = (28 + 36 + 4) : 2 = 34 viên. Số bi của Cường = 34 + 4 = 38 (viên).' },
+            { q: 'Câu 9: Tìm chữ số tận cùng của tổng S = 15 × 16 × 17 + 21 × 26:', opts: ['6', '0', '5', '1'], ans: '6', exp: '15 × 16 tận cùng là 0 ⇒ 15 × 16 × 17 tận cùng là 0. Còn 21 × 26 tận cùng là 1 × 6 = 6. Vậy tổng S có chữ số tận cùng là 0 + 6 = 6.' },
+            { q: 'Câu 10: Từ năm 2000 đến năm 2100 thuộc những thế kỉ nào?', opts: ['Năm 2000 thuộc thế kỉ XX, từ 2001 đến 2100 thuộc thế kỉ XXI', 'Tất cả đều thuộc thế kỉ XXI', 'Tất cả đều thuộc thế kỉ XX', 'Năm 2000 thuộc thế kỉ XXI, năm 2100 thuộc thế kỉ XXII'], ans: 'Năm 2000 thuộc thế kỉ XX, từ 2001 đến 2100 thuộc thế kỉ XXI', exp: 'Thế kỉ XX tính từ 1901 đến hết năm 2000; thế kỉ XXI tính từ 2001 đến hết năm 2100.' }
+          ];
+        }
         const a1 = rand(12, 24) * 2, b1 = rand(15, 29) * 2, c1 = rand(10, 20) * 2;
         const n3 = a1 + b1 + c1 - (a1 + b1 + c1) % 3;
         const cAdj = n3 - a1 - b1;
@@ -1034,6 +1216,35 @@
           exp: `Lớp nghìn gồm các chữ số 832, trong đó chữ số 8 đứng ở hàng trăm nghìn.`
         });
       } else {
+        // HK2 Lớp 4
+        if (id === 'g4-hk2-2' || id === 'g4-hk2-4') {
+          return [
+            { q: 'Câu 1: Tìm x, biết: x - 3/8 = 5/12:', opts: ['x = 19/24', 'x = 8/20', 'x = 1/24', 'x = 17/24'], ans: 'x = 19/24', exp: 'x = 5/12 + 3/8 = 10/24 + 9/24 = 19/24.' },
+            { q: 'Câu 2: Tính giá trị biểu thức: 7/9 + 2/9 × 3/4 = ?', opts: ['17/18', '3/4', '11/12', '5/6'], ans: '17/18', exp: 'Thực hiện phép nhân trước: (2/9) × (3/4) = 6/36 = 1/6. Sau đó 7/9 + 1/6 = 14/18 + 3/18 = 17/18.' },
+            { q: 'Câu 3 (Tổng - Tỉ): Tổng của hai số là 84, tỉ số của hai số đó là 3/4. Hai số đó là:', opts: ['36 và 48', '32 và 52', '30 và 54', '28 và 56'], ans: '36 và 48', exp: 'Tổng số phần = 3 + 4 = 7 phần. Số bé = 84 : 7 × 3 = 36; Số lớn = 84 - 36 = 48.' },
+            { q: 'Câu 4 (Hiệu - Tỉ): Hiệu của hai số là 30, số thứ nhất bằng 5/2 số thứ hai. Số thứ nhất là:', opts: ['50', '20', '45', '75'], ans: '50', exp: 'Hiệu số phần = 5 - 2 = 3 phần. Số thứ nhất = 30 : 3 × 5 = 50.' },
+            { q: 'Câu 5: Trên bản đồ tỉ lệ 1 : 1 000 000, quãng đường từ A đến B đo được 5 cm. Độ dài thật của quãng đường AB là bao nhiêu ki-lô-mét?', opts: ['50 km', '5 km', '500 km', '5 000 km'], ans: '50 km', exp: 'Độ dài thật = 5 × 1 000 000 = 5 000 000 cm = 50 (km).' },
+            { q: 'Câu 6: Một hình thoi có diện tích 60 cm², độ dài một đường chéo là 12cm. Độ dài đường chéo còn lại là:', opts: ['10 cm', '5 cm', '15 cm', '20 cm'], ans: '10 cm', exp: 'Đường chéo còn lại = (Diện tích × 2) : Đường chéo đã biết = (60 × 2) : 12 = 10 (cm).' },
+            { q: 'Câu 7: Sắp xếp các phân số 5/6; 2/3; 7/12 theo thứ tự TỪ BÉ ĐẾN LỚN:', opts: ['7/12; 2/3; 5/6', '2/3; 7/12; 5/6', '5/6; 2/3; 7/12', '7/12; 5/6; 2/3'], ans: '7/12; 2/3; 5/6', exp: 'Quy đồng mẫu 12: 5/6 = 10/12; 2/3 = 8/12; 7/12. Vì 7/12 < 8/12 < 10/12 nên thứ tự là 7/12; 2/3; 5/6.' },
+            { q: 'Câu 8: Một cửa hàng có 150 kg gạo. Buổi sáng bán được 1/3 số gạo, buổi chiều bán được 2/5 số gạo CÒN LẠI. Hỏi sau cả hai buổi cửa hàng còn lại bao nhiêu ki-lô-gam gạo?', opts: ['60 kg', '40 kg', '50 kg', '30 kg'], ans: '60 kg', exp: 'Buổi sáng bán: 150 : 3 = 50 kg (còn lại 100 kg). Buổi chiều bán: 100 × 2/5 = 40 kg. Còn lại sau 2 buổi: 100 - 40 = 60 (kg).' },
+            { q: 'Câu 9: Đổi đơn vị đo: 3/4 giờ = ... phút?', opts: ['45 phút', '30 phút', '40 phút', '15 phút'], ans: '45 phút', exp: '1 giờ = 60 phút ⇒ 3/4 giờ = 60 × 3 : 4 = 45 (phút).' },
+            { q: 'Câu 10: Tính nhanh: (4/7 × 5/9) + (4/7 × 4/9) = ?', opts: ['4/7', '9/7', '20/63', '1'], ans: '4/7', exp: 'Đặt 4/7 làm thừa số chung: 4/7 × (5/9 + 4/9) = 4/7 × 1 = 4/7.' }
+          ];
+        }
+        if (id === 'g4-hk2-3' || id === 'g4-hk2-5') {
+          return [
+            { q: 'Câu 1 (Nâng cao): Một hình chữ nhật có chu vi 100m, chiều rộng bằng 2/3 chiều dài. Diện tích hình chữ nhật đó là:', opts: ['600 m²', '2 400 m²', '500 m²', '450 m²'], ans: '600 m²', exp: 'Nửa chu vi = 100 : 2 = 50m. Tổng số phần = 2 + 3 = 5 phần ⇒ Rộng = 20m, Dài = 30m. Diện tích = 30 × 20 = 600 (m²).' },
+            { q: 'Câu 2: Tìm một phân số bằng phân số 3/5, biết rằng tổng của tử số và mẫu số của phân số đó bằng 72:', opts: ['27/45', '24/48', '30/42', '18/30'], ans: '27/45', exp: 'Tổng số phần = 3 + 5 = 8 phần. Tử số = 72 : 8 × 3 = 27; Mẫu số = 72 - 27 = 45 ⇒ Phân số 27/45.' },
+            { q: 'Câu 3: Cho phân số 17/29. Phải cùng thêm vào cả tử số và mẫu số bao nhiêu đơn vị để được phân số mới rút gọn bằng 2/3?', opts: ['7 đơn vị', '5 đơn vị', '6 đơn vị', '8 đơn vị'], ans: '7 đơn vị', exp: 'Khi cùng thêm vào tử và mẫu một số thì hiệu giữa mẫu và tử không đổi: 29 - 17 = 12. Với tỉ số 2/3, tử số mới = 12 : (3 - 2) × 2 = 24. Số cần thêm = 24 - 17 = 7.' },
+            { q: 'Câu 4: Tính tổng dãy phân số quy luật: S = 1/2 + 1/6 + 1/12 + 1/20 + 1/30:', opts: ['5/6', '4/5', '6/7', '25/30'], ans: '5/6', exp: 'S = 1/(1×2) + 1/(2×3) + 1/(3×4) + 1/(4×5) + 1/(5×6) = 1 - 1/6 = 5/6.' },
+            { q: 'Câu 5: Ba tổ công nhân sửa được tất cả 180m đường. Tổ I sửa được 1/3 tổng số mét đường, tổ II sửa được bằng 3/2 tổ I. Hỏi tổ III sửa được bao nhiêu mét đường?', opts: ['30 m', '60 m', '90 m', '45 m'], ans: '30 m', exp: 'Tổ I sửa: 180 : 3 = 60m. Tổ II sửa: 60 × 3/2 = 90m. Tổ III sửa: 180 - (60 + 90) = 30 (m).' },
+            { q: 'Câu 6: Hiện nay tuổi bố gấp 4 lần tuổi con. Biết 5 năm nữa tổng số tuổi của hai bố con là 55 tuổi. Tuổi con hiện nay là:', opts: ['9 tuổi', '10 tuổi', '8 tuổi', '11 tuổi'], ans: '9 tuổi', exp: 'Tổng số tuổi hiện nay của hai bố con = 55 - (5 + 5) = 45 tuổi. Tuổi con hiện nay = 45 : (4 + 1) × 1 = 9 (tuổi).' },
+            { q: 'Câu 7: Tìm x, biết: (x + 1/2) × 3/4 = 9/8:', opts: ['x = 1', 'x = 3/2', 'x = 1/2', 'x = 2'], ans: 'x = 1', exp: 'x + 1/2 = (9/8) : (3/4) = (9/8) × (4/3) = 3/2 ⇒ x = 3/2 - 1/2 = 1.' },
+            { q: 'Câu 8: Một mảnh vườn hình bình hành có độ dài đáy 24m, chiều cao bằng 3/4 độ dài đáy. Trên vườn người ta trồng rau, cứ 1 m² thu hoạch được 2 kg rau. Tổng số ki-lô-gam rau thu hoạch được là:', opts: ['864 kg', '432 kg', '648 kg', '576 kg'], ans: '864 kg', exp: 'Chiều cao = 24 × 3/4 = 18m. Diện tích = 24 × 18 = 432 m². Số rau thu hoạch = 432 × 2 = 864 (kg).' },
+            { q: 'Câu 9: Viết phân số 7/8 thành tổng của ba phân số tối giản có tử số đều bằng 1 và mẫu số khác nhau:', opts: ['1/2 + 1/4 + 1/8', '1/2 + 1/3 + 1/8', '1/4 + 1/4 + 3/8', '1/3 + 1/4 + 1/8'], ans: '1/2 + 1/4 + 1/8', exp: '7/8 = (4 + 2 + 1)/8 = 4/8 + 2/8 + 1/8 = 1/2 + 1/4 + 1/8.' },
+            { q: 'Câu 10: Tìm số tự nhiên x biết: 4/5 < x/10 < 1:', opts: ['x = 9', 'x = 8', 'x = 7', 'x = 10'], ans: 'x = 9', exp: 'Quy đồng mẫu 10: 8/10 < x/10 < 10/10 ⇒ x = 9.' }
+          ];
+        }
         const fFactor = rand(4, 9);
         questions.push({
           q: `Câu 1: Rút gọn phân số ${3 * fFactor}/${5 * fFactor} về phân số tối giản ta được:`,
@@ -1094,9 +1305,37 @@
       return questions;
     }
 
-    // --- LỚP 5 (HK1, HK2 & 6 CHUYÊN ĐỀ THI VÀO LỚP 6 CHẤT LƯỢNG CAO TỪ GOOGLE DRIVE) ---
+    // --- LỚP 5 (HK1, HK2 MỞ RỘNG ĐỀ 1->5 & 6 CHUYÊN ĐỀ THI VÀO LỚP 6 CHẤT LƯỢNG CAO) ---
     if (g === 5) {
       if (term === 'hk1') {
+        if (id === 'g5-hk1-2' || id === 'g5-hk1-4') {
+          return [
+            { q: 'Câu 1: Chữ số 6 trong số thập phân 148,369 có giá trị là:', opts: ['6/100 (0,06)', '6/10 (0,6)', '6/1000 (0,006)', '60'], ans: '6/100 (0,06)', exp: 'Chữ số 6 đứng ở hàng phần trăm nên có giá trị là 6/100 hay 0,06.' },
+            { q: 'Câu 2: Kết quả của phép nhân nhẩm 45,8 × 0,01 là:', opts: ['0,458', '4,58', '4580', '0,0458'], ans: '0,458', exp: 'Nhân với 0,01 ta dịch dấu phẩy sang bên trái 2 chữ số: 45,8 × 0,01 = 0,458.' },
+            { q: 'Câu 3: Kết quả của phép chia 18,9 : 3,5 là:', opts: ['5,4', '5,2', '5,6', '4,8'], ans: '5,4', exp: '18,9 : 3,5 = 189 : 35 = 5,4.' },
+            { q: 'Câu 4: Viết hỗn số 4 và 3/5 dưới dạng số thập phân ta được:', opts: ['4,6', '4,3', '4,35', '4,06'], ans: '4,6', exp: '3/5 = 6/10 = 0,6 ⇒ 4 và 3/5 = 4,6.' },
+            { q: 'Câu 5: Đổi đơn vị khối lượng: 6 tấn 45 kg = ... tấn?', opts: ['6,045 tấn', '6,45 tấn', '6,450 tấn', '60,45 tấn'], ans: '6,045 tấn', exp: '45 kg = 45/1000 tấn = 0,045 tấn ⇒ 6 tấn 45 kg = 6,045 tấn.' },
+            { q: 'Câu 6: Một lớp học có 20 học sinh nam và 12 học sinh nữ. Tỉ số phần trăm của số học sinh nữ và số học sinh cả lớp là:', opts: ['37,5%', '60%', '62,5%', '32%'], ans: '37,5%', exp: 'Tổng số học sinh cả lớp = 20 + 12 = 32 (bạn). Tỉ số % HS nữ = (12 : 32) × 100% = 37,5%.' },
+            { q: 'Câu 7: Một tam giác có diện tích 54 cm² và độ dài cạnh đáy là 12cm. Chiều cao tương ứng của tam giác đó là:', opts: ['9 cm', '4,5 cm', '18 cm', '6 cm'], ans: '9 cm', exp: 'Công thức tìm chiều cao tam giác: h = (S × 2) : a = (54 × 2) : 12 = 9 (cm).' },
+            { q: 'Câu 8: Một mảnh đất hình thang có trung bình cộng hai đáy là 24m và chiều cao 15m. Diện tích mảnh đất đó là:', opts: ['360 m²', '180 m²', '720 m²', '300 m²'], ans: '360 m²', exp: 'Diện tích hình thang = Trung bình cộng hai đáy × Chiều cao = 24 × 15 = 360 (m²).' },
+            { q: 'Câu 9: Tính bằng cách thuận tiện: 3,75 × 6,4 + 3,75 × 4,6 - 3,75 = ?', opts: ['37,5', '3,75', '41,25', '35'], ans: '37,5', exp: '3,75 × (6,4 + 4,6 - 1) = 3,75 × 10 = 37,5.' },
+            { q: 'Câu 10: Một người gửi tiết kiệm 20.000.000 đồng với lãi suất 0,5% một tháng. Sau 1 tháng cả tiền gửi và tiền lãi người đó có là:', opts: ['20.100.000 đồng', '21.000.000 đồng', '20.050.000 đồng', '20.500.000 đồng'], ans: '20.100.000 đồng', exp: 'Tiền lãi sau 1 tháng = 20.000.000 × 0,5% = 100.000đ. Tổng gốc và lãi = 20.100.000 đồng.' }
+          ];
+        }
+        if (id === 'g5-hk1-3' || id === 'g5-hk1-5') {
+          return [
+            { q: 'Câu 1 (Nâng cao): Tìm x, biết: x × 0,25 + x : 0,5 + x × 7,75 = 45:', opts: ['x = 4,5', 'x = 5', 'x = 0,45', 'x = 9'], ans: 'x = 4,5', exp: 'Vì x : 0,5 = x × 2 nên PT trở thành: x × (0,25 + 2 + 7,75) = 45 ⇔ x × 10 = 45 ⇒ x = 4,5.' },
+            { q: 'Câu 2: Khi dịch dấu phẩy của một số thập phân sang bên phải 1 chữ số thì số đó tăng thêm 22,95 đơn vị. Số thập phân ban đầu là:', opts: ['2,55', '2,295', '25,5', '2,35'], ans: '2,55', exp: 'Dịch dấu phẩy sang phải 1 hàng thì số đó gấp lên 10 lần (tăng thêm 9 lần). Số ban đầu = 22,95 : (10 - 1) = 2,55.' },
+            { q: 'Câu 3: Tổng của hai số thập phân là 46,8. Nếu gấp số thứ nhất lên 3 lần và gấp số thứ hai lên 5 lần thì được tổng mới là 184,4. Số thứ hai là:', opts: ['22', '24,8', '20', '26,8'], ans: '22', exp: '3 lần tổng hai số là: 46,8 × 3 = 140,4. Hai lần số thứ hai = 184,4 - 140,4 = 44 ⇒ Số thứ hai = 44 : 2 = 22.' },
+            { q: 'Câu 4: Một cửa hàng bán một chiếc nồi cơm điện được lãi 20% so với giá bán. Hỏi cửa hàng được lãi bao nhiêu phần trăm so với giá vốn?', opts: ['25%', '20%', '15%', '30%'], ans: '25%', exp: 'Coi giá bán là 100 phần, lãi 20 phần thì giá vốn là 100 - 20 = 80 phần. Tỉ lệ lãi so với giá vốn = 20 : 80 = 25%.' },
+            { q: 'Câu 5: Cho tam giác ABC có diện tích 48 cm². Nếu kéo dài đáy BC thêm một đoạn CD = 1/2 BC thì diện tích tam giác ABD mới tạo thành là:', opts: ['72 cm²', '24 cm²', '96 cm²', '64 cm²'], ans: '72 cm²', exp: 'Diện tích phần tăng thêm S_ACD = 1/2 S_ABC = 24 cm². Vậy S_ABD = 48 + 24 = 72 (cm²).' },
+            { q: 'Câu 6: Trong phép chia 37,68 : 1,5 nếu chỉ lấy thương đến 1 chữ số ở phần thập phân thì số dư của phép chia đó là bao nhiêu?', opts: ['0,03', '3', '0,3', '0,003'], ans: '0,03', exp: 'Ta có 25,1 × 1,5 = 37,65. Số dư = 37,68 - 37,65 = 0,03.' },
+            { q: 'Câu 7: Một hình thang có diện tích 140 cm², chiều cao 10cm và đáy lớn hơn đáy bé 6cm. Độ dài đáy lớn của hình thang là:', opts: ['17 cm', '11 cm', '28 cm', '18 cm'], ans: '17 cm', exp: 'Tổng hai đáy = (140 × 2) : 10 = 28cm. Đáy lớn = (28 + 6) : 2 = 17 (cm).' },
+            { q: 'Câu 8: Có bao nhiêu số thập phân có 1 chữ số ở phần thập phân mà lớn hơn 9 và nhỏ hơn 11?', opts: ['19 số', '18 số', '20 số', '10 số'], ans: '19 số', exp: 'Từ 9,1 đến 9,9 (9 số); số 10,0 (1 số); từ 10,1 đến 10,9 (9 số) ⇒ Tổng cộng 19 số.' },
+            { q: 'Câu 9: Giá hoa ngày Tết tăng 20% so với tháng 11. Sau Tết giá hoa lại giảm 20% so với ngày Tết. Hỏi giá hoa sau Tết so với tháng 11 thế nào?', opts: ['Giảm 4%', 'Không đổi', 'Tăng 4%', 'Giảm 2%'], ans: 'Giảm 4%', exp: 'Giá sau Tết = 120% × 80% = 96% giá tháng 11 ⇒ Giảm 4%.' },
+            { q: 'Câu 10: Tính nhanh: (1,1 + 1,2 + 1,3 + ... + 1,9) × (12,5 × 0,8 - 10) = ?', opts: ['0', '13,5', '15', '10'], ans: '0', exp: 'Ngoặc thứ hai: 12,5 × 0,8 - 10 = 10 - 10 = 0. Mọi biểu thức nhân với 0 đều bằng 0.' }
+          ];
+        }
         questions.push({
           q: `Câu 1: Số thập phân gồm 25 đơn vị, 4 phần mười và 8 phần nghìn được viết là:`,
           opts: ['25,408', '25,48', '25,048', '25,480'], ans: '25,408',
@@ -1153,6 +1392,38 @@
       }
 
       if (term === 'hk2') {
+        if (id === 'g5-hk2-2' || id === 'g5-hk2-4') {
+          return [
+            { q: 'Câu 1: Một bánh xe hình tròn có đường kính 0,65m. Chu vi của bánh xe đó là (lấy π = 3,14):', opts: ['2,041 m', '4,082 m', '1,326 m', '2,41 m'], ans: '2,041 m', exp: 'Chu vi C = d × 3,14 = 0,65 × 3,14 = 2,041 (m).' },
+            { q: 'Câu 2: Diện tích xung quanh của một hình hộp chữ nhật có chiều dài 6dm, chiều rộng 4dm và chiều cao 3,5dm là:', opts: ['70 dm²', '84 dm²', '118 dm²', '35 dm²'], ans: '70 dm²', exp: 'S_xq = (Dài + Rộng) × 2 × Cao = (6 + 4) × 2 × 3,5 = 70 (dm²).' },
+            { q: 'Câu 3: Một hình lập phương có diện tích xung quanh là 144 cm². Thể tích của hình lập phương đó là:', opts: ['216 cm³', '64 cm³', '125 cm³', '36 cm³'], ans: '216 cm³', exp: 'Diện tích 1 mặt = 144 : 4 = 36 cm² ⇒ Cạnh = 6cm (vì 6 × 6 = 36). Thể tích V = 6 × 6 × 6 = 216 (cm³).' },
+            { q: 'Câu 4: Đổi đơn vị đo thể tích: 4 m³ 35 dm³ = ... m³?', opts: ['4,035 m³', '4,35 m³', '4,350 m³', '40,35 m³'], ans: '4,035 m³', exp: 'Vì 1 m³ = 1000 dm³ nên 4 m³ 35 dm³ = 4,035 m³.' },
+            { q: 'Câu 5: Tính thời gian: 3 giờ 45 phút + 2 giờ 30 phút = ?', opts: ['6 giờ 15 phút', '5 giờ 15 phút', '6 giờ 25 phút', '5 giờ 75 phút'], ans: '6 giờ 15 phút', exp: '3 giờ + 2 giờ = 5 giờ; 45 phút + 30 phút = 75 phút = 1 giờ 15 phút. Tổng = 6 giờ 15 phút.' },
+            { q: 'Câu 6: Một vận động viên chạy 1 500m hết 5 phút. Vận tốc chạy của vận động viên đó tính theo m/giây là:', opts: ['5 m/giây', '300 m/giây', '6 m/giây', '4,5 m/giây'], ans: '5 m/giây', exp: 'Đổi 5 phút = 300 giây. Vận tốc v = 1 500 : 300 = 5 (m/giây).' },
+            { q: 'Câu 7: Một người đi xe đạp đi quãng đường 18 km với vận tốc 12 km/giờ. Nếu người đó xuất phát lúc 6 giờ 45 phút thì đến nơi lúc mấy giờ?', opts: ['8 giờ 15 phút', '8 giờ', '8 giờ 30 phút', '7 giờ 45 phút'], ans: '8 giờ 15 phút', exp: 'Thời gian đi = 18 : 12 = 1,5 giờ = 1 giờ 30 phút. Đến nơi lúc: 6 giờ 45 phút + 1 giờ 30 phút = 8 giờ 15 phút.' },
+            { q: 'Câu 8: Quãng đường AB dài 120 km. Một ô tô đi từ A lúc 7 giờ và đến B lúc 9 giờ 30 phút, giữa đường ô tô nghỉ 15 phút. Vận tốc của ô tô là:', opts: ['53,3 km/giờ (hoặc 48 km/giờ nếu không nghỉ)', '48 km/giờ', '50 km/giờ', '60 km/giờ'], ans: '48 km/giờ', exp: 'Nếu tính thời gian lăn bánh là 2,5 giờ (không tính nghỉ): v = 120 : 2,5 = 48 (km/giờ).' },
+            { q: 'Câu 9: Biểu đồ hình quạt tròn cho biết tỉ lệ học sinh tham gia các câu lạc bộ của khối 5 (tổng 200 học sinh): CLB Toán 35%, CLB Tiếng Anh 40%, còn lại là CLB Cờ vua. Số học sinh tham gia CLB Cờ vua là:', opts: ['50 học sinh', '25 học sinh', '70 học sinh', '80 học sinh'], ans: '50 học sinh', exp: 'Tỉ lệ HS tham gia CLB Cờ vua = 100% - (35% + 40%) = 25%. Số học sinh = 200 × 25% = 50 (học sinh).' },
+            { q: 'Câu 10: Một căn phòng hình hộp chữ nhật dài 8m, rộng 6m, cao 3,5m. Người ta quét sơn trần nhà và 4 bức tường xung quanh bên trong, biết diện tích các cửa là 12 m². Diện tích cần quét sơn là:', opts: ['134 m²', '146 m²', '98 m²', '86 m²'], ans: '134 m²', exp: 'S_xq = (8 + 6) × 2 × 3,5 = 98 m². S_trần = 8 × 6 = 48 m². Diện tích quét sơn = 98 + 48 - 12 = 134 (m²).' }
+          ].map(item => item.q.startsWith('Câu 8:') ? {
+            q: 'Câu 8: Quãng đường AB dài 108 km. Một ô tô đi từ A lúc 7 giờ và đến B lúc 9 giờ 30 phút, dọc đường ô tô nghỉ 15 phút. Vận tốc của ô tô là:',
+            opts: ['48 km/giờ', '45 km/giờ', '50 km/giờ', '54 km/giờ'], ans: '48 km/giờ',
+            exp: 'Thời gian thực đi (không kể nghỉ) = 2 giờ 30 phút - 15 phút = 2 giờ 15 phút = 2,25 giờ. Vận tốc = 108 : 2,25 = 48 (km/giờ).'
+          } : item);
+        }
+        if (id === 'g5-hk2-3' || id === 'g5-hk2-5') {
+          return [
+            { q: 'Câu 1 (Nâng cao): Nếu cạnh của một hình lập phương tăng lên gấp 2 lần thì thể tích của hình lập phương đó tăng lên gấp mấy lần?', opts: ['8 lần', '4 lần', '6 lần', '2 lần'], ans: '8 lần', exp: 'Thể tích V = a × a × a. Khi cạnh tăng 2 lần thì thể tích tăng 2 × 2 × 2 = 8 (lần).' },
+            { q: 'Câu 2: Một bể nước hình hộp chữ nhật có diện tích đáy 1,5 m² đang chứa nước. Khi thả chìm hoàn toàn một hòn đá cảnh vào bể thì mực nước trong bể dâng cao thêm 1,2 dm. Thể tích của hòn đá cảnh là:', opts: ['180 dm³', '1,8 dm³', '18 dm³', '1 800 dm³'], ans: '180 dm³', exp: 'Đổi 1,5 m² = 150 dm². Thể tích hòn đá bằng phần nước dâng lên: V = 150 × 1,2 = 180 (dm³).' },
+            { q: 'Câu 3: Lúc 7 giờ sáng, một xe máy đi từ A với vận tốc 36 km/giờ. Đến 7 giờ 30 phút, một ô tô cũng đi từ A đuổi theo xe máy với vận tốc 54 km/giờ. Hỏi ô tô đuổi kịp xe máy ở cách A bao nhiêu ki-lô-mét?', opts: ['54 km', '36 km', '72 km', '48 km'], ans: '54 km', exp: 'Trong 0,5 giờ xe máy đi trước: 36 × 0,5 = 18 km. Thời gian ô tô đuổi kịp = 18 : (54 - 36) = 1 giờ. Chỗ gặp nhau cách A: 54 × 1 = 54 (km).' },
+            { q: 'Câu 4: Một hình tròn có diện tích 28,26 cm² (lấy π = 3,14). Chu vi của hình tròn đó là:', opts: ['18,84 cm', '9,42 cm', '28,26 cm', '12,56 cm'], ans: '18,84 cm', exp: 'Ta có r × r = 28,26 : 3,14 = 9 ⇒ Bán kính r = 3cm. Chu vi C = 2 × 3 × 3,14 = 18,84 (cm).' },
+            { q: 'Câu 5: Một ка nô đi xuôi dòng từ A đến B với vận tốc 30 km/giờ hết 2,4 giờ. Khi đi ngược dòng từ B về A, vận tốc ca nô giảm đi 6 km/giờ so với lúc xuôi dòng. Thời gian ca nô đi ngược dòng từ B về A là:', opts: ['3 giờ', '2,8 giờ', '3,2 giờ', '3,5 giờ'], ans: '3 giờ', exp: 'Quãng sông AB = 30 × 2,4 = 72 km. Vận tốc ngược dòng = 30 - 6 = 24 km/giờ. Thời gian về = 72 : 24 = 3 (giờ).' },
+            { q: 'Câu 6: Cho hình vuông ABCD có hai đường chéo AC và BD cắt nhau tại O, biết AC = 8cm. Diện tích hình vuông ABCD là:', opts: ['32 cm²', '64 cm²', '16 cm²', '48 cm²'], ans: '32 cm²', exp: 'Hình vuông là hình thoi đặc biệt có 2 đường chéo bằng nhau (8cm). Diện tích = (8 × 8) : 2 = 32 (cm²).' },
+            { q: 'Câu 7: Một người đi bộ từ A đến B với vận tốc 5 km/giờ, sau đó lại đi xe đạp từ B về A với vận tốc 15 km/giờ. Vận tốc trung bình của người đó trên cả quãng đường đi và về là:', opts: ['7,5 km/giờ', '10 km/giờ', '8 km/giờ', '9 km/giờ'], ans: '7,5 km/giờ', exp: 'Giả sử quãng đường AB là 15 km: đi mất 3h, về mất 1h. Vận tốc trung bình = (15 + 15) : (3 + 1) = 30 : 4 = 7,5 (km/giờ).' },
+            { q: 'Câu 8: Một vòi nước chảy vào bể mỗi phút được 25 lít nước. Biết bể hình hộp chữ nhật dài 2m, rộng 1,5m, cao 1,2m đang cạn. Nếu mở vòi chảy liên tục thì sau mấy giờ mấy phút bể sẽ đầy (1 dm³ = 1 lít)?', opts: ['2 giờ 24 phút', '2 giờ 15 phút', '2 giờ 30 phút', '144 giờ'], ans: '2 giờ 24 phút', exp: 'Thể tích bể = 2 × 1,5 × 1,2 = 3,6 m³ = 3 600 lít. Thời gian chảy đầy = 3 600 : 25 = 144 phút = 2 giờ 24 phút.' },
+            { q: 'Câu 9: Cho dãy số: 1,2; 2,3; 3,4; 4,5; ...; 22,1. Dãy số trên có tất cả bao nhiêu số hạng?', opts: ['20 số hạng', '21 số hạng', '19 số hạng', '22 số hạng'], ans: '20 số hạng', exp: 'Khoảng cách giữa hai số liên tiếp là 1,1. Số số hạng = (22,1 - 1,2) : 1,1 + 1 = 20,9 : 1,1 + 1 = 20 (số hạng).' },
+            { q: 'Câu 10: Cho tam giác ABC có diện tích 150 cm². Trên BC lấy điểm M sao cho BM = 2/3 BC, trên AM lấy trung điểm I. Diện tích tam giác ABI là:', opts: ['50 cm²', '75 cm²', '100 cm²', '60 cm²'], ans: '50 cm²', exp: 'S_ABM = (2/3) S_ABC = 100 cm². Vì I là trung điểm của AM nên S_ABI = (1/2) S_ABM = 50 (cm²).' }
+          ];
+        }
         questions.push({
           q: `Câu 1: Chu vi của hình tròn có bán kính r = 5cm (lấy π = 3,14) là:`,
           opts: ['31,4 cm', '78,5 cm', '15,7 cm', '62,8 cm'], ans: '31,4 cm',
@@ -1396,6 +1667,7 @@
       ];
     }
 
+    // --- TIẾP TỤC TỪ KHỐI LỚP 8, LỚP 9 & GIAO DIỆN PHÒNG THI (PHẦN 2) ---
     if (g === 8) {
       if (id === 'g8-hk2-tonthattung' || id === 'g8-hk2-phutho') {
         return [
@@ -1744,7 +2016,7 @@
                       : (best !== undefined ? (isEn ? '🔄 Retake Exam' : '🔄 Làm lại đề này') : (isEn ? '▶️ Start Exam' : '▶️ Bắt đầu làm bài'))}
                   </button>
                   ${ex.pdfUrl ? `
-                    <a href="${ex.pdfUrl}" target="_blank" rel="noopener noreferrer" class="exam-btn-pdf" title="Xem đề gốc">
+                    <a href="${ex.pdfUrl}" target="_blank" rel="noopener noreferrer" class="exam-btn-pdf" title="Xem đề PDF gốc">
                       📄 PDF
                     </a>` : ''}
                 </div>
