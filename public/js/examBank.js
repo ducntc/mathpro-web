@@ -305,7 +305,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
               <div>
                 <span class="exam-term-pill ${curEmbed.term}" style="margin-right:8px;">
-                  ${curEmbed.term === 'hk1' ? (isEn ? 'Semester 1' : 'Đề Học kì 1') : (isEn ? 'Semester 2' : 'Đề Học kì 2')}
+                  ${curEmbed.term === 'hk1' ? (isEn ? 'Semester 1' : 'Đề Học kì 1') : curEmbed.term === 'hk2' ? (isEn ? 'Semester 2' : 'Đề Học kì 2') : (isEn ? 'Final' : 'Cuối cấp')}
                 </span>
                 <strong style="font-size:16.5px; color:#0f172a;">📑 ${curEmbed.title}</strong>
               </div>
@@ -318,7 +318,7 @@
               <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
                 ${embedPdfs.map((p, idx) => `
                   <button type="button" class="exam-embed-tab" data-eidx="${idx}" style="padding:7px 13px; border-radius:10px; border:1.5px solid ${idx === curEmbedIdx ? '#0284c7' : '#cbd5e1'}; background:${idx === curEmbedIdx ? '#0284c7' : '#fff'}; color:${idx === curEmbedIdx ? '#fff' : '#334155'}; font-weight:700; font-size:13px; cursor:pointer; transition:0.15s;">
-                    🏫 ${p.badge}
+                    📘 ${p.badge}
                   </button>
                 `).join('')}
               </div>
@@ -326,32 +326,36 @@
 
             <div style="display:flex; flex-direction:column; align-items:center;">
               <iframe
+                class="${curEmbed.embedType === 'scribd' ? 'scribd_iframe_embed' : ''}"
+                title="${curEmbed.slugTitle || curEmbed.title}"
                 src="${curEmbed.embedUrl}"
-                width="610"
-                height="515"
+                width="${curEmbed.embedType === 'scribd' ? '100%' : '610'}"
+                height="${curEmbed.embedType === 'scribd' ? '600' : '515'}"
                 frameborder="0"
                 marginwidth="0"
                 marginheight="0"
-                scrolling="no"
-                style="border: 1px solid #CCC; border-width:1px; margin-bottom:5px; max-width:100%; border-radius:12px; background:#fff;"
+                scrolling="${curEmbed.embedType === 'scribd' ? 'yes' : 'no'}"
+                style="border: 1px solid #CCC; border-width:1px; margin-bottom:6px; max-width:720px; width:100%; border-radius:12px; background:#fff;"
                 allowfullscreen>
               </iframe>
               <div style="margin-bottom:5px; font-size:13.5px; color:#334155;">
                 <strong>
-                  <a href="${curEmbed.url}" title="${curEmbed.slugTitle || curEmbed.title}" target="_blank" rel="noopener noreferrer" style="color:#0284c7; text-decoration:none;">
+                  <a href="${curEmbed.url}" title="${curEmbed.slugTitle || curEmbed.title}" target="_blank" rel="noopener noreferrer" style="color:#0284c7; text-decoration:underline;">
                     ${curEmbed.slugTitle || curEmbed.title}
                   </a>
                 </strong>
-                from
-                <strong>
-                  <a href="${curEmbed.authorUrl || 'https://www.slideshare.net/VietTriEdu'}" target="_blank" rel="noopener noreferrer" style="color:#059669; text-decoration:none;">
-                    ${curEmbed.authorName || 'Trung Tâm Gia Sư Việt Trí'}
-                  </a>
-                </strong>
+                ${curEmbed.authorName ? `
+                  by / from
+                  <strong>
+                    <a href="${curEmbed.authorUrl || curEmbed.url}" target="_blank" rel="noopener noreferrer" style="color:#059669; text-decoration:underline;">
+                      ${curEmbed.authorName}
+                    </a>
+                  </strong>
+                ` : ''}
               </div>
             </div>
           </div>
-        ` : '';
+          ` : '';
 
         const pdfSectionHtml = visiblePdfs.length ? `
           ${embedViewerHtml}

@@ -1,115 +1,176 @@
-
 // public/js/exams/grade1.js
 window.registerGradeExamBank(1, {
   pdfResources: [
-    { term: 'hk1', title: 'Bộ 15 Đề kiểm tra Học kì 1 Toán Lớp 1 (Tuyển chọn)', source: 'Scribd PDF', badge: '15 Đề HK1', url: 'https://www.scribd.com/document/850610373/1-15-%C4%90%E1%BB%80-KI%E1%BB%82M-TRA-HK1-L%E1%BB%9AP-1' },
-    { term: 'hk1', title: '25 Đề thi Học kì 1 Toán Lớp 1 Kết nối tri thức (Có đáp án)', source: 'VietJack', badge: '25 Đề KNTT', url: 'https://vietjack.com/de-kiem-tra-lop-1/de-thi-hoc-ki-1-toan-lop-1-co-dap-an-ket-noi-tri-thuc.jsp' },
-    { term: 'hk2', title: 'Đề thi Học kì 2 Môn Toán Lớp 1 - Đề số 1 (Sách Kết nối)', source: 'Scribd PDF', badge: 'Đề chuẩn HK2', url: 'https://www.scribd.com/document/648563060/de-thi-hoc-ki-2-mon-toan-lop-1-de-so-1-sach-ket-noi' },
-    { term: 'hk2', title: '15 Đề thi Toán Lớp 1 Học kì 2 sách Kết Nối Tri Thức', source: 'Gia Sư Sư Phạm', badge: '15 Đề HK2', url: 'https://giasusupham.com.vn/tai-lieu/15-de-thi-toan-lop-1-hoc-ky-2-sach-ket-noi-tri-thuc' }
+    {
+      term: 'hk1',
+      title: 'Bộ đề ôn tập & kiểm tra Toán Lớp 1 (Ly Li - Scribd Embed)',
+      source: 'Scribd Embed',
+      badge: 'Bộ Đề Toán 1 (Scribd)',
+      embedType: 'scribd',
+      url: 'https://www.scribd.com/document/531654378/Bo-de-toan-lop-1#from_embed',
+      embedUrl: 'https://www.scribd.com/embeds/531654378/content?start_page=1&view_mode=scroll&access_key=key-aAkuKEAY36brPGjmPzSc',
+      authorName: 'Ly Li',
+      authorUrl: 'https://www.scribd.com/user/402368366/Ly-Li#from_embed',
+      slugTitle: 'Bo-de-toan-lop-1'
+    },
+    {
+      term: 'hk1',
+      title: 'Bộ 15 Đề kiểm tra Học kì 1 Toán Lớp 1 (Tuyển chọn)',
+      source: 'Scribd PDF',
+      badge: '15 Đề HK1',
+      url: 'https://www.scribd.com/document/850610373/1-15-%C4%90%E1%BB%80-KI%E1%BB%82M-TRA-HK1-L%E1%BB%9AP-1'
+    },
+    {
+      term: 'hk1',
+      title: '25 Đề thi Học kì 1 Toán Lớp 1 Kết nối tri thức (Có đáp án)',
+      source: 'VietJack',
+      badge: '25 Đề KNTT',
+      url: 'https://vietjack.com/de-kiem-tra-lop-1/de-thi-hoc-ki-1-toan-lop-1-co-dap-an-ket-noi-tri-thuc.jsp'
+    },
+    {
+      term: 'hk2',
+      title: 'Bộ 10 Đề thi Toán Lớp 1 Học kì 2 sách Cánh Diều (Có đáp án - Trần Hân)',
+      source: 'Scribd Embed',
+      badge: '10 Đề Cánh Diều HK2',
+      embedType: 'scribd',
+      url: 'https://www.scribd.com/document/729782301/bo-10-de-thi-toan-lop-1-hoc-ki-2-sach-canh-dieu-co-dap-an-D5XFTksN3YCVp4-020212#from_embed',
+      embedUrl: 'https://www.scribd.com/embeds/729782301/content?start_page=1&view_mode=scroll&access_key=key-eIzJ222Gz8rxVby7pN1k',
+      authorName: 'Trần Hân',
+      authorUrl: 'https://www.scribd.com/user/554006440/Tr%E1%BA%A7n-Han#from_embed',
+      slugTitle: 'bo_10_de_thi_toan_lop_1_hoc_ki_2_sach_canh_dieu_co_dap_an'
+    },
+    {
+      term: 'hk2',
+      title: 'Tuyển tập Đề thi Học kì 2 môn Toán - Tiếng Việt Lớp 1 (Bồi dưỡng Toán tiểu học)',
+      source: 'SlideShare Embed',
+      badge: 'Tuyển tập HK2 Lớp 1',
+      embedType: 'slideshare',
+      url: 'https://www.slideshare.net/slideshow/tuyn-tp-thi-hc-k-2-mn-ton-ting-vit-lp-1/73643724',
+      embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/p95w1ge3DNw25M',
+      authorName: 'Bồi dưỡng Toán tiểu học',
+      authorUrl: 'https://www.slideshare.net/boiduongtoantieuhoc',
+      slugTitle: 'tuyn-tp-thi-hc-k-2-mn-ton-ting-vit-lp-1'
+    },
+    {
+      term: 'hk2',
+      title: 'Đề thi Học kì 2 Môn Toán Lớp 1 - Đề số 1 (Sách Kết nối)',
+      source: 'Scribd PDF',
+      badge: 'Đề chuẩn HK2',
+      url: 'https://www.scribd.com/document/648563060/de-thi-hoc-ki-2-mon-toan-lop-1-de-so-1-sach-ket-noi'
+    },
+    {
+      term: 'hk2',
+      title: '15 Đề thi Toán Lớp 1 Học kì 2 sách Kết Nối Tri Thức',
+      source: 'Gia Sư Sư Phạm',
+      badge: '15 Đề HK2',
+      url: 'https://giasusupham.com.vn/tai-lieu/15-de-thi-toan-lop-1-hoc-ky-2-sach-ket-noi-tri-thuc'
+    }
   ],
 
   catalog: [
+    // HỌC KÌ 1 (5 ĐỀ)
     {
       id: 'g1-hk1-1', term: 'hk1', order: 1, freeGuest: true, freeTrial: true,
       title: 'Đề thi Học kì 1 Toán Lớp 1 - Đề số 1 (Kết nối tri thức)',
       titleEn: 'Grade 1 Semester 1 Exam - Test #1',
       durationMin: 20, questionCount: 10,
-      pdfUrl: 'https://www.scribd.com/document/850610373/1-15-%C4%90%E1%BB%80-KI%E1%BB%82M-TRA-HK1-L%E1%BB%9AP-1',
-      topics: 'Đếm đến 10, cộng trừ phạm vi 10, so sánh số, nhận biết hình phẳng cơ bản'
+      pdfUrl: 'https://www.scribd.com/document/531654378/Bo-de-toan-lop-1#from_embed',
+      topics: 'Đếm đến 10, cộng trừ trong phạm vi 10, so sánh số, nhận biết hình phẳng (vuông, tròn, tam giác)'
     },
     {
       id: 'g1-hk1-2', term: 'hk1', order: 2, freeGuest: false, freeTrial: true,
       title: 'Đề thi Học kì 1 Toán Lớp 1 - Đề số 2 (Cánh Diều)',
       titleEn: 'Grade 1 Semester 1 Exam - Test #2',
       durationMin: 20, questionCount: 10,
-      pdfUrl: 'https://vietjack.com/de-kiem-tra-lop-1/de-thi-hoc-ki-1-toan-lop-1-co-dap-an-ket-noi-tri-thuc.jsp',
-      topics: 'Tách gộp số phạm vi 10, điền dấu >, <, = và nhận diện khối lập phương - khối hộp chữ nhật'
+      pdfUrl: 'https://www.scribd.com/document/850610373/1-15-%C4%90%E1%BB%80-KI%E1%BB%82M-TRA-HK1-L%E1%BB%9AP-1',
+      topics: 'Phép cộng trừ phạm vi 10, điền dấu >, <, =, số liền trước - liền sau và khối lập phương, khối hộp chữ nhật'
     },
     {
-      id: 'g1-hk1-3', term: 'hk1', order: 3, freeGuest: false, freeTrial: false,
+      id: 'g1-hk1-3', term: 'hk1', order: 3, freeGuest: false, freeTrial: true,
       title: 'Đề thi Học kì 1 Toán Lớp 1 - Đề số 3 (Chân trời sáng tạo)',
       titleEn: 'Grade 1 Semester 1 Exam - Test #3',
       durationMin: 20, questionCount: 10,
-      pdfUrl: 'https://www.scribd.com/document/850610373/1-15-%C4%90%E1%BB%80-KI%E1%BB%82M-TRA-HK1-L%E1%BB%9AP-1',
-      topics: 'Phép tính liên tiếp 3 số, bài toán thêm - bớt bằng hình ảnh, sắp xếp thứ tự số'
+      pdfUrl: 'https://vietjack.com/de-kiem-tra-lop-1/de-thi-hoc-ki-1-toan-lop-1-co-dap-an-ket-noi-tri-thuc.jsp',
+      topics: 'Tách - gộp số trong phạm vi 10, dãy phép tính 2 bước, bài toán có lời văn thêm/bớt và quy luật hình'
     },
     {
       id: 'g1-hk1-4', term: 'hk1', order: 4, freeGuest: false, freeTrial: false,
-      title: 'Đề thi Học kì 1 Toán Lớp 1 - Đề số 4 (Đề phát triển tư duy)',
-      titleEn: 'Grade 1 Semester 1 Exam - Test #4 (Thinking Math)',
+      title: 'Đề thi Học kì 1 Toán Lớp 1 - Đề số 4 (Đề Ôn luyện Tổng hợp)',
+      titleEn: 'Grade 1 Semester 1 Exam - Test #4 (Comprehensive)',
       durationMin: 25, questionCount: 10,
-      pdfUrl: 'https://vietjack.com/de-kiem-tra-lop-1/de-thi-hoc-ki-1-toan-lop-1-co-dap-an-ket-noi-tri-thuc.jsp',
-      topics: 'Quy luật dãy số cách đều, tìm thành phần chưa biết trong phép cộng trừ, đếm hình'
+      pdfUrl: 'https://www.scribd.com/document/531654378/Bo-de-toan-lop-1#from_embed',
+      topics: 'Tìm thành phần chưa biết trong phép cộng trừ phạm vi 10, sắp xếp dãy số và đếm hình trực quan'
     },
     {
       id: 'g1-hk1-5', term: 'hk1', order: 5, freeGuest: false, freeTrial: false,
-      title: 'Đề thi Học kì 1 Toán Lớp 1 - Đề số 5 (Đề phân loại Điểm 10)',
-      titleEn: 'Grade 1 Semester 1 Exam - Test #5 (Honors)',
+      title: 'Đề thi Học kì 1 Toán Lớp 1 - Đề số 5 (Đề Phân loại Khá - Giỏi)',
+      titleEn: 'Grade 1 Semester 1 Exam - Test #5 (Advanced)',
       durationMin: 25, questionCount: 10,
       pdfUrl: 'https://www.scribd.com/document/850610373/1-15-%C4%90%E1%BB%80-KI%E1%BB%82M-TRA-HK1-L%E1%BB%9AP-1',
-      topics: 'Cân bằng hai vế phép tính, toán đố thực tế có lời văn & tư duy ghép hình'
+      topics: 'Các bài toán tư duy điền số cân bằng hai vế, đếm hình ghép và toán đố suy luận lấy điểm 10'
     },
+
+    // HỌC KÌ 2 (5 ĐỀ)
     {
       id: 'g1-hk2-1', term: 'hk2', order: 1, freeGuest: true, freeTrial: true,
       title: 'Đề thi Học kì 2 Toán Lớp 1 - Đề số 1 (Kết nối tri thức)',
       titleEn: 'Grade 1 Semester 2 Exam - Test #1',
       durationMin: 20, questionCount: 10,
       pdfUrl: 'https://www.scribd.com/document/648563060/de-thi-hoc-ki-2-mon-toan-lop-1-de-so-1-sach-ket-noi',
-      topics: 'Các số đến 100, chục và đơn vị, cộng trừ không nhớ phạm vi 100, đo độ dài cm, xem giờ đúng'
+      topics: 'Chục và đơn vị, các số đến 100, cộng trừ không nhớ phạm vi 100, đo độ dài cm & xem giờ đúng'
     },
     {
       id: 'g1-hk2-2', term: 'hk2', order: 2, freeGuest: false, freeTrial: true,
-      title: 'Đề thi Học kì 2 Toán Lớp 1 - Đề số 2 (Cánh Diều)',
-      titleEn: 'Grade 1 Semester 2 Exam - Test #2',
+      title: 'Đề thi Học kì 2 Toán Lớp 1 - Đề số 2 (Bộ 10 Đề Cánh Diều - Trần Hân)',
+      titleEn: 'Grade 1 Semester 2 Exam - Test #2 (Canh Dieu)',
       durationMin: 20, questionCount: 10,
-      pdfUrl: 'https://giasusupham.com.vn/tai-lieu/15-de-thi-toan-lop-1-hoc-ky-2-sach-ket-noi-tri-thuc',
-      topics: 'Phép tính số tròn chục, cộng trừ số có 2 chữ số với số có 1 chữ số, các ngày trong tuần'
+      pdfUrl: 'https://www.scribd.com/document/729782301/bo-10-de-thi-toan-lop-1-hoc-ki-2-sach-canh-dieu-co-dap-an-D5XFTksN3YCVp4-020212#from_embed',
+      topics: 'So sánh các số có hai chữ số, cộng trừ số tròn chục, các ngày trong tuần lễ & bài toán có lời văn'
     },
     {
-      id: 'g1-hk2-3', term: 'hk2', order: 3, freeGuest: false, freeTrial: false,
-      title: 'Đề thi Học kì 2 Toán Lớp 1 - Đề số 3 (Chân trời sáng tạo)',
+      id: 'g1-hk2-3', term: 'hk2', order: 3, freeGuest: false, freeTrial: true,
+      title: 'Đề thi Học kì 2 Toán Lớp 1 - Đề số 3 (Tuyển tập Bồi dưỡng Toán Tiểu học)',
       titleEn: 'Grade 1 Semester 2 Exam - Test #3',
-      durationMin: 25, questionCount: 10,
-      pdfUrl: 'https://www.scribd.com/document/648563060/de-thi-hoc-ki-2-mon-toan-lop-1-de-so-1-sach-ket-noi',
-      topics: 'So sánh số có 2 chữ số, toán có lời văn phạm vi 100, ước lượng và đo độ dài đoạn thẳng'
+      durationMin: 20, questionCount: 10,
+      pdfUrl: 'https://www.slideshare.net/slideshow/tuyn-tp-thi-hc-k-2-mn-ton-ting-vit-lp-1/73643724',
+      topics: 'Cộng trừ số có hai chữ số với số có một/hai chữ số (không nhớ), độ dài đoạn thẳng cm & xem lịch'
     },
     {
       id: 'g1-hk2-4', term: 'hk2', order: 4, freeGuest: false, freeTrial: false,
-      title: 'Đề thi Học kì 2 Toán Lớp 1 - Đề số 4 (Tổng hợp cuối năm)',
+      title: 'Đề thi Học kì 2 Toán Lớp 1 - Đề số 4 (Đề Tổng hợp Cuối năm)',
       titleEn: 'Grade 1 Semester 2 Exam - Test #4 (Final Review)',
       durationMin: 25, questionCount: 10,
       pdfUrl: 'https://giasusupham.com.vn/tai-lieu/15-de-thi-toan-lop-1-hoc-ky-2-sach-ket-noi-tri-thuc',
-      topics: 'Lập số có 2 chữ số, tìm số liền trước/liền sau, giải toán có lời văn & lịch tuần lễ'
+      topics: 'Ôn tập toàn diện số học trong phạm vi 100, dãy phép tính cộng trừ kết hợp và hình học phẳng'
     },
     {
       id: 'g1-hk2-5', term: 'hk2', order: 5, freeGuest: false, freeTrial: false,
-      title: 'Đề thi Học kì 2 Toán Lớp 1 - Đề số 5 (Đề nâng cao Điểm 10)',
-      titleEn: 'Grade 1 Semester 2 Exam - Test #5 (Advanced)',
+      title: 'Đề thi Học kì 2 Toán Lớp 1 - Đề số 5 (Đề Nâng cao Điểm 10)',
+      titleEn: 'Grade 1 Semester 2 Exam - Test #5 (Honors)',
       durationMin: 25, questionCount: 10,
-      pdfUrl: 'https://www.scribd.com/document/648563060/de-thi-hoc-ki-2-mon-toan-lop-1-de-so-1-sach-ket-noi',
-      topics: 'Cấu tạo số nâng cao, tìm số theo điều kiện, bài toán tuổi và đếm hình tam giác/vuông'
+      pdfUrl: 'https://www.slideshare.net/slideshow/tuyn-tp-thi-hc-k-2-mn-ton-ting-vit-lp-1/73643724',
+      topics: 'Bài toán lập số có hai chữ số, tìm số theo điều kiện chục - đơn vị và toán tư duy cuối năm Lớp 1'
     }
   ],
 
-  generateQuestions(examObj, { rand, shuffle, makeNumOpts }) {
-    const id = examObj.id || '';
+  generateQuestions(examObj, utils) {
+    const { rand, shuffle, makeNumOpts } = utils;
     const term = examObj.term;
+    const order = examObj.order || 1;
 
     if (term === 'hk1') {
-      if (id === 'g1-hk1-4' || id === 'g1-hk1-5') {
-        const a1 = rand(3, 5), b1 = rand(2, 4);
-        const s1 = a1 + b1;
+      if (order === 4 || order === 5) {
         return [
-          { q: `Câu 1: Điền số thích hợp vào chỗ chấm để hai vế bằng nhau: ${a1} + ${b1} = ${s1 + 2} - [ ? ]`, opts: ['2', '1', '3', '4'], ans: '2', exp: `Vế trái = ${a1} + ${b1} = ${s1}. Để vế phải cũng bằng ${s1} thì ${s1 + 2} - 2 = ${s1}.` },
-          { q: `Câu 2: Cho dãy số theo quy luật: 1, 3, 5, 7, ... Số tiếp theo điền vào dấu ba chấm là:`, opts: ['9', '8', '10', '6'], ans: '9', exp: `Đây là dãy các số lẻ tăng thêm 2 đơn vị: 7 + 2 = 9.` },
-          { q: `Câu 3: Có bao nhiêu số tự nhiên lớn hơn 4 và nhỏ hơn 9?`, opts: ['4 số', '3 số', '5 số', '6 số'], ans: '4 số', exp: `Các số lớn hơn 4 và nhỏ hơn 9 là: 5, 6, 7, 8 (có 4 số).` },
-          { q: `Câu 4: An có 5 viên bi, Bình có nhiều hơn An 3 viên bi. Hỏi Bình có mấy viên bi?`, opts: ['8 viên bi', '2 viên bi', '7 viên bi', '9 viên bi'], ans: '8 viên bi', exp: `Số bi của Bình là: 5 + 3 = 8 (viên bi).` },
-          { q: `Câu 5: Tìm số ở ô trống biết: 10 - [ ? ] + 2 = 6`, opts: ['6', '4', '5', '8'], ans: '6', exp: `Ta có 10 - [ ? ] = 6 - 2 = 4 ⇒ Số cần điền là 10 - 4 = 6.` },
-          { q: `Câu 6: Mẹ mua 9 cái bánh, hai chị em đã ăn hết 4 cái bánh. Trên đĩa còn lại mấy cái bánh?`, opts: ['5 cái bánh', '6 cái bánh', '4 cái bánh', '3 cái bánh'], ans: '5 cái bánh', exp: `Số bánh còn lại là: 9 - 4 = 5 (cái bánh).` },
-          { q: `Câu 7: Ghép hai hình vuông bằng nhau cạnh nhau ta được một hình gì?`, opts: ['Hình chữ nhật', 'Hình tròn', 'Hình tam giác', 'Khối cầu'], ans: 'Hình chữ nhật', exp: `Ghép 2 hình vuông bằng nhau sát cạnh nhau sẽ tạo thành một hình chữ nhật.` },
-          { q: `Câu 8: Số lớn nhất có một chữ số trừ đi số bé nhất có một chữ số (khác 0) bằng bao nhiêu?`, opts: ['8', '9', '7', '10'], ans: '8', exp: `Số lớn nhất có 1 chữ số là 9, số bé nhất khác 0 là 1. Ta có 9 - 1 = 8.` },
-          { q: `Câu 9: Trên sân có 3 con gà trống và 6 con gà mái. Hỏi trên sân có tất cả bao nhiêu con gà?`, opts: ['9 con gà', '8 con gà', '7 con gà', '10 con gà'], ans: '9 con gà', exp: `Tổng số gà trên sân là: 3 + 6 = 9 (con gà).` },
-          { q: `Câu 10: Một hình vuông khi kẻ thêm 1 đường chéo nối 2 đỉnh đối diện thì tạo thành mấy hình tam giác?`, opts: ['2 hình tam giác', '3 hình tam giác', '4 hình tam giác', '1 hình tam giác'], ans: '2 hình tam giác', exp: `Một đường chéo chia hình vuông thành 2 hình tam giác bằng nhau.` }
+          { q: 'Câu 1: Số nào điền vào chỗ chấm để hai vế bằng nhau: 4 + 5 = 10 - [ ? ]', opts: ['1', '2', '3', '0'], ans: '1', exp: 'Vì 4 + 5 = 9, mà 10 - 1 = 9 nên số cần điền là 1.' },
+          { q: 'Câu 2: Trong các số 0, 4, 7, 10, hiệu của số lớn nhất và số bé nhất là:', opts: ['10', '6', '7', '3'], ans: '10', exp: 'Số lớn nhất là 10, số bé nhất là 0. Hiệu là 10 - 0 = 10.' },
+          { q: 'Câu 3: Tính giá trị dãy phép tính: 10 - 4 + 3 - 2 = ?', opts: ['7', '6', '8', '5'], ans: '7', exp: '10 - 4 = 6; 6 + 3 = 9; 9 - 2 = 7.' },
+          { q: 'Câu 4: An có 5 viên bi, Bình có nhiều hơn An 3 viên bi. Hỏi Bình có mấy viên bi?', opts: ['8 viên bi', '2 viên bi', '7 viên bi', '9 viên bi'], ans: '8 viên bi', exp: 'Số viên bi của Bình là: 5 + 3 = 8 (viên bi).' },
+          { q: 'Câu 5: Số vừa lớn hơn 6 vừa bé hơn 9 mà là số chẵn là số nào?', opts: ['8', '7', '6', '10'], ans: '8', exp: 'Các số lớn hơn 6 và bé hơn 9 là 7 và 8. Trong đó số chẵn là 8.' },
+          { q: 'Câu 6: Một khối lập phương (như con xúc xắc) có tất cả bao nhiêu mặt phẳng?', opts: ['6 mặt', '4 mặt', '8 mặt', '5 mặt'], ans: '6 mặt', exp: 'Khối lập phương có 6 mặt đều là các hình vuông.' },
+          { q: 'Câu 7: Điền số tiếp theo vào dãy quy luật: 1, 3, 5, 7, [ ? ]', opts: ['9', '8', '10', '6'], ans: '9', exp: 'Dãy các số lẻ tăng thêm 2 đơn vị: 7 + 2 = 9.' },
+          { q: 'Câu 8: Mẹ mua 9 cái bánh, hai anh em ăn hết 4 cái bánh. Hỏi còn lại mấy cái bánh?', opts: ['5 cái bánh', '6 cái bánh', '4 cái bánh', '3 cái bánh'], ans: '5 cái bánh', exp: 'Số bánh còn lại: 9 - 4 = 5 (cái bánh).' },
+          { q: 'Câu 9: Có bao nhiêu số tự nhiên từ 0 đến 9?', opts: ['10 số', '9 số', '8 số', '11 số'], ans: '10 số', exp: 'Từ 0 đến 9 có tất cả 10 số.' },
+          { q: 'Câu 10: Ghép 2 hình tam giác vuông giống hệt nhau sát cạnh nhau có thể tạo thành hình gì?', opts: ['Hình vuông hoặc hình tam giác lớn', 'Hình tròn', 'Khối cầu', 'Không ghép được'], ans: 'Hình vuông hoặc hình tam giác lớn', exp: 'Ghép 2 hình tam giác vuông cân bằng nhau theo cạnh dài nhất sẽ tạo thành hình vuông (hoặc ghép cạnh góc vuông tạo thành tam giác lớn).' }
         ];
       }
 
@@ -122,6 +183,7 @@ window.registerGradeExamBank(1, {
       const apples = rand(4, 6), more = rand(2, 4);
       const birds = rand(7, 10), fly = rand(2, 5);
       const n9 = rand(5, 8);
+
       return [
         { q: `Câu 1: Kết quả của phép tính ${a1} + ${b1} là bao nhiêu?`, opts: makeNumOpts(a1 + b1, 1), ans: `${a1 + b1}`, exp: `Ta đếm thêm ${b1} bắt đầu từ ${a1}: ${a1} + ${b1} = ${a1 + b1}.` },
         { q: `Câu 2: Kết quả của phép trừ ${a2} - ${b2} là:`, opts: makeNumOpts(a2 - b2, 1), ans: `${a2 - b2}`, exp: `Có ${a2} bớt đi ${b2} còn lại ${a2 - b2}.` },
@@ -136,31 +198,29 @@ window.registerGradeExamBank(1, {
       ];
     }
 
-    // HK2 Lớp 1
-    if (id === 'g1-hk2-4' || id === 'g1-hk2-5') {
+    // HK2 LỚP 1
+    if (order === 4 || order === 5) {
       return [
-        { q: 'Câu 1: Từ ba chữ số 2, 5, 8 có thể lập được bao nhiêu số có hai chữ số KHÁC NHAU?', opts: ['6 số', '4 số', '9 số', '8 số'], ans: '6 số', exp: 'Các số lập được là: 25, 28, 52, 58, 82, 85 (tất cả 6 số).' },
-        { q: 'Câu 2: Số có hai chữ số giống nhau mà tổng hai chữ số bằng 8 là số nào?', opts: ['44', '88', '26', '62'], ans: '44', exp: 'Vì 4 + 4 = 8 và hai chữ số giống nhau nên số đó là 44.' },
-        { q: 'Câu 3: Hôm nay là Thứ Tư ngày 12 tháng 5. Hỏi Thứ Năm tuần liền sau là ngày mấy tháng 5?', opts: ['Ngày 20', 'Ngày 19', 'Ngày 13', 'Ngày 18'], ans: 'Ngày 20', exp: 'Thứ Tư tuần sau là ngày 12 + 7 = 19. Vậy Thứ Năm tuần sau là ngày 20.' },
-        { q: 'Câu 4: Tìm một số biết rằng lấy số đó cộng với 23 rồi trừ đi 11 thì được kết quả là 47:', opts: ['35', '59', '25', '45'], ans: '35', exp: 'Trước khi trừ 11 là 47 + 11 = 58. Số ban đầu là 58 - 23 = 35.' },
-        { q: 'Câu 5: Năm nay anh 10 tuổi, em 6 tuổi. Hỏi 3 năm nữa anh hơn em mấy tuổi?', opts: ['4 tuổi', '7 tuổi', '3 tuổi', '5 tuổi'], ans: '4 tuổi', exp: 'Hiệu số tuổi của hai anh em không đổi theo thời gian: 10 - 6 = 4 (tuổi).' },
-        { q: 'Câu 6: Băng giấy xanh dài 35cm, băng giấy đỏ dài hơn băng giấy xanh 14cm. Độ dài băng giấy đỏ là:', opts: ['49cm', '21cm', '45cm', '59cm'], ans: '49cm', exp: 'Độ dài băng giấy đỏ là: 35 + 14 = 49 (cm).' },
-        { q: 'Câu 7: Số bé nhất có hai chữ số cộng với số lớn nhất có một chữ số bằng bao nhiêu?', opts: ['19', '18', '20', '99'], ans: '19', exp: 'Số bé nhất có 2 chữ số là 10, số lớn nhất có 1 chữ số là 9. Tổng = 10 + 9 = 19.' },
-        { q: 'Câu 8: Lúc 9 giờ đúng, kim ngắn và kim dài trên mặt đồng hồ chỉ như thế nào?', opts: ['Kim ngắn chỉ số 9, kim dài chỉ số 12', 'Kim ngắn chỉ số 12, kim dài chỉ số 9', 'Hai kim cùng chỉ số 9', 'Kim ngắn chỉ số 9, kim dài chỉ số 6'], ans: 'Kim ngắn chỉ số 9, kim dài chỉ số 12', exp: '9 giờ đúng thì kim giờ (ngắn) chỉ số 9, kim phút (dài) chỉ số 12.' },
-        { q: 'Câu 9: Tổ 1 trồng được 24 cây hoa, Tổ 2 trồng được 35 cây hoa. Cả hai tổ trồng được tất cả bao nhiêu cây hoa?', opts: ['59 cây hoa', '49 cây hoa', '58 cây hoa', '11 cây hoa'], ans: '59 cây hoa', exp: 'Tổng số cây hoa là: 24 + 35 = 59 (cây hoa).' },
-        { q: 'Câu 10: Điền dấu thích hợp vào chỗ chấm: (42 + 16) ... (89 - 31)', opts: ['=', '>', '<', 'Không so sánh được'], ans: '=', exp: 'Vì 42 + 16 = 58 và 89 - 31 = 58 nên hai vế bằng nhau (=).' }
+        { q: 'Câu 1: Số có hai chữ số mà chữ số hàng chục là 7 và chữ số hàng đơn vị bằng chữ số hàng chục là:', opts: ['77', '70', '71', '17'], ans: '77', exp: 'Hàng chục là 7, hàng đơn vị cũng là 7 nên số đó là 77.' },
+        { q: 'Câu 2: Hiệu của số lớn nhất có hai chữ số (99) và số lớn nhất có một chữ số (9) là:', opts: ['90', '89', '99', '80'], ans: '90', exp: '99 - 9 = 90.' },
+        { q: 'Câu 3: Tìm số điền vào ô trống: [ ? ] - 24 = 51', opts: ['75', '27', '74', '65'], ans: '75', exp: 'Ta lấy 51 + 24 = 75.' },
+        { q: 'Câu 4: Hôm nay là Thứ Năm ngày 12 tháng 5. Hỏi ngày mai là Thứ mấy, ngày bao nhiêu?', opts: ['Thứ Sáu ngày 13 tháng 5', 'Thứ Tư ngày 11 tháng 5', 'Thứ Bảy ngày 14 tháng 5', 'Thứ Sáu ngày 12 tháng 5'], ans: 'Thứ Sáu ngày 13 tháng 5', exp: 'Sau Thứ Năm ngày 12 là Thứ Sáu ngày 13.' },
+        { q: 'Câu 5: Đoạn thẳng AB dài 15cm, đoạn thẳng BC dài 12cm. Tổng độ dài hai đoạn thẳng đó là:', opts: ['27 cm', '3 cm', '25 cm', '28 cm'], ans: '27 cm', exp: '15cm + 12cm = 27cm.' },
+        { q: 'Câu 6: Lớp 1A có 35 bạn, trong đó có 15 bạn nữ. Hỏi lớp 1A có bao nhiêu bạn nam?', opts: ['20 bạn nam', '50 bạn nam', '15 bạn nam', '25 bạn nam'], ans: '20 bạn nam', exp: 'Số bạn nam = 35 - 15 = 20 (bạn).' },
+        { q: 'Câu 7: Từ ba chữ số 2, 0, 5 có thể lập được bao nhiêu số có hai chữ số khác nhau?', opts: ['4 số (20, 25, 50, 52)', '6 số', '3 số', '5 số'], ans: '4 số (20, 25, 50, 52)', exp: 'Chữ số hàng chục khác 0 nên có 4 số: 20, 25, 50, 52.' },
+        { q: 'Câu 8: Tính: 86 - 36 + 25 = ?', opts: ['75', '65', '50', '85'], ans: '75', exp: '86 - 36 = 50; 50 + 25 = 75.' },
+        { q: 'Câu 9: Số tròn chục liền sau của 60 là số nào?', opts: ['70', '61', '50', '80'], ans: '70', exp: 'Các số tròn chục: 50, 60, 70, 80. Số tròn chục liền sau 60 là 70.' },
+        { q: 'Câu 10: Bố đi công tác 1 tuần lễ và 2 ngày. Hỏi bố đi công tác tất cả bao nhiêu ngày?', opts: ['9 ngày', '7 ngày', '8 ngày', '12 ngày'], ans: '9 ngày', exp: '1 tuần lễ = 7 ngày. Vậy 7 + 2 = 9 (ngày).' }
       ];
     }
 
-    const t1 = rand(2, 8), o1 = rand(1, 9);
-    const num1 = t1 * 10 + o1;
+    const t1 = rand(2, 8), o1 = rand(1, 9), num1 = t1 * 10 + o1;
     const a2 = rand(2, 5) * 10 + rand(1, 4), b2 = rand(1, 3) * 10 + rand(1, 4);
     const a3 = rand(6, 9) * 10 + rand(5, 8), b3 = rand(2, 4) * 10 + rand(1, 4);
     const cm1 = rand(10, 25), cm2 = rand(10, 20);
     const hr = rand(1, 11);
     const n6 = rand(30, 89);
-    const total7 = 48, sold7 = 23;
-    const a10 = 30, b10 = 40, c10 = 20;
+
     return [
       { q: `Câu 1: Số gồm ${t1} chục và ${o1} đơn vị được viết là:`, opts: shuffle([`${num1}`, `${o1 * 10 + t1}`, `${t1}0${o1}`, `${num1 + 10}`]), ans: `${num1}`, exp: `${t1} chục là ${t1 * 10}, thêm ${o1} đơn vị là ${num1}.` },
       { q: `Câu 2: Kết quả của phép cộng ${a2} + ${b2} là:`, opts: makeNumOpts(a2 + b2, 10), ans: `${a2 + b2}`, exp: `Cộng hàng đơn vị và hàng chục tương ứng: ${a2} + ${b2} = ${a2 + b2}.` },
@@ -168,10 +228,10 @@ window.registerGradeExamBank(1, {
       { q: `Câu 4: Tính: ${cm1}cm + ${cm2}cm = ?`, opts: makeNumOpts(cm1 + cm2, 5, 'cm'), ans: `${cm1 + cm2}cm`, exp: `Ta lấy ${cm1} + ${cm2} = ${cm1 + cm2} và giữ nguyên đơn vị cm.` },
       { q: `Câu 5: Khi kim dài chỉ đúng số 12, kim ngắn chỉ đúng số ${hr} thì đồng hồ chỉ mấy giờ?`, opts: [`${hr} giờ`, `${hr + 1} giờ`, `12 giờ`, `${hr} giờ rưỡi`], ans: `${hr} giờ`, exp: `Kim dài chỉ số 12, kim ngắn chỉ số ${hr} là ${hr} giờ đúng.` },
       { q: `Câu 6: Số liền trước của số ${n6} là:`, opts: makeNumOpts(n6 - 1, 1), ans: `${n6 - 1}`, exp: `Số liền trước của ${n6} là ${n6} - 1 = ${n6 - 1}.` },
-      { q: `Câu 7: Nhà Lan có ${total7} quả trứng, mẹ đã đem bán ${sold7} quả. Hỏi nhà Lan còn lại bao nhiêu quả trứng?`, opts: makeNumOpts(total7 - sold7, 2, ' quả'), ans: `${total7 - sold7} quả`, exp: `Số trứng còn lại là: ${total7} - ${sold7} = ${total7 - sold7} (quả).` },
+      { q: `Câu 7: Nhà Lan có 48 quả trứng, mẹ đã đem bán 23 quả. Hỏi nhà Lan còn lại bao nhiêu quả trứng?`, opts: makeNumOpts(25, 2, ' quả'), ans: `25 quả`, exp: `Số trứng còn lại là: 48 - 23 = 25 (quả).` },
       { q: `Câu 8: Một tuần lễ có tất cả bao nhiêu ngày?`, opts: ['7 ngày', '5 ngày', '6 ngày', '10 ngày'], ans: '7 ngày', exp: `Một tuần lễ có 7 ngày (từ Thứ Hai đến Chủ Nhật).` },
       { q: `Câu 9: Số tròn chục lớn nhất có hai chữ số là số nào?`, opts: ['90', '99', '80', '100'], ans: '90', exp: `Các số tròn chục có 2 chữ số là 10, 20, ..., 90. Số lớn nhất là 90.` },
-      { q: `Câu 10: Tính nhẩm: ${a10} + ${b10} - ${c10} = ?`, opts: makeNumOpts(a10 + b10 - c10, 10), ans: `${a10 + b10 - c10}`, exp: `${a10} + ${b10} = 70; 70 - ${c10} = 50.` }
+      { q: `Câu 10: Tính nhẩm: 30 + 40 - 20 = ?`, opts: ['50', '60', '40', '70'], ans: '50', exp: `30 + 40 = 70; 70 - 20 = 50.` }
     ];
   }
 });

@@ -1,59 +1,104 @@
 // public/js/exams/grade3.js
 window.registerGradeExamBank(3, {
   pdfResources: [
-    { term: 'hk1', title: 'Đề thi Toán Lớp 3 Học kì 1 (Tổng hợp chuẩn kiến thức)', source: 'Scribd PDF', badge: 'Đề HK1', url: 'https://www.scribd.com/document/725812072/%C4%90%E1%BB%81-thi-Toan-l%E1%BB%9Bp-3-h%E1%BB%8Dc-ki-1' },
-    { term: 'hk1', title: '20 Đề thi Học kì 1 Toán Lớp 3 Kết nối tri thức (Có đáp án)', source: 'Scribd PDF', badge: '20 Đề KNTT', url: 'https://www.scribd.com/document/920090848/20-%C4%90%E1%BB%81-thi-H%E1%BB%8Dc-ki-1-Toan-l%E1%BB%9Bp-3-K%E1%BA%BFt-n%E1%BB%91i-tri-th%E1%BB%A9c-n%C4%83m-2025-co-%C4%91ap-an' },
-    { term: 'hk2', title: 'Bộ Đề thi Học kì 2 Lớp 3 Môn Toán', source: 'Scribd PDF', badge: 'Đề HK2', url: 'https://www.scribd.com/document/513739588/%C4%90%E1%BB%81-Thi-H%E1%BB%8Dc-Ki-2-L%E1%BB%9Bp-3-Mon-Toan' }
+    {
+      term: 'hk1',
+      title: 'Bộ đề ôn tập cuối Học kì 1 - Toán Lớp 3 (Bồi Dưỡng HSG Toán Lớp 3)',
+      source: 'SlideShare Embed',
+      badge: 'Bộ Đề Ôn HK1 Lớp 3',
+      embedType: 'slideshare',
+      url: 'https://www.slideshare.net/slideshow/b-n-tp-cui-hc-k-1-ton-lp-3/55839542',
+      embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/15gMQTtgNcID9e',
+      authorName: 'Bồi Dưỡng HSG Toán Lớp 3',
+      authorUrl: 'https://www.slideshare.net/boiduonghsgtoan3',
+      slugTitle: 'b-n-tp-cui-hc-k-1-ton-lp-3'
+    },
+    {
+      term: 'hk1',
+      title: 'Tuyển tập 21 Đề thi cuối Học kì 1 Môn Toán Lớp 3 (Bồi Dưỡng HSG)',
+      source: 'SlideShare Embed',
+      badge: '21 Đề Cuối HK1',
+      embedType: 'slideshare',
+      url: 'https://www.slideshare.net/slideshow/tuyn-tp-21-thi-cui-hc-k-i-mn-ton-lp-3/55129575',
+      embedUrl: 'https://www.slideshare.net/slideshow/embed_code/key/27HmnMUnDtPJ0I',
+      authorName: 'Bồi Dưỡng HSG Toán Lớp 3',
+      authorUrl: 'https://www.slideshare.net/boiduonghsgtoan3',
+      slugTitle: 'tuyn-tp-21-thi-cui-hc-k-i-mn-ton-lp-3'
+    },
+    {
+      term: 'hk1',
+      title: 'Đề thi Toán Lớp 3 Học kì 1 (Tổng hợp chuẩn kiến thức)',
+      source: 'Scribd PDF',
+      badge: 'Đề HK1',
+      url: 'https://www.scribd.com/document/725812072/%C4%90%E1%BB%81-thi-Toan-l%E1%BB%9Bp-3-h%E1%BB%8Dc-ki-1'
+    },
+    {
+      term: 'hk1',
+      title: '20 Đề thi Học kì 1 Toán Lớp 3 Kết nối tri thức (Có đáp án)',
+      source: 'Scribd PDF',
+      badge: '20 Đề KNTT',
+      url: 'https://www.scribd.com/document/920090848/20-%C4%90%E1%BB%81-thi-H%E1%BB%8Dc-ki-1-Toan-l%E1%BB%9Bp-3-K%E1%BA%BFt-n%E1%BB%91i-tri-th%E1%BB%A9c-n%C4%83m-2025-co-%C4%91ap-an'
+    },
+    {
+      term: 'hk2',
+      title: 'Bộ Đề thi Học kì 2 Lớp 3 Môn Toán',
+      source: 'Scribd PDF',
+      badge: 'Đề HK2',
+      url: 'https://www.scribd.com/document/513739588/%C4%90%E1%BB%81-Thi-H%E1%BB%8Dc-Ki-2-L%E1%BB%9Bp-3-Mon-Toan'
+    }
   ],
 
   catalog: [
+    // HỌC KÌ 1 (5 ĐỀ)
     {
       id: 'g3-hk1-1', term: 'hk1', order: 1, freeGuest: true, freeTrial: true,
       title: 'Đề thi Học kì 1 Toán Lớp 3 - Đề số 1 (Kết nối tri thức)',
       titleEn: 'Grade 3 Semester 1 Exam - Test #1',
       durationMin: 25, questionCount: 10,
-      pdfUrl: 'https://www.scribd.com/document/920090848/20-%C4%90%E1%BB%81-thi-H%E1%BB%8Dc-ki-1-Toan-l%E1%BB%9Bp-3-K%E1%BA%BFt-n%E1%BB%91i-tri-th%E1%BB%A9c-n%C4%83m-2025-co-%C4%91ap-an',
-      topics: 'Bảng nhân chia 3–9, gấp một số lên nhiều lần, giảm đi một số lần, chu vi hình chữ nhật & hình vuông'
+      pdfUrl: 'https://www.slideshare.net/slideshow/b-n-tp-cui-hc-k-1-ton-lp-3/55839542',
+      topics: 'Bảng nhân chia 3–9, gấp một số lên nhiều lần, giảm một số đi nhiều lần, chu vi hình chữ nhật & hình vuông'
     },
     {
       id: 'g3-hk1-2', term: 'hk1', order: 2, freeGuest: false, freeTrial: true,
-      title: 'Đề thi Học kì 1 Toán Lớp 3 - Đề số 2 (Cánh Diều)',
+      title: 'Đề thi Học kì 1 Toán Lớp 3 - Đề số 2 (Tuyển tập 21 Đề Cuối HK1)',
       titleEn: 'Grade 3 Semester 1 Exam - Test #2',
       durationMin: 25, questionCount: 10,
-      pdfUrl: 'https://www.scribd.com/document/725812072/%C4%90%E1%BB%81-thi-Toan-l%E1%BB%9Bp-3-h%E1%BB%8Dc-ki-1',
-      topics: 'Một phần mấy của một số (1/2 đến 1/9), phép chia có dư, tính giá trị biểu thức có dấu ngoặc'
+      pdfUrl: 'https://www.slideshare.net/slideshow/tuyn-tp-21-thi-cui-hc-k-i-mn-ton-lp-3/55129575',
+      topics: 'Tính giá trị biểu thức, phép chia có dư, một phần mấy của một số, đổi đơn vị đo khối lượng gam & ml'
     },
     {
-      id: 'g3-hk1-3', term: 'hk1', order: 3, freeGuest: false, freeTrial: false,
+      id: 'g3-hk1-3', term: 'hk1', order: 3, freeGuest: false, freeTrial: true,
       title: 'Đề thi Học kì 1 Toán Lớp 3 - Đề số 3 (Chân trời sáng tạo)',
       titleEn: 'Grade 3 Semester 1 Exam - Test #3',
       durationMin: 25, questionCount: 10,
       pdfUrl: 'https://www.scribd.com/document/920090848/20-%C4%90%E1%BB%81-thi-H%E1%BB%8Dc-ki-1-Toan-l%E1%BB%9Bp-3-K%E1%BA%BFt-n%E1%BB%91i-tri-th%E1%BB%A9c-n%C4%83m-2025-co-%C4%91ap-an',
-      topics: 'Nhân chia số có 2, 3 chữ số với số có 1 chữ số, đổi đơn vị mm - g - ml, góc vuông & góc không vuông'
+      topics: 'Nhân chia số có 2–3 chữ số với số có 1 chữ số, bài toán giải bằng hai bước tính, góc vuông & góc không vuông'
     },
     {
       id: 'g3-hk1-4', term: 'hk1', order: 4, freeGuest: false, freeTrial: false,
-      title: 'Đề thi Học kì 1 Toán Lớp 3 - Đề số 4 (Bài toán giải bằng 2 bước tính)',
-      titleEn: 'Grade 3 Semester 1 Exam - Test #4 (Two-Step Word Problems)',
+      title: 'Đề thi Học kì 1 Toán Lớp 3 - Đề số 4 (Đề Ôn luyện Tổng hợp)',
+      titleEn: 'Grade 3 Semester 1 Exam - Test #4 (Comprehensive)',
       durationMin: 30, questionCount: 10,
-      pdfUrl: 'https://www.scribd.com/document/725812072/%C4%90%E1%BB%81-thi-Toan-l%E1%BB%9Bp-3-h%E1%BB%8Dc-ki-1',
-      topics: 'Giải bài toán bằng 2 phép tính, tìm số bị chia trong phép chia có dư, hình tròn tâm O - bán kính - đường kính'
+      pdfUrl: 'https://www.slideshare.net/slideshow/b-n-tp-cui-hc-k-1-ton-lp-3/55839542',
+      topics: 'Biểu thức có dấu ngoặc, tìm thành phần chưa biết trong phép nhân chia, chu vi hình tứ giác và toán có lời văn'
     },
     {
       id: 'g3-hk1-5', term: 'hk1', order: 5, freeGuest: false, freeTrial: false,
-      title: 'Đề thi Học kì 1 Toán Lớp 3 - Đề số 5 (Đề phân loại Điểm 10)',
-      titleEn: 'Grade 3 Semester 1 Exam - Test #5 (Honors)',
+      title: 'Đề thi Học kì 1 Toán Lớp 3 - Đề số 5 (Đề Phân loại Khá - Giỏi)',
+      titleEn: 'Grade 3 Semester 1 Exam - Test #5 (Advanced)',
       durationMin: 30, questionCount: 10,
-      pdfUrl: 'https://www.scribd.com/document/920090848/20-%C4%90%E1%BB%81-thi-H%E1%BB%8Dc-ki-1-Toan-l%E1%BB%9Bp-3-K%E1%BA%BFt-n%E1%BB%91i-tri-th%E1%BB%A9c-n%C4%83m-2025-co-%C4%91ap-an',
-      topics: 'Tính nhanh biểu thức, bài toán trồng cây, ghép hình chữ nhật & tìm số dư lớn nhất'
+      pdfUrl: 'https://www.slideshare.net/slideshow/tuyn-tp-21-thi-cui-hc-k-i-mn-ton-lp-3/55129575',
+      topics: 'Bài toán phép chia có số dư lớn nhất, trồng cây trên đường thẳng và ghép hình chữ nhật lấy điểm 10'
     },
+
+    // HỌC KÌ 2 (5 ĐỀ)
     {
       id: 'g3-hk2-1', term: 'hk2', order: 1, freeGuest: true, freeTrial: true,
       title: 'Đề thi Học kì 2 Toán Lớp 3 - Đề số 1 (Kết nối tri thức)',
       titleEn: 'Grade 3 Semester 2 Exam - Test #1',
       durationMin: 25, questionCount: 10,
       pdfUrl: 'https://www.scribd.com/document/513739588/%C4%90%E1%BB%81-Thi-H%E1%BB%8Dc-Ki-2-L%E1%BB%9Bp-3-Mon-Toan',
-      topics: 'Các số đến 100.000, diện tích hình chữ nhật & hình vuông, bài toán liên quan đến rút về đơn vị'
+      topics: 'Các số đến 100.000, diện tích hình chữ nhật & hình vuông, bài toán rút về đơn vị'
     },
     {
       id: 'g3-hk2-2', term: 'hk2', order: 2, freeGuest: false, freeTrial: true,
@@ -61,51 +106,52 @@ window.registerGradeExamBank(3, {
       titleEn: 'Grade 3 Semester 2 Exam - Test #2',
       durationMin: 25, questionCount: 10,
       pdfUrl: 'https://www.scribd.com/document/513739588/%C4%90%E1%BB%81-Thi-H%E1%BB%8Dc-Ki-2-L%E1%BB%9Bp-3-Mon-Toan',
-      topics: 'Nhân chia số có 4, 5 chữ số với số có 1 chữ số, chữ số La Mã, làm tròn số đến hàng nghìn/chục nghìn'
+      topics: 'Nhân chia số có 4–5 chữ số với số có 1 chữ số, chữ số La Mã, làm tròn số đến hàng nghìn / chục nghìn'
     },
     {
-      id: 'g3-hk2-3', term: 'hk2', order: 3, freeGuest: false, freeTrial: false,
+      id: 'g3-hk2-3', term: 'hk2', order: 3, freeGuest: false, freeTrial: true,
       title: 'Đề thi Học kì 2 Toán Lớp 3 - Đề số 3 (Chân trời sáng tạo)',
       titleEn: 'Grade 3 Semester 2 Exam - Test #3',
-      durationMin: 30, questionCount: 10,
+      durationMin: 25, questionCount: 10,
       pdfUrl: 'https://www.scribd.com/document/513739588/%C4%90%E1%BB%81-Thi-H%E1%BB%8Dc-Ki-2-L%E1%BB%9Bp-3-Mon-Toan',
-      topics: 'Tiền Việt Nam, xem lịch tháng - năm, thống kê số liệu bảng và khả năng xảy ra của sự kiện'
+      topics: 'Tâm, bán kính, đường kính hình tròn, tiền Việt Nam, thu thập thống kê số liệu và giải toán thực tế'
     },
     {
       id: 'g3-hk2-4', term: 'hk2', order: 4, freeGuest: false, freeTrial: false,
-      title: 'Đề thi Học kì 2 Toán Lớp 3 - Đề số 4 (Đề tổng hợp cuối năm)',
+      title: 'Đề thi Học kì 2 Toán Lớp 3 - Đề số 4 (Đề Tổng hợp Cuối năm)',
       titleEn: 'Grade 3 Semester 2 Exam - Test #4 (Final Review)',
       durationMin: 30, questionCount: 10,
       pdfUrl: 'https://www.scribd.com/document/513739588/%C4%90%E1%BB%81-Thi-H%E1%BB%8Dc-Ki-2-L%E1%BB%9Bp-3-Mon-Toan',
-      topics: 'Bài toán chu vi & diện tích kết hợp, rút về đơn vị dạng 2, tìm thành phần chưa biết trong biểu thức'
+      topics: 'Ôn tập tổng hợp 4 phép tính trong phạm vi 100.000, bài toán liên quan đến chu vi & diện tích'
     },
     {
       id: 'g3-hk2-5', term: 'hk2', order: 5, freeGuest: false, freeTrial: false,
-      title: 'Đề thi Học kì 2 Toán Lớp 3 - Đề số 5 (Đề nâng cao Điểm 10)',
+      title: 'Đề thi Học kì 2 Toán Lớp 3 - Đề số 5 (Đề Nâng cao Điểm 10)',
       titleEn: 'Grade 3 Semester 2 Exam - Test #5 (Honors)',
       durationMin: 30, questionCount: 10,
       pdfUrl: 'https://www.scribd.com/document/513739588/%C4%90%E1%BB%81-Thi-H%E1%BB%8Dc-Ki-2-L%E1%BB%9Bp-3-Mon-Toan',
-      topics: 'Bồi dưỡng học sinh giỏi Lớp 3: cắt ghép hình vuông - hình chữ nhật, tính nhanh dãy số và suy luận logic'
+      topics: 'Câu hỏi phân loại học sinh giỏi cuối năm học Toán Lớp 3: tính nhanh, dãy số và cắt ghép hình vuông'
     }
   ],
 
-  generateQuestions(examObj, { rand, makeNumOpts }) {
-    const id = examObj.id || '';
+  generateQuestions(examObj, utils) {
+    const { rand, makeNumOpts } = utils;
     const term = examObj.term;
+    const order = examObj.order || 1;
 
     if (term === 'hk1') {
-      if (id === 'g3-hk1-4' || id === 'g3-hk1-5') {
+      if (order === 4 || order === 5) {
         return [
-          { q: 'Câu 1: Trong một phép chia có số chia là 8, thương là 15 và số dư là số dư lớn nhất có thể có. Số bị chia của phép chia đó là:', opts: ['127', '120', '128', '121'], ans: '127', exp: 'Số chia là 8 nên số dư lớn nhất là 7. Số bị chia = 15 × 8 + 7 = 127.' },
-          { q: 'Câu 2: Tính giá trị của biểu thức: 180 - (45 + 35) : 8:', opts: ['170', '10', '160', '172'], ans: '170', exp: 'Thực hiện trong ngoặc trước: 45 + 35 = 80; sau đó chia: 80 : 8 = 10; cuối cùng: 180 - 10 = 170.' },
-          { q: 'Câu 3: Bao gạo thứ nhất nặng 36 kg, bao gạo thứ hai nặng bằng 1/4 bao gạo thứ nhất. Hỏi cả hai bao gạo nặng bao nhiêu ki-lô-gam?', opts: ['45 kg', '9 kg', '27 kg', '40 kg'], ans: '45 kg', exp: 'Bao thứ hai nặng: 36 : 4 = 9 (kg). Cả hai bao nặng: 36 + 9 = 45 (kg).' },
-          { q: 'Câu 4: Tính nhanh: 24 × 6 + 24 × 3 + 24 = ?', opts: ['240', '216', '200', '264'], ans: '240', exp: '24 × 6 + 24 × 3 + 24 × 1 = 24 × (6 + 3 + 1) = 24 × 10 = 240.' },
-          { q: 'Câu 5: Một mảnh vườn hình chữ nhật có chiều rộng 8m, chiều dài gấp 3 lần chiều rộng. Chu vi mảnh vườn đó là:', opts: ['64 m', '32 m', '48 m', '192 m'], ans: '64 m', exp: 'Chiều dài = 8 × 3 = 24m. Chu vi = (24 + 8) × 2 = 64 (m).' },
-          { q: 'Câu 6: Người ta trồng cây dọc theo một đoạn đường thẳng dài 40m, cứ cách 5m trồng 1 cây và cả hai đầu đường đều có cây. Hỏi trồng được tất cả bao nhiêu cây?', opts: ['9 cây', '8 cây', '7 cây', '10 cây'], ans: '9 cây', exp: 'Số khoảng cách 5m là: 40 : 5 = 8. Do trồng cả 2 đầu đường nên số cây = 8 + 1 = 9 (cây).' },
-          { q: 'Câu 7: Một bình chứa 1 lít nước. Rót nước từ bình ra đầy 3 cốc, mỗi cốc 250 ml. Hỏi trong bình còn lại bao nhiêu mi-li-lít nước?', opts: ['250 ml', '750 ml', '350 ml', '200 ml'], ans: '250 ml', exp: 'Đổi 1 lít = 1000 ml. Lượng nước rót ra 3 cốc = 250 × 3 = 750 ml. Còn lại = 1000 - 750 = 250 (ml).' },
-          { q: 'Câu 8: Tìm x, biết: x : 7 = 14 (dư 5):', opts: ['x = 103', 'x = 98', 'x = 93', 'x = 105'], ans: 'x = 103', exp: 'x = Thương × Số chia + Số dư = 14 × 7 + 5 = 98 + 5 = 103.' },
-          { q: 'Câu 9: Ghép hai hình vuông có cạnh 6cm sát cạnh nhau tạo thành một hình chữ nhật. Chu vi của hình chữ nhật mới tạo thành là:', opts: ['36 cm', '48 cm', '24 cm', '30 cm'], ans: '36 cm', exp: 'Hình chữ nhật mới có chiều dài = 6 + 6 = 12cm, chiều rộng = 6cm. Chu vi = (12 + 6) × 2 = 36 (cm).' },
-          { q: 'Câu 10: Hiện nay con 7 tuổi, tuổi mẹ gấp 5 lần tuổi con. Hỏi trước đây 3 năm mẹ bao nhiêu tuổi?', opts: ['32 tuổi', '35 tuổi', '28 tuổi', '30 tuổi'], ans: '32 tuổi', exp: 'Tuổi mẹ hiện nay = 7 × 5 = 35 tuổi. Trước đây 3 năm mẹ có số tuổi là: 35 - 3 = 32 (tuổi).' }
+          { q: 'Câu 1: Trong một phép chia cho 8, số dư lớn nhất có thể là bao nhiêu?', opts: ['7', '8', '9', '6'], ans: '7', exp: 'Số dư luôn nhỏ hơn số chia. Số chia là 8 nên số dư lớn nhất là 8 - 1 = 7.' },
+          { q: 'Câu 2: Một số chia cho 7 được thương là 12 và số dư là số dư lớn nhất có thể. Số bị chia đó là:', opts: ['90', '84', '91', '89'], ans: '90', exp: 'Số dư lớn nhất khi chia cho 7 là 6. Số bị chia = 12 × 7 + 6 = 90.' },
+          { q: 'Câu 3: Giá trị của biểu thức (145 - 89) : 8 + 125 là:', opts: ['132', '130', '142', '128'], ans: '132', exp: '145 - 89 = 56; 56 : 8 = 7; 7 + 125 = 132.' },
+          { q: 'Câu 4: Một hình chữ nhật có chiều rộng 8cm, chiều dài gấp 3 lần chiều rộng. Chu vi hình chữ nhật đó là:', opts: ['64 cm', '48 cm', '32 cm', '56 cm'], ans: '64 cm', exp: 'Chiều dài = 8 × 3 = 24cm. Chu vi = (24 + 8) × 2 = 64 (cm).' },
+          { q: 'Câu 5: Bao gạo nặng 45 kg, bao ngô nhẹ hơn bao gạo 9 kg. Hỏi cả hai bao nặng bao nhiêu ki-lô-gam?', opts: ['81 kg', '36 kg', '54 kg', '90 kg'], ans: '81 kg', exp: 'Bao ngô nặng: 45 - 9 = 36 kg. Cả hai bao nặng: 45 + 36 = 81 (kg).' },
+          { q: 'Câu 6: Tìm x biết: x : 6 = 108 - 89', opts: ['x = 114', 'x = 19', 'x = 104', 'x = 124'], ans: 'x = 114', exp: 'x : 6 = 19 ⇒ x = 19 × 6 = 114.' },
+          { q: 'Câu 7: Đổi đơn vị: 3 m 5 cm = ... cm?', opts: ['305 cm', '35 cm', '350 cm', '3005 cm'], ans: '305 cm', exp: '3 m = 300 cm ⇒ 300 + 5 = 305 cm.' },
+          { q: 'Câu 8: Có 68 lít mật ong rót vào các can, mỗi can chứa tối đa 5 lít. Hỏi cần ít nhất bao nhiêu can để chứa hết số mật ong đó?', opts: ['14 can', '13 can', '15 can', '12 can'], ans: '14 can', exp: 'Ta có 68 : 5 = 13 (dư 3 lít). Cần thêm 1 can để đựng 3 lít còn dư ⇒ Cần ít nhất 13 + 1 = 14 (can).' },
+          { q: 'Câu 9: Ghép hai hình vuông có cạnh 6cm sát cạnh nhau tạo thành một hình chữ nhật. Chu vi của hình chữ nhật mới là:', opts: ['36 cm', '48 cm', '24 cm', '30 cm'], ans: '36 cm', exp: 'Hình chữ nhật mới có chiều dài = 6 + 6 = 12cm, chiều rộng = 6cm. Chu vi = (12 + 6) × 2 = 36 (cm).' },
+          { q: 'Câu 10: Tính nhanh: 24 × 5 + 24 × 4 + 24 = ?', opts: ['240', '216', '200', '264'], ans: '240', exp: '24 × (5 + 4 + 1) = 24 × 10 = 240.' }
         ];
       }
 
@@ -115,9 +161,9 @@ window.registerGradeExamBank(3, {
       const a4 = rand(20, 50), b4 = rand(6, 9), c4 = rand(4, 8);
       const w5 = rand(6, 12), l5 = rand(14, 24);
       const side6 = rand(7, 15);
-      const div7 = rand(5, 8), quo7 = rand(6, 9), rem7 = rand(1, div7 - 1);
-      const total7 = div7 * quo7 + rem7;
+      const div7 = rand(5, 8), quo7 = rand(6, 9), rem7 = rand(1, div7 - 1), total7 = div7 * quo7 + rem7;
       const n8 = rand(3, 7) * 6;
+
       return [
         { q: `Câu 1: Kết quả của phép nhân ${a1} × ${b1} là:`, opts: makeNumOpts(a1 * b1, 3), ans: `${a1 * b1}`, exp: `Theo bảng nhân ${a1}: ${a1} × ${b1} = ${a1 * b1}.` },
         { q: `Câu 2: Gấp số ${num2} lên ${k2} lần ta được số nào?`, opts: makeNumOpts(num2 * k2, 4), ans: `${num2 * k2}`, exp: `Muốn gấp một số lên nhiều lần, ta lấy số đó nhân với số lần: ${num2} × ${k2} = ${num2 * k2}.` },
@@ -132,20 +178,20 @@ window.registerGradeExamBank(3, {
       ];
     }
 
-    // HK2 Lớp 3
-    if (id === 'g3-hk2-4' || id === 'g3-hk2-5') {
+    // HK2 LỚP 3
+    if (order === 4 || order === 5) {
       return [
-        { q: 'Câu 1 (Rút về đơn vị dạng 2): Có 45 lít mật ong rót đều vào 9 can. Hỏi nếu có 75 lít mật ong thì rót được vào bao nhiêu can như thế?', opts: ['15 can', '12 can', '14 can', '16 can'], ans: '15 can', exp: 'Mỗi can chứa: 45 : 9 = 5 (lít). Số can cần để chứa 75 lít là: 75 : 5 = 15 (can).' },
-        { q: 'Câu 2: Một hình chữ nhật có chiều rộng 7cm và chu vi bằng chu vi của một hình vuông cạnh 10cm. Diện tích của hình chữ nhật đó là:', opts: ['91 cm²', '70 cm²', '84 cm²', '98 cm²'], ans: '91 cm²', exp: 'Chu vi hình vuông (cũng là chu vi HCN) = 10 × 4 = 40cm. Nửa chu vi HCN = 40 : 2 = 20cm. Chiều dài HCN = 20 - 7 = 13cm. Diện tích = 13 × 7 = 91 (cm²).' },
-        { q: 'Câu 3: Tìm x, biết: (x - 1240) × 4 = 8400:', opts: ['x = 3340', 'x = 2100', 'x = 860', 'x = 3240'], ans: 'x = 3340', exp: 'x - 1240 = 8400 : 4 = 2100 ⇒ x = 2100 + 1240 = 3340.' },
-        { q: 'Câu 4: Mẹ đưa cho Lan tờ giấy bạc 50.000 đồng và 20.000 đồng để mua 3 quyển vở, mỗi quyển giá 15.000 đồng. Cô bán hàng phải trả lại Lan bao nhiêu tiền?', opts: ['25.000 đồng', '15.000 đồng', '35.000 đồng', '20.000 đồng'], ans: '25.000 đồng', exp: 'Tổng tiền Lan đưa = 50.000 + 20.000 = 70.000đ. Tiền mua 3 quyển vở = 15.000 × 3 = 45.000đ. Tiền thừa = 70.000 - 45.000 = 25.000đ.' },
-        { q: 'Câu 5: Các số La Mã IX, XIV, XIX, XXI tương ứng với dãy số nào?', opts: ['9, 14, 19, 21', '11, 14, 19, 21', '9, 16, 19, 21', '9, 14, 21, 19'], ans: '9, 14, 19, 21', exp: 'IX = 9; XIV = 14; XIX = 19; XXI = 21.' },
-        { q: 'Câu 6: Một năm nhuận có 366 ngày thì tháng 2 của năm đó có bao nhiêu ngày?', opts: ['29 ngày', '28 ngày', '30 ngày', '31 ngày'], ans: '29 ngày', exp: 'Năm thường tháng 2 có 28 ngày, năm nhuận tháng 2 có 29 ngày.' },
-        { q: 'Câu 7: Làm tròn số 84 650 đến hàng chục nghìn ta được số nào?', opts: ['80 000', '85 000', '90 000', '84 000'], ans: '80 000', exp: 'Chữ số hàng nghìn là 4 (< 5) nên làm tròn xuống hàng chục nghìn được 80 000.' },
-        { q: 'Câu 8: Một tờ bìa hình vuông có cạnh 9cm. Người ta cắt đi ở một góc một hình vuông nhỏ cạnh 3cm. Diện tích phần bìa còn lại là:', opts: ['72 cm²', '81 cm²', '63 cm²', '54 cm²'], ans: '72 cm²', exp: 'S_ban_đầu = 9 × 9 = 81 cm². S_cắt_đi = 3 × 3 = 9 cm². Diện tích còn lại = 81 - 9 = 72 (cm²).' },
-        { q: 'Câu 9: Trong hộp chỉ có 5 quả bóng xanh và 3 quả bóng vàng. Không nhìn vào hộp, lấy ra 1 quả bóng. Sự kiện nào sau đây KHÔNG THỂ xảy ra?', opts: ['Lấy được quả bóng màu đỏ', 'Lấy được quả bóng màu xanh', 'Lấy được quả bóng màu vàng', 'Lấy được quả bóng có màu'], ans: 'Lấy được quả bóng màu đỏ', exp: 'Vì trong hộp chỉ có bóng xanh và vàng nên không thể lấy được bóng đỏ.' },
-        { q: 'Câu 10: Tìm số tự nhiên lớn nhất có 5 chữ số khác nhau mà tổng các chữ số bằng 15:', opts: ['94200 (chữ số 0 trùng - sai) ⇒ 95100 (sai) ⇒ 9420... Xét 5 chữ số khác nhau: 93210', '95100', '84210', '74310'], ans: '93210', exp: 'Để số lớn nhất có 5 chữ số khác nhau, chọn các chữ số hàng cao lớn nhất có thể và hàng cuối nhỏ nhất (0, 1, 2...): 9 + 3 + 2 + 1 + 0 = 15 ⇒ Số đó là 93210.' }
-      ].map(item => item.q.startsWith('Câu 10:') ? { ...item, opts: ['93 210', '84 210', '74 310', '94 100'], ans: '93 210' } : item);
+        { q: 'Câu 1: Một hình chữ nhật có chu vi là 48cm, chiều rộng là 8cm. Diện tích của hình chữ nhật đó là:', opts: ['128 cm²', '96 cm²', '144 cm²', '64 cm²'], ans: '128 cm²', exp: 'Nửa chu vi = 48 : 2 = 24cm. Chiều dài = 24 - 8 = 16cm. Diện tích = 16 × 8 = 128 (cm²).' },
+        { q: 'Câu 2: Mua 5 quyển vở cùng loại hết 45.000 đồng. Hỏi mua 8 quyển vở như thế hết bao nhiêu tiền?', opts: ['72.000 đồng', '64.000 đồng', '80.000 đồng', '90.000 đồng'], ans: '72.000 đồng', exp: 'Giá 1 quyển vở: 45.000 : 5 = 9.000đ. Giá 8 quyển vở: 9.000 × 8 = 72.000 (đồng).' },
+        { q: 'Câu 3: Tìm x biết: x × 4 = 84 620 - 20 620', opts: ['16 000', '15 000', '14 000', '64 000'], ans: '16 000', exp: 'x × 4 = 64 000 ⇒ x = 64 000 : 4 = 16 000.' },
+        { q: 'Câu 4: Số gồm 8 chục nghìn, 5 trăm và 4 đơn vị được viết là:', opts: ['80 504', '85 004', '80 540', '8 504'], ans: '80 504', exp: 'Hàng nghìn và hàng chục bằng 0 ⇒ Số đó là 80 504.' },
+        { q: 'Câu 5: Các số La Mã IX, XIV, XIX, XXI có giá trị lần lượt là:', opts: ['9, 14, 19, 21', '9, 16, 19, 21', '11, 14, 19, 21', '9, 14, 21, 19'], ans: '9, 14, 19, 21', exp: 'IX = 9; XIV = 14; XIX = 19; XXI = 21.' },
+        { q: 'Câu 6: Làm tròn số 45 680 đến hàng chục nghìn ta được số nào?', opts: ['50 000', '40 000', '46 000', '45 000'], ans: '50 000', exp: 'Chữ số hàng nghìn là 5 (≥ 5) nên làm tròn lên thành 50 000.' },
+        { q: 'Câu 7: Một mảnh vườn hình vuông có cạnh 9m. Người ta làm hàng rào xung quanh vườn và chừa lối đi rộng 2m. Chiều dài hàng rào là:', opts: ['34 m', '36 m', '79 m', '32 m'], ans: '34 m', exp: 'Chu vi mảnh vườn = 9 × 4 = 36m. Trừ lối đi 2m còn: 36 - 2 = 34 (m).' },
+        { q: 'Câu 8: Có 72 kg gạo chia đều vào 8 túi. Hỏi cần bao nhiêu túi như thế để đựng hết 135 kg gạo?', opts: ['15 túi', '14 túi', '16 túi', '12 túi'], ans: '15 túi', exp: 'Mỗi túi đựng: 72 : 8 = 9 (kg). Số túi cần dùng để đựng 135 kg gạo là: 135 : 9 = 15 (túi).' },
+        { q: 'Câu 9: Tính nhanh: 125 × 8 + 2025 = ?', opts: ['3025', '2825', '3000', '3125'], ans: '3025', exp: '125 × 8 = 1000; 1000 + 2025 = 3025.' },
+        { q: 'Câu 10: Nếu tăng cạnh của một hình vuông thêm 3cm thì chu vi của hình vuông đó tăng thêm bao nhiêu xăng-ti-mét?', opts: ['12 cm', '9 cm', '6 cm', '15 cm'], ans: '12 cm', exp: 'Vì hình vuông có 4 cạnh bằng nhau nên mỗi cạnh tăng 3cm thì chu vi tăng 3 × 4 = 12 (cm).' }
+      ];
     }
 
     const l1 = rand(9, 16), w1 = rand(5, 8);
@@ -155,6 +201,7 @@ window.registerGradeExamBank(3, {
     const a5 = rand(54000, 89000), b5 = rand(18000, 39000);
     const m6 = rand(1210, 2340), k6 = rand(3, 4);
     const r8 = rand(6, 15);
+
     return [
       { q: `Câu 1: Một hình chữ nhật có chiều dài ${l1}cm, chiều rộng ${w1}cm. Diện tích hình chữ nhật đó là:`, opts: makeNumOpts(l1 * w1, 5, ' cm²'), ans: `${l1 * w1} cm²`, exp: `Diện tích hình chữ nhật = Dài × Rộng = ${l1} × ${w1} = ${l1 * w1} (cm²).` },
       { q: `Câu 2: Diện tích của hình vuông có cạnh ${s2}cm là:`, opts: makeNumOpts(s2 * s2, 4, ' cm²'), ans: `${s2 * s2} cm²`, exp: `Diện tích hình vuông = Cạnh × Cạnh = ${s2} × ${s2} = ${s2 * s2} (cm²).` },
