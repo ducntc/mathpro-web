@@ -1615,30 +1615,121 @@
       }).join("");
     }
 
+    // === THAY THẾ ĐOẠN TỪ "let gameScore = 0;" (DÒNG 895) ĐẾN TRƯỚC "loadProgress();" TRONG public/kindergarten.html ===
     let gameScore = 0;
+    let gameBusy = false;
+    let targetDeck = []; // Túi 10 số (1..10) xáo trộn Fisher-Yates để 10 câu không bao giờ trùng nhau!
+    const KINDER_GAME_GOAL = 100; // 10 câu đúng x 10 điểm = 100 điểm -> Dừng & Chúc mừng!
+
+    function shuffleArrayK(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getNextUniqueTarget() {
+      if (targetDeck.length === 0) {
+        targetDeck = shuffleArrayK([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+      }
+      return targetDeck.pop();
+    }
+
+    window.resetKinderBalloonGame = function () {
+      gameScore = 0;
+      gameBusy = false;
+      targetDeck = shuffleArrayK([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+      const scoreEl = document.getElementById("gameScore");
+      if (scoreEl) scoreEl.textContent = "0";
+      startBalloonRound();
+    };
+
     function startBalloonRound() {
-      const target = Math.floor(Math.random() * 10) + 1;
-      document.getElementById("gamePrompt").textContent = isEn ? `Tap the balloon with number ${target}!` : `Bé hãy bấm vào quả bóng mang số ${target} nhé!`;
-      document.getElementById("gameMsg").textContent = "";
-      const set = new Set([target]);
-      while (set.size < 5) set.add(Math.floor(Math.random() * 10) + 1);
-      const nums = Array.from(set).sort(() => Math.random() - 0.5);
-      const colors = ["#ef4444", "#3b82f6", "#10b981", "#f59e0b", "#8b5cf6"];
+      const gamePrompt = document.getElementById("gamePrompt");
       const gameBoard = document.getElementById("gameBoard");
+      const gameMsg = document.getElementById("gameMsg");
+      const scoreEl = document.getElementById("gameScore");
+      if (!gameBoard || !gamePrompt) return;
+
+      // KHI ĐẠT 100 ĐIỂM -> DỪNG LẠI, BẮN PHÁO HOA & CHÚC MỪNG BÉ!
+      if (gameScore >= KINDER_GAME_GOAL) {
+        launchFireworks();
+        const victoryText = isEn
+          ? "Congratulations! You scored 100 points and won the Super Star Trophy!"
+          : "Chúc mừng bé yêu đã đạt 100 điểm và giành Cúp Siêu Sao Toán Học Nhí!";
+        speakPrompt(victoryText);
+
+        gamePrompt.innerHTML = isEn
+          ? `🏆🎉 AWESOME! YOU WON ${KINDER_GAME_GOAL} POINTS! 🎉🏆`
+          : `🏆🎉 XUẤT SẮC! BÉ ĐÃ CHIẾN THẮNG ${KINDER_GAME_GOAL} ĐIỂM! 🎉🏆`;
+
+        gameBoard.innerHTML = `
+          <div style="padding:18px 16px; max-width:480px; margin:0 auto; background:linear-gradient(180deg,#fffbeb,#ffffff); border:3px solid #f59e0b; border-radius:22px; box-shadow:0 10px 24px rgba(245,158,11,0.18);">
+            <div style="font-size:4.2rem; line-height:1.1; margin-bottom:8px;">🏆🥇👑</div>
+            <div style="font-size:1.15rem; font-weight:700; color:#b45309; margin-bottom:12px;">
+              ${isEn
+                ? "You popped all 10 balloons correctly! Super Star!"
+                : "Bé đã bắt đúng cả 10 quả bóng số! Giỏi quá đi thôi!"}
+            </div>
+            <div style="font-size:1.5rem; letter-spacing:3px; margin-bottom:16px;">⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐</div>
+            <button type="button" class="next-btn" style="margin-top:0; background:#16a34a; font-size:1.1rem; padding:12px 28px; border-radius:999px;" onclick="resetKinderBalloonGame()">
+              🔄 ${isEn ? "Play Again" : "Chơi ván mới ngay"}
+            </button>
+          </div>
+        `;
+        if (gameMsg) gameMsg.textContent = "";
+        return;
+      }
+
+      gameBusy = false;
+      const target = getNextUniqueTarget();
+      const roundNum = Math.floor(gameScore / 10) + 1;
+
+      gamePrompt.textContent = isEn
+        ? `Round ${roundNum}/10: Tap the balloon with number ${target}!`
+        : `Câu ${roundNum}/10: Bé hãy bấm vào quả bóng mang số ${target} nhé!`;
+      if (gameMsg) gameMsg.textContent = "";
+
+      // Tạo 5 quả bóng (1 đúng + 4 sai khác nhau) và trộn bằng Fisher-Yates
+      const set = new Set([target]);
+      while (set.size < 5) {
+        set.add(Math.floor(Math.random() * 10) + 1);
+      }
+      const nums = shuffleArrayK(Array.from(set));
+      const colors = shuffleArrayK(["#ef4444", "#3b82f6", "#10b981", "#f59e0b", "#8b5cf6", "#ec4899"]);
+
       gameBoard.innerHTML = "";
       nums.forEach((num, idx) => {
         const b = document.createElement("button");
-        b.className = "balloon-btn"; b.style.background = colors[idx % colors.length]; b.textContent = num;
+        b.className = "balloon-btn";
+        b.style.background = colors[idx % colors.length];
+        b.textContent = num;
         b.onclick = () => {
-          const gameMsg = document.getElementById("gameMsg");
+          if (gameBusy) return;
           if (num === target) {
-            gameScore += 10; document.getElementById("gameScore").textContent = gameScore;
-            gameMsg.style.color = "var(--success)";
-            gameMsg.textContent = isEn ? "🎉 Correct! Next round..." : "🎉 Đúng rồi! Đang tạo bóng mới...";
-            setTimeout(startBalloonRound, 900);
+            gameBusy = true;
+            b.style.transform = "scale(1.22)";
+            b.style.opacity = "0.3";
+            gameScore += 10;
+            if (scoreEl) scoreEl.textContent = gameScore;
+            if (gameMsg) {
+              gameMsg.style.color = "var(--success)";
+              gameMsg.textContent = isEn
+                ? `🎉 Great job! +10 points (${gameScore}/${KINDER_GAME_GOAL})`
+                : `🎉 Đúng rồi! +10 điểm (${gameScore}/${KINDER_GAME_GOAL})`;
+            }
+            if (gameScore === 50) launchFireworks();
+            setTimeout(startBalloonRound, 750);
           } else {
-            gameMsg.style.color = "var(--warn)";
-            gameMsg.textContent = isEn ? `Oops, that's ${num}! Find ${target}!` : `Ôi, đó là số ${num} rồi! Tìm số ${target} cơ mà.`;
+            b.style.opacity = "0.4";
+            if (gameMsg) {
+              gameMsg.style.color = "var(--warn)";
+              gameMsg.textContent = isEn
+                ? `Oops, that's ${num}! Find number ${target}!`
+                : `Ôi, đó là số ${num} rồi! Bé tìm quả bóng số ${target} cơ mà.`;
+            }
           }
         };
         gameBoard.appendChild(b);

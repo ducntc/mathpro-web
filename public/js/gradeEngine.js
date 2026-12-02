@@ -1066,12 +1066,13 @@ window.initGradePage = function (config) {
     }
   };
 
-  // === TRÒ CHƠI: 🎈 BẮN BÓNG PHÉP TÍNH (DÀNH CHO LỚP 1 - 5) ===
+ // === TRÒ CHƠI: 🎈 BẮN BÓNG PHÉP TÍNH (DÀNH CHO LỚP 1 - 5) ===
   let gameScore = 0;
   let gameRound = 0;
   let gameLives = 3;
   let gameBusy = false;
   let currentBalloonTarget = 0;
+  let recentBalloonTargets = []; // Hàng đợi chống trùng số mục tiêu trong ván chơi
   const TOTAL_GAME_ROUNDS = 10;
 
   function randInt(min, max) {
@@ -1082,7 +1083,7 @@ window.initGradePage = function (config) {
     const lv = Number(g) || 1;
     if (lv === 1) {
       if (Math.random() < 0.55) {
-        const a = randInt(0, val);
+        const a = randInt(1, Math.max(1, val - 1));
         return `${a} + ${val - a}`;
       } else {
         const b = randInt(1, 8);
@@ -1092,17 +1093,17 @@ window.initGradePage = function (config) {
     if (lv === 2) {
       const mode = randInt(1, 3);
       if (mode === 1) {
-        const a = randInt(5, Math.max(5, val - 3));
+        const a = randInt(4, Math.max(4, val - 3));
         return `${a} + ${val - a}`;
       } else if (mode === 2) {
         const b = randInt(6, 25);
         return `${val + b} - ${b}`;
       } else if (val % 2 === 0 && val <= 20) {
-        return `2 × ${val / 2}`;
+        return Math.random() < 0.5 ? `2 × ${val / 2}` : `${val / 2} × 2`;
       } else if (val % 5 === 0 && val <= 50) {
-        return `5 × ${val / 5}`;
+        return Math.random() < 0.5 ? `5 × ${val / 5}` : `${val / 5} × 5`;
       }
-      const a = randInt(1, Math.max(1, val - 1));
+      const a = randInt(2, Math.max(2, val - 1));
       return `${a} + ${val - a}`;
     }
     if (lv === 3 || lv === 4) {
@@ -1119,7 +1120,8 @@ window.initGradePage = function (config) {
         return `${val * d} : ${d}`;
       }
       const b = randInt(8, 35);
-      return Math.random() < 0.5 ? `${val + b} - ${b}` : `${randInt(5, val - 2)} + ${val - randInt(5, val - 2)}`;
+      const a = randInt(5, Math.max(5, val - 2));
+      return Math.random() < 0.5 ? `${val + b} - ${b}` : `${a} + ${val - a}`;
     }
     const d = randInt(2, 9);
     const q = Math.floor(val / d);
@@ -1134,16 +1136,26 @@ window.initGradePage = function (config) {
   function buildBalloonRoundData(g) {
     const lv = Number(g) || 1;
     let target = 10;
-    if (lv === 1) target = randInt(4, 18);
-    else if (lv === 2) target = randInt(12, 50);
-    else if (lv === 3) {
-      const multTargets = [12, 15, 16, 18, 20, 21, 24, 27, 28, 30, 32, 35, 36, 40, 42, 45, 48, 54, 56, 63, 64, 72];
-      target = Math.random() < 0.7 ? multTargets[randInt(0, multTargets.length - 1)] : randInt(6, 45);
-    } else if (lv === 4) {
-      target = randInt(12, 72);
-    } else {
-      target = randInt(15, 90);
+
+    for (let attempt = 0; attempt < 25; attempt++) {
+      let cand = 10;
+      if (lv === 1) cand = randInt(4, 18);
+      else if (lv === 2) cand = randInt(12, 50);
+      else if (lv === 3) {
+        const multTargets = [12, 15, 16, 18, 20, 21, 24, 27, 28, 30, 32, 35, 36, 40, 42, 45, 48, 54, 56, 63, 64, 72];
+        cand = Math.random() < 0.7 ? multTargets[randInt(0, multTargets.length - 1)] : randInt(6, 45);
+      } else if (lv === 4) {
+        cand = randInt(12, 72);
+      } else {
+        cand = randInt(15, 90);
+      }
+      if (!recentBalloonTargets.includes(cand)) {
+        target = cand;
+        break;
+      }
     }
+    recentBalloonTargets.push(target);
+    if (recentBalloonTargets.length > 8) recentBalloonTargets.shift();
 
     const correctExpr = makeExpressionForValue(target, lv);
     const balloons = [{ expr: correctExpr, val: target, isCorrect: true }];

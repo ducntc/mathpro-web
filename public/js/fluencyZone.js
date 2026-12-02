@@ -18,61 +18,44 @@ window.renderFluencyZone = function (grade, launchFireworks) {
     return Math.floor(Math.random() * (b - a + 1)) + a;
   }
 
-  // Ngân hàng câu hỏi phản xạ đầy đủ cho cả Lớp 1, 2, 3, 4, 5
+  // Ngân hàng câu hỏi phản xạ ngẫu nhiên đa chiều cho Lớp 1 - 4
   const FACT_SETS = {
     1: [
-      { id: 'add10', label: isEn ? '➕ Add within 10' : '➕ Cộng phạm vi 10', gen: () => { const a = r(1, 9), b = r(0, 10 - a); return { q: `${a} + ${b}`, ans: a + b }; } },
+      { id: 'add10', label: isEn ? '➕ Add within 10' : '➕ Cộng phạm vi 10', gen: () => { const a = r(1, 9), b = r(0, 10 - a); return r(0, 1) ? { q: `${a} + ${b}`, ans: a + b } : { q: `${b} + ${a}`, ans: a + b }; } },
       { id: 'sub10', label: isEn ? '➖ Subtract within 10' : '➖ Trừ phạm vi 10', gen: () => { const a = r(2, 10), b = r(0, a); return { q: `${a} - ${b}`, ans: a - b }; } },
       { id: 'mix10', label: isEn ? '⚡ Add & Sub within 10' : '⚡ Cộng & Trừ phạm vi 10', gen: () => r(0, 1) ? FACT_SETS[1][0].gen() : FACT_SETS[1][1].gen() },
-      { id: 'add20', label: isEn ? '🚀 Add within 20' : '🚀 Cộng phạm vi 20', gen: () => { const a = r(2, 12), b = r(1, 20 - a); return { q: `${a} + ${b}`, ans: a + b }; } }
+      { id: 'add20', label: isEn ? '🚀 Add & Sub within 20' : '🚀 Cộng & Trừ phạm vi 20', gen: () => {
+        if (r(0, 1)) { const a = r(2, 13), b = r(1, 20 - a); return { q: `${a} + ${b}`, ans: a + b }; }
+        const a = r(6, 20), b = r(1, a - 1); return { q: `${a} - ${b}`, ans: a - b };
+      } }
     ],
     2: [
-      { id: 'add20', label: isEn ? '➕ Add within 20 (Regrouping)' : '➕ Cộng qua 10 (Phạm vi 20)', gen: () => { const a = r(5, 9), b = r(11 - a, 9); return { q: `${a} + ${b}`, ans: a + b }; } },
+      { id: 'add20', label: isEn ? '➕ Add within 20 (Regrouping)' : '➕ Cộng qua 10 (Phạm vi 20)', gen: () => { const a = r(4, 9), b = r(11 - a, 9); return r(0, 1) ? { q: `${a} + ${b}`, ans: a + b } : { q: `${b} + ${a}`, ans: a + b }; } },
       { id: 'sub20', label: isEn ? '➖ Subtract within 20' : '➖ Trừ qua 10 (Phạm vi 20)', gen: () => { const a = r(11, 18), b = r(a - 9, 9); return { q: `${a} - ${b}`, ans: a - b }; } },
-      { id: 'mul25', label: isEn ? '✖️ Multiply by 2 & 5' : '✖️ Bảng nhân 2 & 5', gen: () => { const a = r(0, 1) ? 2 : 5, b = r(1, 10); return { q: `${a} × ${b}`, ans: a * b }; } },
+      { id: 'mul25', label: isEn ? '✖️ Multiply & Divide 2, 5' : '✖️ Bảng nhân & chia 2, 5', gen: () => {
+        const a = r(0, 1) ? 2 : 5, b = r(1, 10);
+        if (r(0, 1)) return r(0, 1) ? { q: `${a} × ${b}`, ans: a * b } : { q: `${b} × ${a}`, ans: a * b };
+        return { q: `${a * b} : ${a}`, ans: b };
+      } },
       { id: 'mix100', label: isEn ? '⚡ Mental Add/Sub within 100' : '⚡ Cộng & Trừ nhẩm phạm vi 100', gen: () => {
         if (r(0, 1)) { const a = r(10, 60), b = r(5, 35); return { q: `${a} + ${b}`, ans: a + b }; }
         const a = r(30, 95), b = r(5, a - 10); return { q: `${a} - ${b}`, ans: a - b };
       } }
     ],
     3: [
-      { id: 'mul_easy', label: isEn ? '✖️ Multiply 2, 3, 4, 5, 10' : '✖️ Nhân 2, 3, 4, 5, 10', gen: () => { const a = [2, 3, 4, 5, 10][r(0, 4)], b = r(1, 10); return { q: `${a} × ${b}`, ans: a * b }; } },
-      { id: 'mul_hard', label: isEn ? '🔥 Multiply 6, 7, 8, 9' : '🔥 Nhân 6, 7, 8, 9', gen: () => { const a = [6, 7, 8, 9][r(0, 3)], b = r(2, 10); return { q: `${a} × ${b}`, ans: a * b }; } },
+      { id: 'mul_easy', label: isEn ? '✖️ Multiply 2, 3, 4, 5, 10' : '✖️ Nhân 2, 3, 4, 5, 10', gen: () => { const a = [2, 3, 4, 5, 10][r(0, 4)], b = r(1, 10); return r(0, 1) ? { q: `${a} × ${b}`, ans: a * b } : { q: `${b} × ${a}`, ans: a * b }; } },
+      { id: 'mul_hard', label: isEn ? '🔥 Multiply 6, 7, 8, 9' : '🔥 Nhân 6, 7, 8, 9', gen: () => { const a = [6, 7, 8, 9][r(0, 3)], b = r(2, 10); return r(0, 1) ? { q: `${a} × ${b}`, ans: a * b } : { q: `${b} × ${a}`, ans: a * b }; } },
       { id: 'div_all', label: isEn ? '➗ Division Tables 2–9' : '➗ Bảng chia 2 đến 9', gen: () => { const b = r(2, 9), q = r(2, 10); return { q: `${b * q} : ${b}`, ans: q }; } },
       { id: 'mix_md', label: isEn ? '⚡ Mixed Mul & Div' : '⚡ Nhân & Chia tổng hợp', gen: () => r(0, 1) ? FACT_SETS[3][1].gen() : FACT_SETS[3][2].gen() }
     ],
     4: [
-      { id: 'mul_12', label: isEn ? '✖️ Multiply up to 12×10' : '✖️ Nhân nhẩm đến 12×10', gen: () => { const a = r(3, 12), b = r(2, 10); return { q: `${a} × ${b}`, ans: a * b }; } },
+      { id: 'mul_12', label: isEn ? '✖️ Multiply up to 12×10' : '✖️ Nhân nhẩm đến 12×10', gen: () => { const a = r(3, 12), b = r(2, 10); return r(0, 1) ? { q: `${a} × ${b}`, ans: a * b } : { q: `${b} × ${a}`, ans: a * b }; } },
       { id: 'div_12', label: isEn ? '➗ Division up to 12' : '➗ Chia nhẩm đến 12', gen: () => { const b = r(2, 12), q = r(2, 10); return { q: `${b * q} : ${b}`, ans: q }; } },
       { id: 'round_add', label: isEn ? '🚀 Add/Sub Multiples of 10' : '🚀 Cộng trừ tròn chục, tròn trăm', gen: () => {
         if (r(0, 1)) { const a = r(1, 9) * 10, b = r(1, 9) * 10; return { q: `${a} + ${b}`, ans: a + b }; }
         const a = r(5, 15) * 10, b = r(1, 4) * 10; return { q: `${a} - ${b}`, ans: a - b };
       } },
       { id: 'all_ops', label: isEn ? '🏎️ All 4 Operations' : '🏎️ Hỗn hợp 4 phép tính', gen: () => { const idx = r(0, 2); return FACT_SETS[4][idx].gen(); } }
-    ],
-    5: [
-      { id: 'mul_div_5', label: isEn ? '⚡ Fast Mul & Div' : '⚡ Nhân & Chia nhẩm nhanh', gen: () => {
-        if (r(0, 1)) { const a = r(4, 15), b = r(3, 9); return { q: `${a} × ${b}`, ans: a * b }; }
-        const b = r(3, 12), q = r(4, 15); return { q: `${b * q} : ${b}`, ans: q };
-      } },
-      { id: 'pow10', label: isEn ? '🔟 Multiply Decimals by 10, 100' : '🔟 Nhân số thập phân với 10, 100', gen: () => {
-        const whole = r(1, 25), dec = r(1, 9);
-        if (r(0, 1)) return { q: `${whole},${dec} × 10`, ans: whole * 10 + dec };
-        return { q: `${whole},${dec} × 100`, ans: (whole * 10 + dec) * 10 };
-      } },
-      { id: 'pct_5', label: isEn ? '💯 Mental Percentages' : '💯 Tính nhẩm Phần trăm (%)', gen: () => {
-        const cases = [
-          { q: '10% của 120', ans: 12 }, { q: '10% của 250', ans: 25 },
-          { q: '20% của 50', ans: 10 },  { q: '25% của 40', ans: 10 },
-          { q: '25% của 80', ans: 20 },  { q: '50% của 64', ans: 32 },
-          { q: '50% của 90', ans: 45 },  { q: '75% của 40', ans: 30 }
-        ];
-        return cases[r(0, cases.length - 1)];
-      } },
-      { id: 'mix_g5', label: isEn ? '🏆 Grade 5 Speed Mix' : '🏆 Tổng hợp Phản xạ Lớp 5', gen: () => {
-        const idx = r(0, 2);
-        return FACT_SETS[5][idx].gen();
-      } }
     ]
   };
 
@@ -85,7 +68,21 @@ window.renderFluencyZone = function (grade, launchFireworks) {
   let totalAttempts = 0;
   let typed = '';
   let currentQ = null;
+  let recentQuestions = []; // Hàng đợi chống lặp câu hỏi liên tiếp trong 1 chặng đua
   const bestKey = `mathpro_fz_best_g${g}`;
+
+  // Đảm bảo câu hỏi sinh ra không trùng với 7 câu gần nhất
+  function generateUniqueQuestion() {
+    for (let attempt = 0; attempt < 30; attempt++) {
+      const cand = currentSet.gen();
+      if (!recentQuestions.includes(cand.q)) {
+        recentQuestions.push(cand.q);
+        if (recentQuestions.length > 7) recentQuestions.shift();
+        return cand;
+      }
+    }
+    return currentSet.gen();
+  }
 
   container.innerHTML = `
     <style>
@@ -200,6 +197,7 @@ window.renderFluencyZone = function (grade, launchFireworks) {
     correctCount = 0;
     totalAttempts = 0;
     typed = '';
+    recentQuestions = [];
 
     const tEl = document.getElementById('fz-t');
     const cEl = document.getElementById('fz-c');
@@ -253,7 +251,7 @@ window.renderFluencyZone = function (grade, launchFireworks) {
 
   function nextQ() {
     if (!playing) return;
-    currentQ = currentSet.gen();
+    currentQ = generateUniqueQuestion();
     typed = '';
     const qEl = document.getElementById('fz-q-text');
     const aEl = document.getElementById('fz-ans-box');
@@ -357,6 +355,7 @@ window.renderFluencyZone = function (grade, launchFireworks) {
     }
 
     stageEl.innerHTML = `
+      <div style="font-size:48px; margin-bottom:6px;">${reason === 'goal' ? '🏆🎉🥇' : '🏁👍'}</div>
       ${headingHtml}
       ${isNewBest ? `<div style="color:#d97706; font-weight:800; margin-bottom:10px;">🎉 ${isEn ? `NEW RECORD: ${correctCount} solved!` : `KỶ LỤC MỚI: ${correctCount} câu đúng!`}</div>` : ''}
       <p style="font-size:17px; margin-bottom:18px; color:#334155; line-height:1.6;">
