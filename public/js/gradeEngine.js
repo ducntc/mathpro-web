@@ -55,16 +55,17 @@ function ensureExamBankLoaded() {
   });
 }
 
-// === KHO BÀI HỌC LÝ THUYẾT (LESSONS) CHO LỚP 6 - 9 ===
+// === KHO BÀI HỌC LÝ THUYẾT (LESSONS) CHO LỚP 5 - 9 ===
 const GRADE_LESSONS = {
-  // Bổ sung thêm khóa 5 vào trong đối tượng GRADE_LESSONS (ngay phía trên 6: [...]):
   5: [
     { tag: 'Số thập phân', title: 'Cấu tạo, So sánh & Làm tròn Số thập phân', summary: 'Hiểu phần nguyên, phần thập phân (hàng phần mười, phần trăm, phần nghìn) và quy tắc làm tròn.', formula: 'a,bcd = a + b/10 + c/100 + d/1000', example: '25,408 đọc là hai mươi lăm phẩy bốn trăm linh tám. Làm tròn đến hàng phần mười được 25,4.', tip: 'Thêm chữ số 0 vào tận cùng bên phải phần thập phân thì giá trị số thập phân không đổi (3,5 = 3,50).' },
     { tag: 'Số thập phân', title: 'Bốn phép tính với Số thập phân & Tính nhẩm', summary: 'Quy tắc cộng, trừ, nhân, chia số thập phân và dịch dấu phẩy khi nhân/chia cho 10, 100, 0,1, 0,01.', formula: 'Nhân 10, 100 → Dịch dấu phẩy sang phải ; Nhân 0,1; 0,01 → Dịch sang trái', example: '34,56 × 100 = 3456 ; 12,5 × 0,1 = 1,25.', tip: 'Chia một số cho 0,25 tức là nhân số đó với 4; chia cho 0,5 tức là nhân với 2.' },
     { tag: 'Tỉ số & %', title: 'Ba bài toán cơ bản về Tỉ số phần trăm', summary: 'Tìm tỉ số % của hai số; tìm p% của một số và tìm một số khi biết p% của nó.', formula: 'Tỉ số % của a và b = (a : b) × 100% ; Giá sau giảm p% = Giá gốc × (100% - p%)', example: 'Áo giá 200.000đ giảm 15% còn: 200.000 × 85% = 170.000đ.', tip: 'Khi tính % tăng/giảm giá, luôn lấy giá ban đầu làm mốc 100%.' },
     { tag: 'Hình phẳng', title: 'Diện tích Hình tam giác, Hình thang & Hình tròn', summary: 'Công thức tính chu vi và diện tích các hình phẳng trọng tâm Lớp 5.', formula: 'S_tam_giác = (a × h)/2 ; S_thang = ((a + b) × h)/2 ; C_tròn = 2πr ; S_tròn = πr²', example: 'Hình tròn bán kính r = 5cm có chu vi C = 2 × 5 × 3,14 = 31,4cm và diện tích S = 5 × 5 × 3,14 = 78,5 cm².', tip: 'Hai tam giác có chung đường cao thì tỉ số diện tích bằng tỉ số hai cạnh đáy.' },
     { tag: 'Hình khối', title: 'Diện tích & Thể tích Hình hộp chữ nhật, Hình lập phương', summary: 'Tính diện tích xung quanh, diện tích toàn phần và thể tích khối hộp.', formula: 'V_hộp = a × b × c ; S_tp_lập_phương = 6 × a² ; V_lập_phương = a³', example: 'Hình lập phương cạnh 4dm có thể tích V = 4 × 4 × 4 = 64 dm³ = 64 lít.', tip: 'Ghi nhớ quy đổi thể tích: 1 dm³ = 1 lít ; 1 m³ = 1000 dm³ = 1000 lít.' },
-    { tag: 'Chuyển động', title: 'Toán Chuyển động đều: Vận tốc, Quãng đường, Thời gian', summary: 'Mối quan hệ giữa v, s, t và bài toán hai xe chuyển động ngược chiều / cùng chiều.', formula: 'v = s : t ; s = v × t ; t_gặp_nhau = S : (v₁ + v₂) ; t_đuổi_kịp = S_cách : (v₁ - v₂)', example: 'Hai xe cách nhau 90km đi ngược chiều với vận tốc 38 km/h và 52 km/h sẽ gặp nhau sau: 90 : (38 + 52) = 1 giờ.', tip: 'Luôn kiểm tra và đổi đồng nhất đơn vị (km/giờ với km và giờ) trước khi áp dụng công thức.' }
+    { tag: 'Chuyển động', title: 'Toán Chuyển động đều: Vận tốc, Quãng đường, Thời gian', summary: 'Mối quan hệ giữa v, s, t và bài toán hai xe chuyển động ngược chiều / cùng chiều.', formula: 'v = s : t ; s = v × t ; t_gặp_nhau = S : (v₁ + v₂) ; t_đuổi_kịp = S_cách : (v₁ - v₂)', example: 'Hai xe cách nhau 90km đi ngược chiều với vận tốc 38 km/h và 52 km/h sẽ gặp nhau sau: 90 : (38 + 52) = 1 giờ.', tip: 'Luôn kiểm tra và đổi đồng nhất đơn vị (km/giờ với km và giờ) trước khi áp dụng công thức.' },
+    { tag: 'Toán CLC', title: 'Dãy phân số theo quy luật & Dãy số cách đều', summary: 'Phương pháp khử liên tiếp dãy phân số và công thức tính tổng dãy số cách đều ôn thi vào Lớp 6 CLC.', formula: '1/[n(n+1)] = 1/n - 1/(n+1) ; Tổng = (Số đầu + Số cuối) × Số số hạng : 2', example: '1/(1×2) + 1/(2×3) + ... + 1/(9×10) = 1 - 1/10 = 9/10.', tip: 'Nếu tử số bằng khoảng cách giữa hai thừa số dưới mẫu thì tách trực tiếp thành hiệu hai phân số.' },
+    { tag: 'Toán CLC', title: 'Toán Công việc chung & Giả thiết tạm', summary: 'Giải bài toán hai vòi nước cùng chảy và bài toán vừa gà vừa chó bằng phương pháp giả thiết tạm.', formula: '1 giờ làm chung = 1/t₁ + 1/t₂ ⇒ Thời gian hoàn thành = 1 : (1/t₁ + 1/t₂)', example: 'Vòi I chảy 6h đầy bể, vòi II chảy 12h đầy bể ⇒ Mở cả 2 vòi mất: 1 : (1/6 + 1/12) = 4 giờ.', tip: 'Coi toàn bộ công việc hoặc toàn bộ bể nước là 1 đơn vị nguyên.' }
   ],
   6: [
     { tag: 'Số học', title: 'Số nguyên & Trục số', summary: 'Hiểu tập hợp số nguyên âm, số 0, số nguyên dương và cách so sánh trên trục số.', formula: 'ℤ = {..., -3, -2, -1, 0, 1, 2, 3, ...}', example: 'Trên trục số nằm ngang, số nằm bên trái luôn nhỏ hơn số nằm bên phải: -5 < -2 < 0 < 3.', tip: 'Số âm có phần số càng lớn thì giá trị càng nhỏ (ví dụ: -10 < -1).' },
@@ -154,7 +155,7 @@ window.initGradePage = function (config) {
     return Boolean(sk.free);
   }
 
-  // 1. Tiêm CSS nâng cấp cho nút Trang chủ, Tab Videos, Lessons, Bubble Game, Exams & Thẻ khóa VIP
+  // 1. Tiêm CSS nâng cấp cho nút Trang chủ, Tab Videos, Lessons, Games, Exams & Thẻ khóa VIP
   if (!document.getElementById('grade-engine-enhancements')) {
     const style = document.createElement('style');
     style.id = 'grade-engine-enhancements';
@@ -189,7 +190,7 @@ window.initGradePage = function (config) {
       }
       .video-body, .lesson-body { padding: 18px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 10px; }
 
-      /* Lessons Grid & Cards (Lớp 6 - 9) */
+      /* Lessons Grid & Cards (Lớp 5 - 9) */
       .lessons-grid {
         display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
         gap: 18px; margin-top: 12px;
@@ -234,61 +235,6 @@ window.initGradePage = function (config) {
         background: #e0f2fe; color: #0284c7; border: 1px solid #bae6fd;
         font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
       }
-
-      /* === TRÒ CHƠI BẮN BÓNG PHÉP TÍNH (BUBBLE POP GAME LỚP 1 - 5) === */
-      .mp-bubble-stage {
-        max-width: 720px; margin: 0 auto;
-        background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
-        border: 2px solid #93c5fd; border-radius: 24px; padding: 24px;
-        text-align: center; box-shadow: 0 12px 30px rgba(37, 99, 235, 0.1);
-      }
-      .mp-bubble-hud {
-        display: flex; justify-content: space-between; align-items: center;
-        flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
-      }
-      .mp-bubble-pill {
-        background: #fff; border: 1.5px solid #bfdbfe; padding: 6px 14px;
-        border-radius: 99px; font-weight: 800; font-size: 14px; color: #1e40af;
-      }
-      .mp-target-banner {
-        background: linear-gradient(135deg, #2563eb, #059669);
-        color: #fff; border-radius: 18px; padding: 16px 20px;
-        margin: 10px auto 20px; max-width: 520px;
-        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.22);
-      }
-      .mp-target-num {
-        display: inline-block; background: #fef08a; color: #0f172a;
-        font-size: 32px; font-weight: 900; padding: 4px 20px;
-        border-radius: 14px; margin-top: 6px; border: 2px solid #fff;
-      }
-      .mp-bubbles-grid {
-        display: grid; grid-template-columns: repeat(3, 1fr);
-        gap: 18px; padding: 12px 6px; place-items: center;
-      }
-      @media (max-width: 560px) {
-        .mp-bubbles-grid { grid-template-columns: repeat(2, 1fr); }
-      }
-      .mp-bubble-btn {
-        width: 128px; height: 128px; border-radius: 50%;
-        border: 3px solid rgba(255,255,255,0.85); color: #fff;
-        font-size: 21px; font-weight: 900; cursor: pointer;
-        display: flex; flex-direction: column; align-items: center; justify-content: center;
-        box-shadow: inset -6px -8px 16px rgba(0,0,0,0.18), inset 6px 8px 16px rgba(255,255,255,0.45), 0 10px 18px rgba(15,23,42,0.14);
-        transition: transform 0.2s, opacity 0.25s;
-        animation: mpFloatBubble 2.8s ease-in-out infinite alternate;
-        position: relative; user-select: none;
-      }
-      .mp-bubble-btn:hover { transform: scale(1.09) translateY(-4px); }
-      .mp-bubble-btn.popped-ok {
-        transform: scale(1.32); opacity: 0; pointer-events: none;
-      }
-      .mp-bubble-btn.popped-err {
-        background: #94a3b8 !important; opacity: 0.45; transform: scale(0.88); pointer-events: none;
-      }
-      @keyframes mpFloatBubble {
-        from { transform: translateY(0px); }
-        to { transform: translateY(-8px); }
-      }
     `;
     document.head.appendChild(style);
   }
@@ -306,11 +252,18 @@ window.initGradePage = function (config) {
   const tabsBar = document.querySelector('.tabs') || document.querySelector('.tab-btn')?.parentElement;
   const skillsSec = document.getElementById('tab-skills');
 
-  // 2b. Tự động ẩn Fluency Zone cho Lớp 5 - 9 (Lớp 6 - 9 ẩn thêm Games) và thêm 📖 Lessons cho Lớp 5 - 9
+  // 2b. Tự động cấu hình Tab cho Lớp 5 - 9:
+  // - Ẩn Fluency Zone cho Lớp 5 - 9 (chỉ Lớp 1 - 4 mới có Fluency Zone)
+  // - Ẩn Games cho Lớp 6 - 9 (Lớp 1 - 5 vẫn có Trò chơi Bắn Bóng Phép Tính)
+  // - Thêm Tab 📖 Bài học lý thuyết (Lessons) cho Lớp 5 - 9
   if (grade >= 5) {
     document.querySelectorAll('.tab-btn').forEach(btn => {
       const oc = btn.getAttribute('onclick') || '';
-      if (oc.includes("'fluency'") || (grade >= 6 && oc.includes("'games'"))) {
+      const dt = btn.getAttribute('data-tab') || '';
+      if (oc.includes("'fluency'") || dt === 'fluency') {
+        btn.style.display = 'none';
+      }
+      if (grade >= 6 && (oc.includes("'games'") || dt === 'games')) {
         btn.style.display = 'none';
       }
     });
@@ -364,7 +317,8 @@ window.initGradePage = function (config) {
     skillsSec.parentElement.appendChild(examSec);
   }
 
-  document.getElementById('grade-header-title').innerText = `| ${title}`;
+  const headerTitleEl = document.getElementById('grade-header-title');
+  if (headerTitleEl) headerTitleEl.innerText = `| ${title}`;
   document.title = `MathPro - ${title}`;
 
   async function checkUserStatus() {
@@ -403,16 +357,26 @@ window.initGradePage = function (config) {
   }
 
   window.switchTab = function (tabName, btn) {
+    // Nếu trên URL truyền ?tab=fluency cho Lớp 5+, tự động chuyển sang tab lessons
+    if (tabName === 'fluency' && grade >= 5) {
+      tabName = 'lessons';
+      btn = document.querySelector('.tab-btn[data-tab="lessons"]');
+    }
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     const targetSec = document.getElementById('tab-' + tabName);
     if (targetSec) targetSec.classList.add('active');
+    if (!btn) {
+      btn =
+        document.querySelector(`.tab-btn[data-tab="${tabName}"]`) ||
+        document.querySelector(`.tab-btn[onclick*="'${tabName}'"]`);
+    }
     if (btn) btn.classList.add('active');
-    if (tabName === 'games' && grade < 6) window.initGame();
-    if (tabName === 'fluency' && grade < 6 && window.renderFluencyZone) {
+    if (tabName === 'games' && grade < 6) initGame();
+    if (tabName === 'fluency' && grade < 5 && window.renderFluencyZone) {
       window.renderFluencyZone(grade, launchFireworks);
     }
-    if (tabName === 'lessons' && grade >= 6) renderLessons();
+    if (tabName === 'lessons' && grade >= 5) renderLessons();
     if (tabName === 'exams') renderExams();
   };
 
@@ -543,6 +507,7 @@ window.initGradePage = function (config) {
 
   function renderTopics() {
     const container = document.getElementById('topics-container');
+    if (!container) return;
     const isEn = (localStorage.getItem('mathpro_lang') || 'vi') === 'en';
     container.innerHTML = '';
     (topics || []).forEach(topic => {
@@ -584,7 +549,7 @@ window.initGradePage = function (config) {
     });
   }
 
-  // 3. Giao diện Tab Lessons (Lớp 6 - 9)
+  // 3. Giao diện Tab Lessons (Lớp 5 - 9)
   function renderLessons() {
     const box = document.getElementById('lessons-container');
     if (!box) return;
@@ -1101,289 +1066,298 @@ window.initGradePage = function (config) {
     }
   };
 
-  // ============================================================================
-  // 5. TRÒ CHƠI "🎈 BẮN BÓNG PHÉP TÍNH" (BUBBLE POP MATH - DÀNH CHO LỚP 1 ĐẾN LỚP 5)
-  // ============================================================================
-  const TOTAL_GAME_ROUNDS = 10; // Hoàn thành 10 câu (100 điểm) tự động dừng và vinh danh
+  // === TRÒ CHƠI: 🎈 BẮN BÓNG PHÉP TÍNH (DÀNH CHO LỚP 1 - 5) ===
   let gameScore = 0;
-  let gameRound = 1;
+  let gameRound = 0;
   let gameLives = 3;
-  let gameTarget = 0;
-  let gameBubbles = [];
   let gameBusy = false;
-  const gameBestKey = `mathpro_bubble_best_g${grade}`;
+  let currentBalloonTarget = 0;
+  const TOTAL_GAME_ROUNDS = 10;
 
-  function rInt(min, max) {
+  function randInt(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min;
   }
 
-  // Sinh một biểu thức toán học có giá trị đúng bằng `val` phù hợp với từng Lớp 1, 2, 3, 4, 5
-  function makeExpressionForValue(val, gLevel) {
-    const gNum = Number(gLevel) || 1;
-
-    if (gNum === 1) {
-      // Lớp 1: Cộng hoặc trừ trong phạm vi 20
-      if (rInt(0, 1) === 0 && val >= 2) {
-        const a = rInt(1, val - 1);
+  function makeExpressionForValue(val, g) {
+    const lv = Number(g) || 1;
+    if (lv === 1) {
+      if (Math.random() < 0.55) {
+        const a = randInt(0, val);
         return `${a} + ${val - a}`;
       } else {
-        const b = rInt(1, Math.max(2, 20 - val));
+        const b = randInt(1, 8);
         return `${val + b} - ${b}`;
       }
     }
-
-    if (gNum === 2) {
-      // Lớp 2: Cộng trừ có nhớ phạm vi 100 hoặc nhân 2, 5
-      if (val % 5 === 0 && val >= 10 && val <= 45 && rInt(0, 2) === 0) {
+    if (lv === 2) {
+      const mode = randInt(1, 3);
+      if (mode === 1) {
+        const a = randInt(5, Math.max(5, val - 3));
+        return `${a} + ${val - a}`;
+      } else if (mode === 2) {
+        const b = randInt(6, 25);
+        return `${val + b} - ${b}`;
+      } else if (val % 2 === 0 && val <= 20) {
+        return `2 × ${val / 2}`;
+      } else if (val % 5 === 0 && val <= 50) {
         return `5 × ${val / 5}`;
       }
-      if (val % 2 === 0 && val >= 4 && val <= 18 && rInt(0, 2) === 0) {
-        return `2 × ${val / 2}`;
-      }
-      if (rInt(0, 1) === 0 && val >= 12) {
-        const a = rInt(6, val - 5);
-        return `${a} + ${val - a}`;
-      } else {
-        const b = rInt(6, 25);
-        return `${val + b} - ${b}`;
-      }
-    }
-
-    if (gNum === 3) {
-      // Lớp 3: Bảng nhân chia 2..9 và cộng trừ nhẩm
-      const factors = [];
-      for (let f = 2; f <= 9; f++) {
-        if (val % f === 0 && val / f >= 2 && val / f <= 10) {
-          factors.push([f, val / f]);
-        }
-      }
-      if (factors.length > 0 && rInt(0, 2) !== 0) {
-        const pair = factors[rInt(0, factors.length - 1)];
-        return `${pair[0]} × ${pair[1]}`;
-      }
-      if (val <= 12 && rInt(0, 1) === 0) {
-        const d = rInt(2, 6);
-        return `${val * d} : ${d}`;
-      }
-      const b = rInt(7, 25);
-      return rInt(0, 1) === 0 ? `${val - b} + ${b}` : `${val + b} - ${b}`;
-    }
-
-    if (gNum === 4) {
-      // Lớp 4: Nhân chia nhẩm đến 12, hoặc biểu thức cộng trừ
-      const factors = [];
-      for (let f = 2; f <= 12; f++) {
-        if (val % f === 0 && val / f >= 2 && val / f <= 12) {
-          factors.push([f, val / f]);
-        }
-      }
-      if (factors.length > 0 && rInt(0, 1) === 0) {
-        const pair = factors[rInt(0, factors.length - 1)];
-        return `${pair[0]} × ${pair[1]}`;
-      }
-      if (val <= 20 && rInt(0, 1) === 0) {
-        const d = rInt(2, 8);
-        return `${val * d} : ${d}`;
-      }
-      const a = rInt(12, Math.max(15, val - 8));
+      const a = randInt(1, Math.max(1, val - 1));
       return `${a} + ${val - a}`;
     }
-
-    // Lớp 5: Biểu thức 2 bước, nhân chia nhẩm nhanh
-    if (val >= 15 && rInt(0, 2) === 0) {
-      const c = rInt(3, 10);
-      const rem = val - c;
-      for (let f = 2; f <= 9; f++) {
-        if (rem % f === 0 && rem / f >= 2 && rem / f <= 10) {
-          return `${f} × ${rem / f} + ${c}`;
-        }
+    if (lv === 3 || lv === 4) {
+      const factors = [];
+      for (let d = 2; d <= 10; d++) {
+        if (val % d === 0 && val / d >= 2 && val / d <= 12) factors.push(d);
       }
+      if (factors.length > 0 && Math.random() < 0.65) {
+        const d = factors[randInt(0, factors.length - 1)];
+        return `${d} × ${val / d}`;
+      }
+      if (val >= 2 && val <= 12 && Math.random() < 0.5) {
+        const d = randInt(2, 9);
+        return `${val * d} : ${d}`;
+      }
+      const b = randInt(8, 35);
+      return Math.random() < 0.5 ? `${val + b} - ${b}` : `${randInt(5, val - 2)} + ${val - randInt(5, val - 2)}`;
     }
-    if (val <= 25 && rInt(0, 1) === 0) {
-      const d = rInt(3, 9);
-      return `${val * d} : ${d}`;
+    const d = randInt(2, 9);
+    const q = Math.floor(val / d);
+    const rem = val - d * q;
+    if (q >= 2 && rem >= 0) {
+      return rem === 0 ? `${d} × ${q}` : `${d} × ${q} + ${rem}`;
     }
-    const b = rInt(12, 35);
-    return rInt(0, 1) === 0 && val > b ? `${val - b} + ${b}` : `${val + b} - ${b}`;
+    const b = randInt(12, 45);
+    return `${val + b} - ${b}`;
   }
 
-  function pickTargetForGrade(gLevel) {
-    const gNum = Number(gLevel) || 1;
-    if (gNum === 1) return rInt(4, 18);
-    if (gNum === 2) return rInt(12, 50);
-    if (gNum === 3) {
-      const mulTargets = [12, 15, 16, 18, 20, 21, 24, 27, 28, 30, 32, 35, 36, 40, 42, 45, 48, 54, 56, 63, 64, 72];
-      return mulTargets[rInt(0, mulTargets.length - 1)];
+  function buildBalloonRoundData(g) {
+    const lv = Number(g) || 1;
+    let target = 10;
+    if (lv === 1) target = randInt(4, 18);
+    else if (lv === 2) target = randInt(12, 50);
+    else if (lv === 3) {
+      const multTargets = [12, 15, 16, 18, 20, 21, 24, 27, 28, 30, 32, 35, 36, 40, 42, 45, 48, 54, 56, 63, 64, 72];
+      target = Math.random() < 0.7 ? multTargets[randInt(0, multTargets.length - 1)] : randInt(6, 45);
+    } else if (lv === 4) {
+      target = randInt(12, 72);
+    } else {
+      target = randInt(15, 90);
     }
-    if (gNum === 4) return rInt(16, 72);
-    return rInt(20, 85);
+
+    const correctExpr = makeExpressionForValue(target, lv);
+    const balloons = [{ expr: correctExpr, val: target, isCorrect: true }];
+    const usedValues = new Set([target]);
+
+    let guard = 0;
+    while (balloons.length < 6 && guard < 50) {
+      guard++;
+      const offset = randInt(-12, 12);
+      const wrongVal = Math.max(2, target + (offset === 0 ? 3 : offset));
+      if (usedValues.has(wrongVal)) continue;
+      usedValues.add(wrongVal);
+      balloons.push({
+        expr: makeExpressionForValue(wrongVal, lv),
+        val: wrongVal,
+        isCorrect: false
+      });
+    }
+
+    for (let i = balloons.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [balloons[i], balloons[j]] = [balloons[j], balloons[i]];
+    }
+    return { target, balloons };
   }
 
   window.initGame = function () {
     const gameSec = document.getElementById('tab-games');
     if (!gameSec) return;
+
+    if (!document.getElementById('mp-balloon-game-css')) {
+      const st = document.createElement('style');
+      st.id = 'mp-balloon-game-css';
+      st.textContent = `
+        .bp-wrap {
+          max-width: 760px; margin: 0 auto;
+          background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+          border: 2px solid #93c5fd; border-radius: 24px; padding: 24px;
+          text-align: center; box-shadow: 0 10px 28px rgba(37, 99, 235, 0.1);
+        }
+        .bp-hud {
+          display: flex; justify-content: space-between; align-items: center;
+          flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
+        }
+        .bp-pill {
+          background: #fff; border: 1.5px solid #bfdbfe; padding: 7px 15px;
+          border-radius: 999px; font-weight: 800; font-size: 14px; color: #1e40af;
+        }
+        .bp-target-box {
+          background: linear-gradient(135deg, #2563eb, #1d4ed8);
+          color: #fff; display: inline-block; padding: 14px 34px;
+          border-radius: 20px; margin: 8px 0 18px;
+          box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+        }
+        .bp-target-num { font-size: 40px; font-weight: 900; line-height: 1.1; color: #fde047; }
+        .bp-sky {
+          display: grid; grid-template-columns: repeat(3, 1fr);
+          gap: 18px; margin: 16px 0 12px; padding: 10px;
+        }
+        .bp-balloon {
+          position: relative; height: 118px; border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%;
+          border: none; color: #fff; font-size: 21px; font-weight: 900;
+          cursor: pointer; display: grid; place-items: center;
+          box-shadow: inset -8px -10px 18px rgba(0,0,0,0.18), 0 8px 18px rgba(15,23,42,0.12);
+          transition: transform 0.18s ease, opacity 0.2s ease;
+          animation: bpFloat 2.8s ease-in-out infinite alternate;
+          user-select: none;
+        }
+        .bp-balloon::after {
+          content: '▾'; position: absolute; bottom: -14px; left: 50%;
+          transform: translateX(-50%); font-size: 16px; color: #64748b;
+        }
+        .bp-balloon:hover { transform: translateY(-6px) scale(1.05); }
+        .bp-balloon.popped-ok { transform: scale(1.28); opacity: 0; }
+        .bp-balloon.popped-err { background: #94a3b8 !important; transform: scale(0.9); opacity: 0.45; }
+        @keyframes bpFloat {
+          from { transform: translateY(0px); }
+          to { transform: translateY(-8px); }
+        }
+        @media (max-width: 600px) { .bp-sky { grid-template-columns: repeat(2, 1fr); } }
+      `;
+      document.head.appendChild(st);
+    }
+
     gameScore = 0;
-    gameRound = 1;
+    gameRound = 0;
     gameLives = 3;
     gameBusy = false;
-    nextBubbleRound();
+    nextBalloonRound();
   };
 
-  function nextBubbleRound() {
+  function nextBalloonRound() {
     const gameSec = document.getElementById('tab-games');
     if (!gameSec) return;
     const isEn = (localStorage.getItem('mathpro_lang') || 'vi') === 'en';
+
+    if (gameRound >= TOTAL_GAME_ROUNDS || gameLives <= 0) {
+      renderBalloonSummary();
+      return;
+    }
+
+    gameRound++;
     gameBusy = false;
+    const { target, balloons } = buildBalloonRoundData(grade);
+    currentBalloonTarget = target;
 
-    gameTarget = pickTargetForGrade(grade);
-    const usedValues = new Set([gameTarget]);
-    const list = [
-      { val: gameTarget, expr: makeExpressionForValue(gameTarget, grade), isCorrect: true }
+    const palette = [
+      'linear-gradient(135deg, #ef4444, #dc2626)',
+      'linear-gradient(135deg, #10b981, #059669)',
+      'linear-gradient(135deg, #f59e0b, #d97706)',
+      'linear-gradient(135deg, #8b5cf6, #6d28d9)',
+      'linear-gradient(135deg, #ec4899, #db2777)',
+      'linear-gradient(135deg, #06b6d4, #0284c7)'
     ];
-
-    const offsets = [-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 8, -8];
-    while (list.length < 6) {
-      const off = offsets[rInt(0, offsets.length - 1)];
-      const cand = Math.max(2, gameTarget + off);
-      if (!usedValues.has(cand)) {
-        usedValues.add(cand);
-        list.push({
-          val: cand,
-          expr: makeExpressionForValue(cand, grade),
-          isCorrect: false
-        });
-      }
-    }
-
-    // Xáo trộn vị trí 6 quả bóng
-    for (let i = list.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [list[i], list[j]] = [list[j], list[i]];
-    }
-    gameBubbles = list;
-
-    const bubbleColors = [
-      'radial-gradient(circle at 30% 30%, #60a5fa, #2563eb)',
-      'radial-gradient(circle at 30% 30%, #34d399, #059669)',
-      'radial-gradient(circle at 30% 30%, #fbbf24, #d97706)',
-      'radial-gradient(circle at 30% 30%, #f472b6, #db2777)',
-      'radial-gradient(circle at 30% 30%, #a78bfa, #7c3aed)',
-      'radial-gradient(circle at 30% 30%, #fb7185, #e11d48)'
-    ];
-
-    const hearts = '❤️'.repeat(Math.max(0, gameLives)) + '🤍'.repeat(Math.max(0, 3 - gameLives));
-    const bestScore = Number(localStorage.getItem(gameBestKey) || 0);
 
     gameSec.innerHTML = `
-      <div class="mp-bubble-stage">
-        <div class="mp-bubble-hud">
-          <span class="mp-bubble-pill">🎯 ${isEn ? 'Round:' : 'Câu:'} <strong>${gameRound} / ${TOTAL_GAME_ROUNDS}</strong></span>
-          <span class="mp-bubble-pill">⭐ ${isEn ? 'Score:' : 'Điểm:'} <strong id="game-score">${gameScore}</strong> / 100</span>
-          <span class="mp-bubble-pill">${hearts}</span>
-          <span class="mp-bubble-pill">🏆 ${isEn ? 'Best:' : 'Kỷ lục:'} <strong>${bestScore}</strong></span>
+      <div class="bp-wrap">
+        <div class="bp-hud">
+          <span class="bp-pill">🎈 ${isEn ? `Round: ${gameRound}/${TOTAL_GAME_ROUNDS}` : `Câu: ${gameRound} / ${TOTAL_GAME_ROUNDS}`}</span>
+          <span class="bp-pill">⭐ ${isEn ? 'Score:' : 'Điểm:'} <span id="game-score">${gameScore}</span></span>
+          <span class="bp-pill">${'❤️'.repeat(gameLives)}${'🖤'.repeat(Math.max(0, 3 - gameLives))}</span>
         </div>
 
-        <h2 style="margin:0 0 6px; color:#1e3a8a; font-size:22px;">
-          🎈 ${isEn ? 'Bubble Pop Math' : 'Bắn Bóng Phép Tính'} (${isEn ? `Grade ${grade}` : `Lớp ${grade}`})
-        </h2>
+        <h3 style="margin:0 0 6px; color:#1e3a8a; font-size:20px;">
+          🎈 ${isEn ? 'Balloon Pop Math!' : 'Bắn Bóng Phép Tính'} (Lớp ${grade})
+        </h3>
+        <p style="margin:0 0 8px; color:#475569; font-size:14.5px;">
+          ${isEn ? 'Click the balloon whose expression equals the target number:' : 'Hãy bấm vào quả bóng có kết quả phép tính đúng bằng số mục tiêu:'}
+        </p>
 
-        <div class="mp-target-banner">
-          <div style="font-size:15px; font-weight:700; opacity:0.95;">
-            ${isEn ? 'Pop the bubble whose expression equals:' : 'Hãy chạm vào quả bóng mang phép tính có kết quả bằng:'}
+        <div class="bp-target-box">
+          <div style="font-size:12px; font-weight:700; text-transform:uppercase; opacity:0.9;">
+            🎯 ${isEn ? 'Target Number' : 'Số Mục Tiêu'}
           </div>
-          <div class="mp-target-num" id="game-target-num">${gameTarget}</div>
+          <div class="bp-target-num">${target}</div>
         </div>
 
-        <div id="game-feedback" style="min-height:28px; font-weight:800; font-size:16px; margin-bottom:8px;"></div>
-
-        <div class="mp-bubbles-grid">
-          ${gameBubbles.map((b, idx) => `
-            <button
-              type="button"
-              class="mp-bubble-btn"
-              style="background:${bubbleColors[idx % bubbleColors.length]}; animation-delay:${(idx * 0.25).toFixed(2)}s;"
-              onclick="window.popMathBubble(${idx}, this)">
-              <span>🎈</span>
+        <div class="bp-sky" id="bp-sky-grid">
+          ${balloons.map((b, idx) => `
+            <button type="button" class="bp-balloon"
+              style="background:${palette[idx % palette.length]}; animation-delay:${(idx * 0.25).toFixed(2)}s;"
+              data-val="${b.val}" data-expr="${b.expr}">
               <span>${b.expr}</span>
             </button>
           `).join('')}
         </div>
+
+        <div id="game-feedback" style="min-height:26px; font-weight:800; font-size:16px; margin-top:12px;"></div>
       </div>
     `;
+
+    gameSec.querySelectorAll('.bp-balloon').forEach(btn => {
+      btn.onclick = () => handleBalloonClick(btn);
+    });
   }
 
-  window.popMathBubble = function (idx, btnEl) {
+  function handleBalloonClick(btn) {
     if (gameBusy) return;
-    const b = gameBubbles[idx];
-    if (!b) return;
     const isEn = (localStorage.getItem('mathpro_lang') || 'vi') === 'en';
-    const fbEl = document.getElementById('game-feedback');
+    const pickedVal = Number(btn.getAttribute('data-val'));
+    const pickedExpr = btn.getAttribute('data-expr');
+    const fb = document.getElementById('game-feedback');
 
-    if (b.isCorrect) {
+    if (pickedVal === currentBalloonTarget) {
       gameBusy = true;
-      if (btnEl) btnEl.classList.add('popped-ok');
+      btn.classList.add('popped-ok');
       gameScore += 10;
       const scEl = document.getElementById('game-score');
-      if (scEl) scEl.innerText = String(gameScore);
-
-      if (fbEl) {
-        fbEl.style.color = '#059669';
-        fbEl.innerText = isEn
-          ? `💥 Pop! ${b.expr} = ${gameTarget} (+10 pts)`
-          : `💥 Chính xác! ${b.expr} = ${gameTarget} (+10 điểm)`;
+      if (scEl) scEl.innerText = gameScore;
+      if (fb) {
+        fb.style.color = '#16a34a';
+        fb.innerText = isEn
+          ? `🎉 Bang! ${pickedExpr} = ${currentBalloonTarget} (+10 pts)`
+          : `🎉 Bùm! Chính xác: ${pickedExpr} = ${currentBalloonTarget} (+10 điểm)`;
       }
-
-      // Kiểm tra nếu đã hoàn thành đủ 10/10 câu -> Dừng game và trao cúp!
-      if (gameRound >= TOTAL_GAME_ROUNDS) {
-        setTimeout(() => finishBubbleGame(true), 650);
-      } else {
-        gameRound++;
-        setTimeout(() => nextBubbleRound(), 750);
-      }
+      if (gameScore % 50 === 0) launchFireworks();
+      setTimeout(() => nextBalloonRound(), 750);
     } else {
-      if (btnEl) btnEl.classList.add('popped-err');
+      if (btn.classList.contains('popped-err')) return;
+      btn.classList.add('popped-err');
       gameLives--;
-      if (fbEl) {
-        fbEl.style.color = '#dc2626';
-        fbEl.innerText = isEn
-          ? `💦 Oops! ${b.expr} = ${b.val} (Need ${gameTarget})`
-          : `💦 Chưa đúng! ${b.expr} = ${b.val} (Cần tìm kết quả bằng ${gameTarget})`;
+      if (fb) {
+        fb.style.color = '#dc2626';
+        fb.innerText = isEn
+          ? `❌ Oops! ${pickedExpr} = ${pickedVal} (Not ${currentBalloonTarget})`
+          : `❌ Chưa đúng! ${pickedExpr} = ${pickedVal} (khác ${currentBalloonTarget})`;
       }
-
       if (gameLives <= 0) {
         gameBusy = true;
-        setTimeout(() => finishBubbleGame(false), 950);
+        setTimeout(() => renderBalloonSummary(), 950);
       }
     }
-  };
+  }
 
-  function finishBubbleGame(isVictory) {
+  function renderBalloonSummary() {
     const gameSec = document.getElementById('tab-games');
     if (!gameSec) return;
     const isEn = (localStorage.getItem('mathpro_lang') || 'vi') === 'en';
-    const oldBest = Number(localStorage.getItem(gameBestKey) || 0);
-    const isNewBest = gameScore > oldBest;
-    if (isNewBest) {
-      localStorage.setItem(gameBestKey, gameScore);
-    }
-    if (isVictory || gameScore >= 80) {
-      launchFireworks();
-    }
+    const won = gameLives > 0 && gameScore >= 70;
+    if (won) launchFireworks();
 
     gameSec.innerHTML = `
-      <div class="mp-bubble-stage">
-        <div style="font-size:56px; margin-bottom:8px;">${isVictory ? '🏆🎈🎉' : '🎈💪'}</div>
-        <h2 style="color:${isVictory ? '#059669' : '#1e3a8a'}; margin:0 0 8px; font-size:25px;">
-          ${isVictory
-            ? (isEn ? `Victory! Completed ${TOTAL_GAME_ROUNDS}/${TOTAL_GAME_ROUNDS} Rounds!` : `Hoàn thành xuất sắc ${TOTAL_GAME_ROUNDS}/${TOTAL_GAME_ROUNDS} câu Bắn Bóng!`)
-            : (isEn ? 'Out of Lives! Good Try!' : 'Hết lượt mạng! Cố gắng ở ván tiếp theo nhé!')}
+      <div class="bp-wrap" style="padding:34px 24px;">
+        <div style="font-size:56px; margin-bottom:10px;">${won ? '🏆🎈🎉' : '🎈💪'}</div>
+        <h2 style="color:#1e3a8a; margin:0 0 8px;">
+          ${gameLives <= 0
+            ? (isEn ? 'Out of Lives!' : 'Hết lượt mạng rồi!')
+            : (isEn ? 'All 10 Rounds Completed!' : 'Hoàn thành xuất sắc 10 câu Bắn Bóng!')}
         </h2>
-        ${isNewBest ? `<div style="color:#d97706; font-weight:800; margin-bottom:8px;">🌟 ${isEn ? `NEW HIGH SCORE: ${gameScore} pts!` : `KỶ LỤC ĐIỂM MỚI: ${gameScore} / 100 điểm!`}</div>` : ''}
-        <p style="font-size:18px; color:#334155; margin-bottom:20px;">
-          ⭐ ${isEn ? 'Final Score:' : 'Tổng điểm đạt được:'} <strong>${gameScore} / 100</strong>
+        <p style="font-size:20px; font-weight:800; color:#059669; margin:0 0 18px;">
+          ${isEn ? `Total Score: ${gameScore} / ${TOTAL_GAME_ROUNDS * 10} pts` : `Tổng điểm: ${gameScore} / ${TOTAL_GAME_ROUNDS * 10} điểm`}
         </p>
-        <button type="button" class="btn-primary" style="font-size:16px; padding:12px 28px;" onclick="window.initGame()">
-          🔄 ${isEn ? 'Play New Game' : 'Chơi ván mới ngay'}
+        <button type="button" class="btn-primary" style="font-size:16px; padding:12px 28px;" onclick="initGame()">
+          🔄 ${isEn ? 'Play Again' : 'Chơi ván mới'}
         </button>
       </div>
     `;
@@ -1429,7 +1403,7 @@ window.initGradePage = function (config) {
       const dt = btn.getAttribute('data-tab') || '';
       if (oc.includes("'skills'")) btn.innerHTML = isEn ? '🎯 Skills' : '🎯 Kỹ năng (Skills)';
       else if (oc.includes("'videos'")) btn.innerHTML = isEn ? '🎬 Videos' : '🎬 Video bài giảng';
-      else if (oc.includes("'games'")) btn.innerHTML = isEn ? '🎮 Games' : '🎮 Trò chơi (Games)';
+      else if (oc.includes("'games'")) btn.innerHTML = isEn ? '🎈 Games' : '🎈 Trò chơi (Games)';
       else if (oc.includes("'fluency'")) btn.innerHTML = isEn ? '⚡ Fluency Zone' : '⚡ Luyện phản xạ';
       else if (dt === 'lessons') btn.innerHTML = isEn ? '📖 Lessons' : '📖 Bài học lý thuyết';
       else if (dt === 'exams') btn.innerHTML = isEn ? '📝 Exam Prep' : '📝 Luyện đề thi';
@@ -1437,12 +1411,9 @@ window.initGradePage = function (config) {
 
     renderTopics();
     renderVideos();
-    if (grade >= 6) renderLessons();
-    if (grade < 6 && document.getElementById('tab-games')?.classList.contains('active')) {
-      window.initGame();
-    }
-    if (grade < 6 && document.getElementById('tab-fluency')?.classList.contains('active') && window.renderFluencyZone) {
-      window.renderFluencyZone(grade, launchFireworks);
+    if (grade >= 5) renderLessons();
+    if (document.getElementById('tab-games')?.classList.contains('active') && grade < 6) {
+      initGame();
     }
     if (document.getElementById('tab-exams')?.classList.contains('active')) {
       renderExams();
@@ -1457,10 +1428,10 @@ window.initGradePage = function (config) {
     applyGradeI18n();
   };
 
-  // === KHỞI CHẠY LẦN ĐẦU & TỰ ĐỘNG MỞ ĐÚNG TAB TỪ URL ===
+  // === KHỞI CHẠY LẦN ĐẦU & TỰ ĐỘNG MỞ ĐÚNG TAB TỪ URL (?tab=lessons / ?tab=exams&term=hk1) ===
   renderTopics();
   renderVideos();
-  if (grade >= 6) renderLessons();
+  if (grade >= 5) renderLessons();
 
   const urlParams = new URLSearchParams(window.location.search);
   const initialTab = urlParams.get('tab');

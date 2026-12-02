@@ -146,7 +146,6 @@ function renderCourses(courses) {
         </div>`;
     }
 
-    // Lớp 5 đã bỏ Fluency Zone (chỉ Lớp 1 -> 4 mới có Fluency Zone)
     const linksHtml = g.includes('mầm non')
       ? `
         <div class="ixl-row">
