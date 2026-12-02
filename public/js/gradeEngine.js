@@ -57,6 +57,15 @@ function ensureExamBankLoaded() {
 
 // === KHO BÀI HỌC LÝ THUYẾT (LESSONS) CHO LỚP 6 - 9 ===
 const GRADE_LESSONS = {
+  // Bổ sung thêm khóa 5 vào trong đối tượng GRADE_LESSONS (ngay phía trên 6: [...]):
+  5: [
+    { tag: 'Số thập phân', title: 'Cấu tạo, So sánh & Làm tròn Số thập phân', summary: 'Hiểu phần nguyên, phần thập phân (hàng phần mười, phần trăm, phần nghìn) và quy tắc làm tròn.', formula: 'a,bcd = a + b/10 + c/100 + d/1000', example: '25,408 đọc là hai mươi lăm phẩy bốn trăm linh tám. Làm tròn đến hàng phần mười được 25,4.', tip: 'Thêm chữ số 0 vào tận cùng bên phải phần thập phân thì giá trị số thập phân không đổi (3,5 = 3,50).' },
+    { tag: 'Số thập phân', title: 'Bốn phép tính với Số thập phân & Tính nhẩm', summary: 'Quy tắc cộng, trừ, nhân, chia số thập phân và dịch dấu phẩy khi nhân/chia cho 10, 100, 0,1, 0,01.', formula: 'Nhân 10, 100 → Dịch dấu phẩy sang phải ; Nhân 0,1; 0,01 → Dịch sang trái', example: '34,56 × 100 = 3456 ; 12,5 × 0,1 = 1,25.', tip: 'Chia một số cho 0,25 tức là nhân số đó với 4; chia cho 0,5 tức là nhân với 2.' },
+    { tag: 'Tỉ số & %', title: 'Ba bài toán cơ bản về Tỉ số phần trăm', summary: 'Tìm tỉ số % của hai số; tìm p% của một số và tìm một số khi biết p% của nó.', formula: 'Tỉ số % của a và b = (a : b) × 100% ; Giá sau giảm p% = Giá gốc × (100% - p%)', example: 'Áo giá 200.000đ giảm 15% còn: 200.000 × 85% = 170.000đ.', tip: 'Khi tính % tăng/giảm giá, luôn lấy giá ban đầu làm mốc 100%.' },
+    { tag: 'Hình phẳng', title: 'Diện tích Hình tam giác, Hình thang & Hình tròn', summary: 'Công thức tính chu vi và diện tích các hình phẳng trọng tâm Lớp 5.', formula: 'S_tam_giác = (a × h)/2 ; S_thang = ((a + b) × h)/2 ; C_tròn = 2πr ; S_tròn = πr²', example: 'Hình tròn bán kính r = 5cm có chu vi C = 2 × 5 × 3,14 = 31,4cm và diện tích S = 5 × 5 × 3,14 = 78,5 cm².', tip: 'Hai tam giác có chung đường cao thì tỉ số diện tích bằng tỉ số hai cạnh đáy.' },
+    { tag: 'Hình khối', title: 'Diện tích & Thể tích Hình hộp chữ nhật, Hình lập phương', summary: 'Tính diện tích xung quanh, diện tích toàn phần và thể tích khối hộp.', formula: 'V_hộp = a × b × c ; S_tp_lập_phương = 6 × a² ; V_lập_phương = a³', example: 'Hình lập phương cạnh 4dm có thể tích V = 4 × 4 × 4 = 64 dm³ = 64 lít.', tip: 'Ghi nhớ quy đổi thể tích: 1 dm³ = 1 lít ; 1 m³ = 1000 dm³ = 1000 lít.' },
+    { tag: 'Chuyển động', title: 'Toán Chuyển động đều: Vận tốc, Quãng đường, Thời gian', summary: 'Mối quan hệ giữa v, s, t và bài toán hai xe chuyển động ngược chiều / cùng chiều.', formula: 'v = s : t ; s = v × t ; t_gặp_nhau = S : (v₁ + v₂) ; t_đuổi_kịp = S_cách : (v₁ - v₂)', example: 'Hai xe cách nhau 90km đi ngược chiều với vận tốc 38 km/h và 52 km/h sẽ gặp nhau sau: 90 : (38 + 52) = 1 giờ.', tip: 'Luôn kiểm tra và đổi đồng nhất đơn vị (km/giờ với km và giờ) trước khi áp dụng công thức.' }
+  ],
   6: [
     { tag: 'Số học', title: 'Số nguyên & Trục số', summary: 'Hiểu tập hợp số nguyên âm, số 0, số nguyên dương và cách so sánh trên trục số.', formula: 'ℤ = {..., -3, -2, -1, 0, 1, 2, 3, ...}', example: 'Trên trục số nằm ngang, số nằm bên trái luôn nhỏ hơn số nằm bên phải: -5 < -2 < 0 < 3.', tip: 'Số âm có phần số càng lớn thì giá trị càng nhỏ (ví dụ: -10 < -1).' },
     { tag: 'Số học', title: 'Giá trị tuyệt đối & Số đối', summary: 'Khoảng cách từ một điểm đến điểm 0 trên trục số gọi là giá trị tuyệt đối.', formula: '|a| = a nếu a ≥ 0 ; |a| = -a nếu a < 0', example: '|-7| = 7 và |7| = 7. Số đối của -7 là 7.', tip: 'Giá trị tuyệt đối của mọi số luôn không âm (≥ 0).' },
@@ -297,24 +306,26 @@ window.initGradePage = function (config) {
   const tabsBar = document.querySelector('.tabs') || document.querySelector('.tab-btn')?.parentElement;
   const skillsSec = document.getElementById('tab-skills');
 
-  // 2b. Tự động cấu hình Tab cho Lớp 6 - 9: Ẩn Games & Fluency Zone, Thêm 📖 Lessons
-  if (grade >= 6) {
+  // 2b. Tự động ẩn Fluency Zone cho Lớp 5 - 9 (Lớp 6 - 9 ẩn thêm Games) và thêm 📖 Lessons cho Lớp 5 - 9
+  if (grade >= 5) {
     document.querySelectorAll('.tab-btn').forEach(btn => {
       const oc = btn.getAttribute('onclick') || '';
-      if (oc.includes("'games'") || oc.includes("'fluency'")) {
+      if (oc.includes("'fluency'") || (grade >= 6 && oc.includes("'games'"))) {
         btn.style.display = 'none';
       }
     });
-    const gSec = document.getElementById('tab-games');
     const fSec = document.getElementById('tab-fluency');
-    if (gSec) gSec.style.display = 'none';
     if (fSec) fSec.style.display = 'none';
+    if (grade >= 6) {
+      const gSec = document.getElementById('tab-games');
+      if (gSec) gSec.style.display = 'none';
+    }
 
     if (tabsBar && !tabsBar.querySelector('[data-tab="lessons"]')) {
       const lessonBtn = document.createElement('button');
       lessonBtn.className = 'tab-btn';
       lessonBtn.setAttribute('data-tab', 'lessons');
-      lessonBtn.innerHTML = '📖 Lessons';
+      lessonBtn.innerHTML = '📖 Bài học lý thuyết';
       lessonBtn.onclick = function () { window.switchTab('lessons', this); };
       const firstBtn = tabsBar.querySelector('.tab-btn');
       if (firstBtn && firstBtn.nextSibling) {

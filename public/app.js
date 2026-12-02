@@ -97,7 +97,6 @@ function renderCourses(courses) {
     const lblGames = lang === 'en' ? 'Games' : 'Trò chơi';
     const lblFluency = lang === 'en' ? 'Fluency' : 'Phản xạ';
 
-    // Dòng Luyện đề thi ngang hàng với Kỹ năng / Trò chơi cho Lớp 1 -> Lớp 9
     let examRowHtml = '';
     if (gradeNum === 5) {
       examRowHtml = `
@@ -147,6 +146,7 @@ function renderCourses(courses) {
         </div>`;
     }
 
+    // Lớp 5 đã bỏ Fluency Zone (chỉ Lớp 1 -> 4 mới có Fluency Zone)
     const linksHtml = g.includes('mầm non')
       ? `
         <div class="ixl-row">
@@ -180,7 +180,26 @@ function renderCourses(courses) {
           </div>
         </div>
         ${examRowHtml}`
-        : `
+        : (gradeNum === 5
+          ? `
+        <div class="ixl-row">
+          <span class="ixl-row-label">${lblMath}</span>
+          <div class="ixl-row-actions">
+            <a href="${href}?tab=skills" class="ixl-link">${lblSkills} &rsaquo;</a>
+            <span class="ixl-sep">|</span>
+            <a href="${href}?tab=videos" class="ixl-link">${lblVideos} &rsaquo;</a>
+          </div>
+        </div>
+        <div class="ixl-row">
+          <span class="ixl-row-label">${lblPractice}</span>
+          <div class="ixl-row-actions">
+            <a href="${href}?tab=games" class="ixl-link">🎈 ${lblGames} &rsaquo;</a>
+            <span class="ixl-sep">|</span>
+            <a href="${href}?tab=lessons" class="ixl-link" style="color:#059669;">${lblLessons} &rsaquo;</a>
+          </div>
+        </div>
+        ${examRowHtml}`
+          : `
         <div class="ixl-row">
           <span class="ixl-row-label">${lblMath}</span>
           <div class="ixl-row-actions">
@@ -197,7 +216,7 @@ function renderCourses(courses) {
             <a href="${href}?tab=fluency" class="ixl-link">${lblFluency} &rsaquo;</a>
           </div>
         </div>
-        ${examRowHtml}`);
+        ${examRowHtml}`));
 
     return `
       <div class="ixl-card" style="--grade-color: ${style.color};">
@@ -279,7 +298,6 @@ async function checkAuth() {
   }
 }
 
-// Tìm kiếm bài học
 const searchInput = document.getElementById('search-input');
 const searchResults = document.getElementById('search-results');
 const clearSearchBtn = document.getElementById('clear-search');
@@ -327,7 +345,6 @@ if (clearSearchBtn) {
   });
 }
 
-// --- CHUYỂN ĐỔI NGÔN NGỮ VN / EN (CHỈ TRÊN INDEX.HTML) ---
 function switchLang(lang) {
   localStorage.setItem('mathpro_lang', lang);
   document.cookie = `mathpro_lang=${lang}; path=/; max-age=31536000; SameSite=Lax`;
