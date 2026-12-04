@@ -237,11 +237,22 @@
         return { q: t(`Lúc ${pm} giờ chiều (hoặc tối) ứng với mấy giờ trên đồng hồ điện tử 24 giờ?`, `What is ${pm}:00 PM in 24-hour clock format?`), opts: sh([ans, t(`${pm + 10} giờ`, `${pm + 10}:00`), t(`${h24 + 2} giờ`, `${h24 + 2}:00`)]), ans };
       }
       case 'calendar': {
-        if (r(0, 1)) {
-          return { q: t('Một ngày (tính cả ngày và đêm) có bao nhiêu giờ?', 'How many hours are there in one full day?'), opts: [t('24 giờ', '24 hours'), t('12 giờ', '12 hours'), t('60 giờ', '60 hours'), t('10 giờ', '10 hours')], ans: t('24 giờ', '24 hours') };
+        const mode = r(1, 3);
+        if (mode === 1) {
+          const d1 = r(3, 21), ans = t(`Ngày ${d1 + 7}`, `May ${d1 + 7}`);
+          return { q: t(`Chủ nhật tuần này là ngày ${d1} tháng 5 📅. Vậy Chủ nhật tuần sau là ngày mấy tháng 5?`, `This Sunday is May ${d1} 📅. What date is next Sunday?`), opts: sh([ans, t(`Ngày ${d1 + 5}`, `May ${d1 + 5}`), t(`Ngày ${d1 + 6}`, `May ${d1 + 6}`), t(`Ngày ${d1 + 10}`, `May ${d1 + 10}`)]), ans };
         }
-        const d1 = r(5, 20), ans = t(`Ngày ${d1 + 7}`, `May ${d1 + 7}`);
-        return { q: t(`Chủ nhật tuần này là ngày ${d1} tháng 5 📅. Vậy Chủ nhật tuần sau là ngày mấy tháng 5?`, `This Sunday is May ${d1} 📅. What date is next Sunday?`), opts: sh([ans, t(`Ngày ${d1 + 5}`, `May ${d1 + 5}`), t(`Ngày ${d1 + 6}`, `May ${d1 + 6}`), t(`Ngày ${d1 + 10}`, `May ${d1 + 10}`)]), ans };
+        if (mode === 2) {
+          const d2 = r(10, 28), ans = t(`Ngày ${d2 - 7}`, `June ${d2 - 7}`);
+          return { q: t(`Thứ Bảy tuần này là ngày ${d2} tháng 6 📅. Vậy Thứ Bảy tuần trước là ngày mấy tháng 6?`, `This Saturday is June ${d2} 📅. What date was last Saturday?`), opts: sh([ans, t(`Ngày ${d2 - 5}`, `June ${d2 - 5}`), t(`Ngày ${d2 - 6}`, `June ${d2 - 6}`), t(`Ngày ${d2 + 7}`, `June ${d2 + 7}`)]), ans };
+        }
+        const bank = [
+          { q: t('Một ngày (tính cả ngày và đêm) có tất cả bao nhiêu giờ?', 'How many hours are there in one full day?'), opts: [t('24 giờ', '24 hours'), t('12 giờ', '12 hours'), t('60 giờ', '60 hours'), t('10 giờ', '10 hours')], ans: t('24 giờ', '24 hours') },
+          { q: t('Một năm có tất cả bao nhiêu tháng?', 'How many months are there in one year?'), opts: [t('12 tháng', '12 months'), t('10 tháng', '10 months'), t('7 tháng', '7 months'), t('24 tháng', '24 months')], ans: t('12 tháng', '12 months') },
+          { q: t('Hai ngày có tất cả bao nhiêu giờ?', 'How many hours are there in 2 full days?'), opts: [t('48 giờ', '48 hours'), t('24 giờ', '24 hours'), t('36 giờ', '36 hours'), t('20 giờ', '20 hours')], ans: t('48 giờ', '48 hours') },
+          { q: t('Một giờ có bao nhiêu phút?', 'How many minutes are in 1 hour?'), opts: [t('60 phút', '60 minutes'), t('30 phút', '30 minutes'), t('24 phút', '24 minutes'), t('100 phút', '100 minutes')], ans: t('60 phút', '60 minutes') }
+        ];
+        return pick(bank);
       }
       case 'dm_cm': {
         const d = r(2, 15), ans = `${d * 10} cm`;
@@ -278,10 +289,16 @@
         return { q: t(`Hình tứ giác MNPQ có độ dài 4 cạnh lần lượt là ${a} cm, ${b} cm, ${c} cm, ${d} cm. Chu vi hình tứ giác là:`, `Quadrilateral MNPQ has sides ${a} cm, ${b} cm, ${c} cm, ${d} cm. Its perimeter is:`), opts: sh([ans, `${a + b + c} cm`, `${a + b + c + d + 2} cm`, `${(a + b) * 2 + 1} cm`]), ans };
       }
       case 'cyl_sphere2': {
-        const optsList = [t('Khối cầu', 'Sphere'), t('Khối trụ', 'Cylinder'), t('Khối lập phương', 'Cube')];
+        const optsList = [t('Khối cầu', 'Sphere'), t('Khối trụ', 'Cylinder'), t('Khối lập phương', 'Cube'), t('Khối hộp chữ nhật', 'Rectangular prism')];
         const bank = [
-          { q: t('Quả địa cầu 🌍, quả bóng đá ⚽, viên bi ve có dạng hình khối gì?', 'What 3D shape are a globe 🌍, soccer ball ⚽, and marble?'), ans: t('Khối cầu', 'Sphere'), opts: optsList },
-          { q: t('Lon nước ngọt 🥫, khúc gỗ tròn thẳng, viên pin tiểu có dạng hình khối gì?', 'What 3D shape are a soda can 🥫 and a cylindrical battery?'), ans: t('Khối trụ', 'Cylinder'), opts: optsList }
+          { q: t('Quả địa cầu 🌍, quả bóng đá ⚽ và viên bi ve có dạng hình khối gì?', 'What 3D shape are a globe 🌍, soccer ball ⚽, and marble?'), ans: t('Khối cầu', 'Sphere'), opts: optsList },
+          { q: t('Lon nước ngọt 🥫, khúc gỗ tròn thẳng và viên pin tiểu có dạng hình khối gì?', 'What 3D shape are a soda can 🥫 and a cylindrical battery?'), ans: t('Khối trụ', 'Cylinder'), opts: optsList },
+          { q: t('Hai mặt đáy (trên và dưới) của một KHỐI TRỤ là hình phẳng gì?', 'What 2D shape are the two flat bases of a CYLINDER?'), ans: t('Hai hình tròn bằng nhau', 'Two equal circles'), opts: [t('Hai hình tròn bằng nhau', 'Two equal circles'), t('Hai hình vuông', 'Two squares'), t('Hai hình tam giác', 'Two triangles'), t('Hai hình chữ nhật', 'Two rectangles')] },
+          { q: t('Khối hình nào dưới đây tròn trịa hoàn toàn, KHÔNG có mặt phẳng nào và lăn được về mọi phía?', 'Which 3D shape has NO flat faces and rolls in every direction?'), ans: t('Khối cầu', 'Sphere'), opts: optsList },
+          { q: t('Cuộn giấy vệ sinh, hộp sữa đặc Ông Thọ hoặc ống tre thẳng có dạng hình khối gì?', 'A roll of paper, condensed milk can, or straight bamboo tube is a:'), ans: t('Khối trụ', 'Cylinder'), opts: optsList },
+          { q: t('Quả bóng rổ 🏀, quả bóng bàn và quả cam tròn có dạng gần giống hình khối nào?', 'A basketball 🏀 and ping-pong ball are shaped like a:'), ans: t('Khối cầu', 'Sphere'), opts: optsList },
+          { q: t('Khi đặt nằm ngang một KHỐI TRỤ trên mặt bàn rồi đẩy nhẹ, nó sẽ chuyển động thế nào?', 'When a CYLINDER lies on its curved side and is pushed, it will:'), ans: t('Lăn được trên mặt bàn', 'Roll across the table'), opts: [t('Lăn được trên mặt bàn', 'Roll across the table'), t('Đứng yên không thể lăn', 'Cannot roll at all'), t('Biến thành khối lập phương', 'Turn into a cube'), t('Bay lên cao', 'Fly up')] },
+          { q: t('Hộp đựng bóng tennis hình ống tròn dài hoặc cây nến trụ tròn có dạng khối gì?', 'A round tennis ball tube or pillar candle has what 3D shape?'), ans: t('Khối trụ', 'Cylinder'), opts: optsList }
         ];
         return pick(bank);
       }
@@ -308,10 +325,16 @@
       }
       case 'prob_2': {
         const c1 = t('Chắc chắn', 'Certain'), c2 = t('Có thể', 'Possible'), c3 = t('Không thể', 'Impossible');
+        const optsP = [c1, c2, c3];
         const bank = [
-          { q: t('Trong hộp kín chỉ có toàn bóng màu đỏ 🔴. Không nhìn vào hộp, lấy ra 1 quả bóng thì sự kiện "lấy được bóng màu xanh 🔵" là:', 'A box has ONLY red balls 🔴. Picking a blue ball 🔵 is:'), ans: c3, opts: [c1, c2, c3] },
-          { q: t('Trong giỏ chỉ có táo chín đỏ 🍎. Lấy ngẫu nhiên 1 quả trong giỏ thì sự kiện "lấy được quả táo" là:', 'A basket contains ONLY apples 🍎. Picking an apple is:'), ans: c1, opts: [c1, c2, c3] },
-          { q: t('Gieo một viên xúc xắc 🎲 6 mặt. Sự kiện "mặt trên cùng xuất hiện 6 chấm" là:', 'Rolling a 6-sided die 🎲 and getting 6 dots is:'), ans: c2, opts: [c1, c2, c3] }
+          { q: t('Trong hộp kín chỉ có toàn bóng màu đỏ 🔴. Không nhìn vào hộp, lấy ra 1 quả bóng thì sự kiện "lấy được bóng màu xanh 🔵" là:', 'A box has ONLY red balls 🔴. Picking a blue ball 🔵 is:'), ans: c3, opts: optsP },
+          { q: t('Trong giỏ chỉ có táo chín đỏ 🍎. Lấy ngẫu nhiên 1 quả trong giỏ thì sự kiện "lấy được quả táo" là:', 'A basket contains ONLY apples 🍎. Picking an apple is:'), ans: c1, opts: optsP },
+          { q: t('Gieo một viên xúc xắc 🎲 6 mặt (từ 1 đến 6 chấm). Sự kiện "mặt trên cùng xuất hiện 6 chấm" là:', 'Rolling a 6-sided die 🎲 and getting 6 dots is:'), ans: c2, opts: optsP },
+          { q: t('Gieo một viên xúc xắc 🎲 6 mặt (có số chấm từ 1 đến 6). Sự kiện "xuất hiện mặt có 9 chấm" là:', 'Rolling a standard 1–6 die 🎲 and getting 9 dots is:'), ans: c3, opts: optsP },
+          { q: t('Trong túi có 3 viên bi xanh 🔵 và 2 viên bi vàng 🟡. Lấy ngẫu nhiên 1 viên bi thì sự kiện "lấy được viên bi vàng" là:', 'A bag has 3 blue 🔵 and 2 yellow 🟡 marbles. Picking a yellow marble is:'), ans: c2, opts: optsP },
+          { q: t('Mặt Trời mọc ở hướng Đông vào mỗi buổi sáng 🌅. Sự kiện này là:', 'The Sun rising in the East in the morning 🌅 is:'), ans: c1, opts: optsP },
+          { q: t('Con cá chép sống ở trên mặt trăng mà không cần nước 🐟. Sự kiện này là:', 'A fish living on the Moon without water 🐟 is:'), ans: c3, opts: optsP },
+          { q: t('Chiều mai trời sẽ có mưa rào 🌧️. Sự kiện này là:', 'It might rain tomorrow afternoon 🌧️. This event is:'), ans: c2, opts: optsP }
         ];
         return pick(bank);
       }

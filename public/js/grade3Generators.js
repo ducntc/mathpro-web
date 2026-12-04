@@ -250,14 +250,20 @@
         return { q: g === 0 ? `${k} kg = ___ g?` : t(`${k} kg ${g} g = ___ g?`, `${k} kg ${g} g = ___ g?`), opts: sh([ans, `${k * 100 + g} g`, `${k + g} g`, `${k * 10000} g`]), ans };
       }
       case 'l_ml_temp': {
-        if (r(0, 1)) {
-          const l = r(2, 8), ans = `${l * 1000} ml`;
-          return { q: t(`${l} lít = ___ ml?`, `${l} L = ___ mL?`), opts: sh([ans, `${l * 100} ml`, `${l * 10} ml`, `${l + 1000} ml`]), ans };
+        const mode = r(1, 3);
+        if (mode === 1) {
+          const l = r(1, 9), ans = `${l * 1000} ml`;
+          return { q: t(`Đổi đơn vị dung tích:  ${l} lít = ___ ml?`, `Convert:  ${l} L = ___ mL?`), opts: sh([ans, `${l * 100} ml`, `${l * 10} ml`, `${l + 1000} ml`]), ans };
+        }
+        if (mode === 2) {
+          const t1 = r(18, 26), inc = r(4, 9), ans = `${t1 + inc} °C`;
+          return { q: t(`Buổi sáng nhiệt độ phòng là ${t1} °C 🌡️, buổi trưa nhiệt độ tăng thêm ${inc} °C. Nhiệt độ buổi trưa là:`, `Morning temperature is ${t1} °C 🌡️ and rises by ${inc} °C at noon. Noon temperature:`), opts: sh([ans, `${t1 - inc} °C`, `${t1 + inc + 2} °C`, `${t1 + inc - 2} °C`]), ans };
         }
         const bank = [
           { q: t('Nhiệt độ nước đá đang tan (đóng băng) ở điều kiện thường là bao nhiêu độ C? 🧊', 'Freezing point of water in Celsius 🧊 is:'), ans: '0 °C', opts: ['0 °C', '37 °C', '100 °C', '25 °C'] },
           { q: t('Nhiệt độ cơ thể người khỏe mạnh bình thường khoảng bao nhiêu độ C? 🌡️', 'Normal human body temperature 🌡️ is about:'), ans: '37 °C', opts: ['37 °C', '100 °C', '0 °C', '70 °C'] },
-          { q: t('Nước sôi ở điều kiện bình thường có nhiệt độ là bao nhiêu độ C? ♨️', 'Boiling point of water ♨️ in Celsius is:'), ans: '100 °C', opts: ['100 °C', '50 °C', '37 °C', '90 °C'] }
+          { q: t('Nước sôi ở điều kiện bình thường có nhiệt độ là bao nhiêu độ C? ♨️', 'Boiling point of water ♨️ in Celsius is:'), ans: '100 °C', opts: ['100 °C', '50 °C', '37 °C', '90 °C'] },
+          { q: t('Một chai nước suối nhỏ dung tích nửa lít (1/2 lít) tương ứng với bao nhiêu mi-li-lít?', 'Half a liter (1/2 L) equals how many milliliters (mL)?'), ans: '500 ml', opts: ['500 ml', '50 ml', '100 ml', '200 ml'] }
         ];
         return pick(bank);
       }
@@ -268,16 +274,16 @@
       }
       case 'time_diff': {
         if (r(0, 1)) {
-          const m31 = pick(), m30 = pick([4, 6, 9, 11]);
+          const m31 = pick([1, 3, 5, 7, 8, 10, 12]), m30 = pick([4, 6, 9, 11]);
           const ask31 = r(0, 1) === 1;
           return {
-            q: t(`Tháng ${ask31 ? m31 : m30} có bao nhiêu ngày? 📅`, `How many days are in Month ${ask31 ? m31 : m30}? 📅`),
+            q: t(`Tháng ${ask31 ? m31 : m30} có tất cả bao nhiêu ngày? 📅`, `How many days are in Month ${ask31 ? m31 : m30}? 📅`),
             opts: [t('28 ngày', '28 days'), t('29 ngày', '29 days'), t('30 ngày', '30 days'), t('31 ngày', '31 days')],
             ans: ask31 ? t('31 ngày', '31 days') : t('30 ngày', '30 days')
           };
         }
-        const mStart = r(10, 25), dur = r(20, 30), ans = t(`${dur} phút`, `${dur} min`);
-        return { q: t(`Lan bắt đầu học bài lúc 7 giờ ${mStart} phút và học xong lúc 7 giờ ${mStart + dur} phút. Lan đã học trong bao lâu?`, `Lan studied from 7:${mStart} to 7:${mStart + dur}. How long did she study?`), opts: sh([ans, t(`${dur + 10} phút`, `${dur + 10} min`), t(`${mStart} phút`, `${mStart} min`), t(`${dur - 5} phút`, `${dur - 5} min`)]), ans };
+        const h = r(6, 10), mStart = r(5, 25), dur = r(15, 34), ans = t(`${dur} phút`, `${dur} min`);
+        return { q: t(`Lan bắt đầu học bài lúc ${h} giờ ${mStart} phút và học xong lúc ${h} giờ ${mStart + dur} phút. Lan đã học trong bao lâu?`, `Lan studied from ${h}:${mStart} to ${h}:${mStart + dur}. How long did she study?`), opts: sh([ans, t(`${dur + 10} phút`, `${dur + 10} min`), t(`${mStart} phút`, `${mStart} min`), t(`${dur - 5} phút`, `${dur - 5} min`)]), ans };
       }
       case 'money': {
         const a = r(2, 5) * 10, b = r(1, 4) * 10 + 5, ans = t(`${a + b}.000 đồng`, `${a + b},000 VND`);
@@ -294,7 +300,11 @@
       case 'prob': {
         const bank = [
           { q: t('Trong hộp có 1 quả bóng xanh 🔵, 1 bóng đỏ 🔴, 1 bóng vàng 🟡. Lấy ngẫu nhiên 1 quả bóng thì có mấy khả năng xảy ra về màu sắc?', 'A box has 1 blue 🔵, 1 red 🔴, and 1 yellow 🟡 ball. How many possible color outcomes when picking 1 ball?'), ans: t('3 khả năng', '3 outcomes'), opts: [t('1 khả năng', '1 outcome'), t('2 khả năng', '2 outcomes'), t('3 khả năng', '3 outcomes'), t('4 khả năng', '4 outcomes')] },
-          { q: t('Tung đồng thời 1 đồng xu có hai mặt Sấp và Ngửa. Mặt xuất hiện phía trên có thể là:', 'When flipping a coin, the top face can be:'), ans: t('Mặt Sấp hoặc mặt Ngửa', 'Heads or Tails'), opts: [t('Mặt Sấp hoặc mặt Ngửa', 'Heads or Tails'), t('Chắc chắn là mặt Sấp', 'Certainly Heads'), t('Không thể ra mặt Ngửa', 'Impossible to get Tails')] }
+          { q: t('Tung đồng thời 1 đồng xu có hai mặt Sấp và Ngửa. Mặt xuất hiện phía trên có thể là:', 'When flipping a coin, the top face can be:'), ans: t('Mặt Sấp hoặc mặt Ngửa (2 khả năng)', 'Heads or Tails (2 outcomes)'), opts: [t('Mặt Sấp hoặc mặt Ngửa (2 khả năng)', 'Heads or Tails (2 outcomes)'), t('Chắc chắn là mặt Sấp', 'Certainly Heads'), t('Không thể ra mặt Ngửa', 'Impossible to get Tails')] },
+          { q: t('Gieo một xúc xắc cân đối có 6 mặt (từ 1 đến 6 chấm) 🎲. Có bao nhiêu khả năng xảy ra đối với số chấm xuất hiện ở mặt trên?', 'When rolling a standard 6-sided die 🎲, how many possible outcomes are there?'), ans: t('6 khả năng (1, 2, 3, 4, 5 hoặc 6 chấm)', '6 outcomes (1 to 6)'), opts: [t('6 khả năng (1, 2, 3, 4, 5 hoặc 6 chấm)', '6 outcomes (1 to 6)'), t('2 khả năng', '2 outcomes'), t('4 khả năng', '4 outcomes'), t('1 khả năng', '1 outcome')] },
+          { q: t('Trong hộp có 4 tấm thẻ ghi các số 2, 4, 6, 8. Rút ngẫu nhiên 1 tấm thẻ thì sự kiện "rút được thẻ ghi số CHẴN" là:', 'A box has cards 2, 4, 6, 8. Drawing an EVEN number is:'), ans: t('Chắc chắn xảy ra', 'Certain'), opts: [t('Chắc chắn xảy ra', 'Certain'), t('Không thể xảy ra', 'Impossible'), t('Chỉ có 1 khả năng', 'Only 1 outcome')] },
+          { q: t('Trong hộp có 4 tấm thẻ ghi các số 2, 4, 6, 8. Rút ngẫu nhiên 1 tấm thẻ thì sự kiện "rút được thẻ ghi số 5" là:', 'A box has cards 2, 4, 6, 8. Drawing number 5 is:'), ans: t('Không thể xảy ra', 'Impossible'), opts: [t('Không thể xảy ra', 'Impossible'), t('Chắc chắn xảy ra', 'Certain'), t('Có thể xảy ra', 'Possible')] },
+          { q: t('Vòng quay may mắn được chia thành 4 ô màu: Đỏ, Cam, Vàng, Lục. Quay 1 lần thì kim chỉ có thể dừng ở mấy màu khác nhau?', 'A spinner has 4 colors: Red, Orange, Yellow, Green. How many possible color outcomes?'), ans: t('4 khả năng', '4 outcomes'), opts: [t('4 khả năng', '4 outcomes'), t('2 khả năng', '2 outcomes'), t('3 khả năng', '3 outcomes'), t('5 khả năng', '5 outcomes')] }
         ];
         return pick(bank);
       }
@@ -339,7 +349,12 @@
         const bank = [
           { q: t('Khối lập phương 🧊 (hoặc khối hộp chữ nhật) có tất cả bao nhiêu ĐỈNH?', 'How many VERTICES (corners) does a cube 🧊 have?'), ans: t('8 đỉnh', '8 vertices'), opts: [t('6 đỉnh', '6 vertices'), t('8 đỉnh', '8 vertices'), t('12 đỉnh', '12 vertices'), t('4 đỉnh', '4 vertices')] },
           { q: t('Khối lập phương (hoặc khối hộp chữ nhật) có tất cả bao nhiêu CẠNH?', 'How many EDGES does a cube or rectangular prism have?'), ans: t('12 cạnh', '12 edges'), opts: [t('6 cạnh', '6 edges'), t('8 cạnh', '8 edges'), t('12 cạnh', '12 edges'), t('10 cạnh', '10 edges')] },
-          { q: t('Khối hộp chữ nhật 📦 có tất cả bao nhiêu MẶT?', 'How many FACES does a rectangular prism 📦 have?'), ans: t('6 mặt', '6 faces'), opts: [t('4 mặt', '4 faces'), t('6 mặt', '6 faces'), t('8 mặt', '8 faces'), t('12 mặt', '12 faces')] }
+          { q: t('Khối hộp chữ nhật 📦 có tất cả bao nhiêu MẶT?', 'How many FACES does a rectangular prism 📦 have?'), ans: t('6 mặt', '6 faces'), opts: [t('4 mặt', '4 faces'), t('6 mặt', '6 faces'), t('8 mặt', '8 faces'), t('12 mặt', '12 faces')] },
+          { q: t('Các mặt của một KHỐI LẬP PHƯƠNG đều là hình phẳng gì?', 'What 2D shape are all the faces of a CUBE?'), ans: t('Hình vuông bằng nhau', 'Identical squares'), opts: [t('Hình vuông bằng nhau', 'Identical squares'), t('Hình tam giác', 'Triangles'), t('Hình tròn', 'Circles'), t('Hình ngũ giác', 'Pentagons')] },
+          { q: t('Các mặt của một KHỐI HỘP CHỮ NHẬT đều là hình phẳng gì?', 'What 2D shape are the faces of a RECTANGULAR PRISM?'), ans: t('Hình chữ nhật', 'Rectangles'), opts: [t('Hình chữ nhật', 'Rectangles'), t('Hình tròn', 'Circles'), t('Hình tam giác', 'Triangles'), t('Hình lục giác', 'Hexagons')] },
+          { q: t('Tổng số MẶT của 2 khối lập phương rời nhau là bao nhiêu mặt?', 'How many faces do 2 separate cubes have in total?'), ans: t('12 mặt', '12 faces'), opts: [t('12 mặt', '12 faces'), t('6 mặt', '6 faces'), t('16 mặt', '16 faces'), t('10 mặt', '10 faces')] },
+          { q: t('Tổng số ĐỈNH của 2 khối hộp chữ nhật rời nhau là bao nhiêu đỉnh?', 'How many vertices (corners) do 2 separate rectangular prisms have in total?'), ans: t('16 đỉnh', '16 vertices'), opts: [t('16 đỉnh', '16 vertices'), t('8 đỉnh', '8 vertices'), t('12 đỉnh', '12 vertices'), t('24 đỉnh', '24 vertices')] },
+          { q: t('Một chiếc lồng đèn khung gỗ dạng khối lập phương được ghép từ các thanh tre làm cạnh. Cần bao nhiêu thanh tre làm đủ các cạnh của khối lập phương?', 'How many wooden sticks are needed to build all the edges of 1 cube frame?'), ans: t('12 thanh tre', '12 sticks'), opts: [t('12 thanh tre', '12 sticks'), t('8 thanh tre', '8 sticks'), t('6 thanh tre', '6 sticks'), t('10 thanh tre', '10 sticks')] }
         ];
         return pick(bank);
       }

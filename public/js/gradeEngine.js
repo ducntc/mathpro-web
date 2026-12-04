@@ -937,6 +937,32 @@ window.initGradePage = function (config) {
   }
 
   let isAnswering = false;
+  let recentSkillQuestions = [];
+
+  function shuffleSkillOptions(qObj) {
+    if (!qObj || !Array.isArray(qObj.opts)) return qObj;
+    const arr = [...qObj.opts];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return { ...qObj, opts: arr };
+  }
+
+  function getUniqueQuestionFromGenerator(skill) {
+    let chosen = null;
+    for (let attempt = 0; attempt < 25; attempt++) {
+      const cand = generator(skill.type, skill.max);
+      if (!cand) continue;
+      chosen = cand;
+      if (!recentSkillQuestions.includes(cand.q)) break;
+    }
+    if (chosen && chosen.q) {
+      recentSkillQuestions.push(chosen.q);
+      if (recentSkillQuestions.length > 10) recentSkillQuestions.shift();
+    }
+    return shuffleSkillOptions(chosen);
+  }
 
   window.startSkill = function (skillId) {
     let skill = null;
@@ -952,6 +978,7 @@ window.initGradePage = function (config) {
     }
 
     currentSkill = skill;
+    recentSkillQuestions = [];
     const prev = progressMap[skill.id] || 0;
     smartScore = prev >= 100 ? 0 : prev;
     document.getElementById('topics-container').style.display = 'none';
@@ -963,6 +990,7 @@ window.initGradePage = function (config) {
 
   window.restartCurrentSkill = function () {
     smartScore = 0;
+    recentSkillQuestions = [];
     updateScoreUI();
     nextQuestion();
   };
@@ -996,7 +1024,7 @@ window.initGradePage = function (config) {
   function nextQuestion() {
     if (!currentSkill) return;
     isAnswering = false;
-    const rawQ = generator(currentSkill.type, currentSkill.max);
+    const rawQ = getUniqueQuestionFromGenerator(currentSkill);
     currentQuestion = typeof translateQuestionObj === 'function' ? translateQuestionObj(rawQ) : rawQ;
     const qTextEl = document.getElementById('q-text');
     const qFeedbackEl = document.getElementById('q-feedback');
@@ -1013,7 +1041,7 @@ window.initGradePage = function (config) {
 
   function updateScoreUI() {
     const scoreEl = document.getElementById('smart-score');
-    const barEl = document.getElementById('progress-bar') || document.getElementById('smart-score-fill');
+    const barEl = document.getElementById('ss-bar') || document.getElementById('progress-bar') || document.getElementById('smart-score-fill');
     if (scoreEl) scoreEl.innerText = smartScore;
     if (barEl) barEl.style.width = `${Math.min(100, smartScore)}%`;
   }
